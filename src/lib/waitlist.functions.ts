@@ -38,21 +38,25 @@ export const joinWaitlist = createServerFn({ method: "POST" })
     }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("waitlist_signups").insert({
-      email: data.email,
-      country: data.country,
-      child_age: data.child_age,
-      main_use: data.main_use,
-      language: data.language,
-      hero_variant: data.hero_variant,
-      utm_source: data.utm_source ?? null,
-      utm_medium: data.utm_medium ?? null,
-      utm_campaign: data.utm_campaign ?? null,
-      utm_content: data.utm_content ?? null,
-      utm_term: data.utm_term ?? null,
-      referrer: data.referrer ?? null,
-      landing_path: data.landing_path ?? null,
-      consent_given_at: new Date().toISOString(),
+    const { error } = await supabaseAdmin.rpc("join_waitlist", {
+      p: {
+        email: data.email,
+        country: data.country,
+        child_age: data.child_age,
+        main_use: data.main_use,
+        language: data.language,
+        hero_variant: data.hero_variant,
+        utm_source: data.utm_source ?? null,
+        utm_medium: data.utm_medium ?? null,
+        utm_campaign: data.utm_campaign ?? null,
+        utm_content: data.utm_content ?? null,
+        utm_term: data.utm_term ?? null,
+        referrer: data.referrer ?? null,
+        landing_path: data.landing_path ?? null,
+        ga_client_id: null, // filled once GTM is added
+        ga_session_id: null,
+        policy_version: "2026-09-v0",
+      },
     });
 
     if (error) {
