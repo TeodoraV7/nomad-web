@@ -1,24 +1,21 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { pickLocale, readRememberedLocale, type Locale } from "@/i18n";
+import { detectLocaleFromRequest } from "@/lib/locale.functions";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+/**
+ * "/" detects the visitor's language and redirects to /en, /es or /sr.
+ * Client: remembered choice > browser languages. Server: Accept-Language header.
+ * Query string (utm_*, variant) is preserved.
+ */
 export const Route = createFileRoute("/")({
-  component: Index,
+  beforeLoad: async ({ location }) => {
+    let locale: Locale;
+    if (typeof window !== "undefined") {
+      locale = readRememberedLocale() ?? pickLocale(navigator.languages ?? [navigator.language]);
+    } else {
+      locale = await detectLocaleFromRequest();
+    }
+    throw redirect({ to: "/$lang", params: { lang: locale }, search: location.search, replace: true });
+  },
+  component: () => null,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

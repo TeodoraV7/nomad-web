@@ -11,6 +11,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { GTM_ID } from "@/config/site";
+import { consentBootstrapScript } from "@/lib/analytics";
+import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 
 function NotFoundComponent() {
   return (
@@ -77,21 +80,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "NOMAD — Hip sling carrier for parents on the move" },
+      { name: "description", content: "Premium hip sling carrier for children aged 1–4. From €79." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "NOMAD" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "theme-color", content: "#fffaf0" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fredoka:wght@500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+    ],
+    scripts: [
+      // Consent Mode v2 defaults + stored choice + (optional) GTM loader. Must run before anything else.
+      { children: consentBootstrapScript(GTM_ID, CONSENT_STORAGE_KEY) },
     ],
   }),
   shellComponent: RootShell,

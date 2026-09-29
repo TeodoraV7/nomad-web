@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "title": "NOMAD — El portabebés de cadera tipo bandolera para familias en movimiento",
+    "description": "Un portabebés de cadera tipo bandolera para niños de 1 a 4 años. Mejor apoyo para el hombro, compacto y rápido de poner. Desde 79 €.",
+    "ogTitle": "NOMAD hip sling — libertad de movimiento con tu peque",
+    "ogDescription": "Ciudad, montaña, viajes. El hip sling suave para familias que no paran. Lista de espera abierta — desde 79 €."
+  },
+  "nav": {
+    "joinWaitlist": "Únete a la lista",
+    "learnMore": "Saber más",
+    "languageLabel": "Idioma",
+    "skipToContent": "Ir al contenido"
+  },
+  "hero": {
+    "eyebrow": "Hip sling · 1–4 años · Muy pronto",
+    "variants": {
+      "a": {
+        "headline": "Llévalo en brazos. Sigue tu camino.",
+        "subheadline": "NOMAD es un portabebés de cadera tipo bandolera para peques que quieren aúpa, suelo y aúpa otra vez. El tirante ancho y acolchado reparte mejor el peso y el bolsillo profundo de tela los mantiene cerca de tu cadera."
+      },
+      "b": {
+        "headline": "Hecho para los años del \"aúpa\".",
+        "subheadline": "Un hip sling suave con tirante acolchado y ajustable para repartir mejor el peso. Ocupa muy poco y se pone en segundos: para familias que no paran."
+      }
+    },
+    "price": "Desde 79 €",
+    "cta": "Únete a la lista",
+    "secondary": "Saber más",
+    "imageAlt": "Madre caminando por una ciudad soleada con su peque en un portabebés de cadera tipo bandolera NOMAD verde salvia",
+    "badges": [
+      "Tirante acolchado",
+      "Ocupa poco",
+      "Rápido de poner"
+    ]
+  },
+  "problem": {
+    "eyebrow": "El problema",
+    "title": "No quieren brazos. Hasta que sí. Cada 40 segundos.",
+    "items": [
+      {
+        "title": "Aúpa. Abajo. Aúpa otra vez.",
+        "text": "Entre 1 y 4 años caminan, se paran, corren y piden brazos sin parar. Ningún carrito ni mochila sigue ese ritmo."
+      },
+      {
+        "title": "Un brazo se lleva la peor parte.",
+        "text": "Cargar 12–18 kg en una cadera castiga el hombro, la muñeca y la zona lumbar. Casi todos lo notamos al final del día."
+      },
+      {
+        "title": "Las mochilas son demasiado.",
+        "text": "Las mochilas estructuradas abultan, dan calor y tardan en ponerse. Para cinco minutos por el mercado, nadie se molesta."
+      }
+    ]
+  },
+  "solution": {
+    "eyebrow": "La solución",
+    "title": "Apoyo suave para su asiento. Mejor equilibrio para ti.",
+    "intro": "NOMAD es un portabebés de cadera tipo bandolera, suave y estructurado, que se lleva en diagonal sobre un hombro. Un bolsillo profundo de tela sostiene a tu peque en la cadera y el tirante ancho, acolchado y ajustable reparte mejor el peso, sin plataforma rígida ni cinturón.",
+    "features": [
+      {
+        "title": "Tu brazo descansa",
+        "text": "El bolsillo profundo sostiene a tu peque cerca del cuerpo, para que tu brazo acompañe y abrace sin cargar todo el peso."
+      },
+      {
+        "title": "Mejor ergonomía para el hombro",
+        "text": "El tirante cruzado, ancho, acolchado y ajustable reparte la presión sobre el hombro para llevarlo con más comodidad."
+      },
+      {
+        "title": "Ocupa poco para viajar",
+        "text": "La bandolera de tela se pliega dentro de una mochila, bolsa de pañales o bajo el carrito. Ideal para el equipaje de cabina."
+      },
+      {
+        "title": "Se pone y se quita al instante",
+        "text": "Pásala sobre un hombro, acomoda a tu peque en el bolsillo y seguid: perfecta para tantos momentos de aúpa y suelo."
+      },
+      {
+        "title": "Materiales premium y duraderos",
+        "text": "Lona de algodón con textura, costuras reforzadas y detalles cuidados para las aventuras de cada día."
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Dónde va",
+    "title": "Diseñado para cómo te mueves de verdad.",
+    "items": [
+      {
+        "key": "city",
+        "title": "Ciudad",
+        "text": "Mercados, escaleras del metro, paradas en cafés. Dos minutos en brazos, al suelo, y otra vez.",
+        "alt": "Madre llevando a su peque en un hip sling verde salvia por una calle soleada"
+      },
+      {
+        "key": "trail",
+        "title": "Montaña",
+        "text": "Para el último kilómetro, cuando las piernas pequeñas se rinden. Combina con tu mochila.",
+        "alt": "Padre llevando a su peque en un hip sling verde salvia por un sendero de montaña"
+      },
+      {
+        "key": "travel",
+        "title": "Viajes",
+        "text": "Controles, embarque, andenes. Una mano libre para la maleta.",
+        "alt": "Padre llevando a su peque en un hip sling verde salvia por una estación de tren"
+      },
+      {
+        "key": "work",
+        "title": "Trabajo y aventura",
+        "text": "Vida nómada digital con un peque en la cadera y el portátil bajo el brazo.",
+        "alt": "Madre con un portátil llevando a su peque en un hip sling verde salvia en un café"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Precio",
+    "title": "Desde 79 €",
+    "text": "El precio final depende del modelo, los materiales y los accesorios que elijas. Con el lanzamiento llegará una línea de accesorios: bolsa de almacenaje, funda para la lluvia y bolsa de viaje.",
+    "note": "Sin pagar nada ahora. Apuntarse es gratis y te da acceso anticipado y precio de lanzamiento.",
+    "cta": "Reservar mi sitio"
+  },
+  "safety": {
+    "eyebrow": "Seguridad y normativa",
+    "title": "Diseñado según la normativa europea.",
+    "items": [
+      {
+        "title": "EN 13209-2",
+        "text": "NOMAD se está desarrollando para cumplir la norma europea de seguridad EN 13209-2 para portabebés blandos."
+      },
+      {
+        "title": "OEKO-TEX® Standard 100",
+        "text": "NOMAD se está desarrollando para utilizar tejidos y componentes que cumplan los requisitos de OEKO-TEX® Standard 100 sobre sustancias nocivas."
+      }
+    ],
+    "disclaimer": "NOMAD está en desarrollo. Las pruebas de certificación se completarán antes del lanzamiento; no afirmamos estar certificados hasta que se emita la certificación."
+  },
+  "faq": {
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Preguntas, respondidas.",
+    "items": [
+      {
+        "id": "launch",
+        "q": "¿Cuándo sale NOMAD?",
+        "a": "Nuestro objetivo es un primer lanzamiento en 2027. Quienes estén en la lista se enteran primero y tienen acceso anticipado."
+      },
+      {
+        "id": "age",
+        "q": "¿Para qué edad y peso es?",
+        "a": "NOMAD está pensado para niños desde aproximadamente 1 año (que se sientan solos) hasta 4 años, unos 9–20 kg. Los límites definitivos se confirmarán tras las pruebas de seguridad."
+      },
+      {
+        "id": "price",
+        "q": "¿Cuánto costará?",
+        "a": "Desde 79 €. El precio final depende del modelo, los materiales y los accesorios. La lista de espera tiene precio de lanzamiento."
+      },
+      {
+        "id": "shipping",
+        "q": "¿A qué países se envía primero?",
+        "a": "Primero a España y Serbia, después al resto de la UE. Otras regiones llegarán según la demanda: cuéntanos dónde estás en el formulario."
+      },
+      {
+        "id": "data",
+        "q": "¿Cómo se usan mis datos?",
+        "a": "Usamos tu email solo para informarte del lanzamiento de NOMAD. Guardamos tus respuestas para planificar producción y envíos. Puedes darte de baja o pedir que borremos tus datos cuando quieras; consulta la Política de privacidad."
+      }
+    ]
+  },
+  "waitlist": {
+    "eyebrow": "Lista de espera",
+    "title": "Sé de los primeros.",
+    "text": "Acceso anticipado, precio de lanzamiento y voz sobre qué accesorios fabricamos primero.",
+    "fields": {
+      "email": "Email",
+      "emailPlaceholder": "tu@email.com",
+      "country": "País",
+      "countryPlaceholder": "Elige tu país",
+      "childAge": "Edad de tu peque",
+      "mainUse": "Uso principal",
+      "consentBefore": "Acepto recibir novedades sobre el lanzamiento de NOMAD y la ",
+      "consentLink": "Política de privacidad",
+      "consentAfter": ".",
+      "website": "Deja este campo vacío"
+    },
+    "childAges": {
+      "under_1": "Menos de 1 año",
+      "1_2": "1–2 años",
+      "2_3": "2–3 años",
+      "3_4": "3–4 años",
+      "4_plus": "Más de 4"
+    },
+    "mainUses": {
+      "city": "Ciudad",
+      "nature": "Naturaleza y senderismo",
+      "travel": "Viajes",
+      "all": "Todo lo anterior"
+    },
+    "countries": {
+      "OTHER": "Otro"
+    },
+    "submit": "Unirme a la lista",
+    "submitting": "Enviando…",
+    "errors": {
+      "email": "Introduce un email válido.",
+      "country": "Selecciona tu país.",
+      "childAge": "Selecciona la edad de tu peque.",
+      "mainUse": "Dinos para qué lo usarías principalmente.",
+      "consent": "Acepta la Política de privacidad para continuar.",
+      "duplicate": "Ya estás en la lista. Te avisaremos pronto.",
+      "generic": "Algo ha fallado. Inténtalo de nuevo en un momento."
+    },
+    "success": {
+      "title": "¡Dentro!",
+      "text": "Gracias por apuntarte. Te escribiremos en cuanto NOMAD esté listo, con precio de lanzamiento.",
+      "share": "Compártelo con alguien",
+      "whatsapp": "Compartir por WhatsApp",
+      "copy": "Copiar enlace",
+      "copied": "Enlace copiado",
+      "shareText": "Mira NOMAD, un portabebés de cadera tipo bandolera para peques y familias en movimiento. Apúntate a la lista:"
+    }
+  },
+  "footer": {
+    "tagline": "Hip sling para familias en movimiento.",
+    "privacy": "Política de privacidad",
+    "cookies": "Política de cookies",
+    "legal": "Aviso legal",
+    "instagram": "Instagram",
+    "cookieSettings": "Configurar cookies",
+    "rights": "Todos los derechos reservados."
+  },
+  "cookie": {
+    "title": "Cookies, en breve.",
+    "text": "Usamos cookies para entender cómo se usa esta página y, si nos lo permites, para medir nuestros anuncios. No se activa nada hasta que elijas.",
+    "acceptAll": "Aceptar todas",
+    "rejectAll": "Rechazar todas",
+    "customize": "Personalizar",
+    "save": "Guardar",
+    "necessary": "Necesarias",
+    "necessaryDesc": "Imprescindibles para que la web funcione. Siempre activas.",
+    "analytics": "Analítica",
+    "analyticsDesc": "Nos ayuda a saber qué secciones se leen y dónde se abandona.",
+    "marketing": "Marketing",
+    "marketingDesc": "Nos permite medir si nuestros anuncios en Instagram y buscadores llegan a las familias adecuadas."
+  },
+  "legalPages": {
+    "back": "Volver a NOMAD",
+    "placeholder": "Esta página es provisional. El texto completo se publicará antes del lanzamiento.",
+    "privacy": {
+      "title": "Política de privacidad",
+      "body": "Recogemos el email y las respuestas que nos das en el formulario de la lista de espera, además de información técnica básica sobre cómo has llegado a esta página (parámetros de campaña y sitio de origen). Usamos estos datos para informarte del lanzamiento de NOMAD y para planificar producción y envíos. Tus datos se almacenan de forma segura en la UE. Puedes solicitar acceso, rectificación o supresión en cualquier momento contactando con nosotros."
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "body": "Esta web usa cookies estrictamente necesarias para recordar tu idioma y tus preferencias de consentimiento. Las cookies de analítica y marketing solo se activan después de aceptarlas en el banner. Puedes cambiar tu elección en cualquier momento desde \"Configurar cookies\" en el pie de página."
+    },
+    "legal": {
+      "title": "Aviso legal",
+      "body": "NOMAD es un producto en desarrollo. Los datos de la empresa, número de registro y dirección de contacto se publicarán aquí antes del lanzamiento."
+    }
+  }
+}

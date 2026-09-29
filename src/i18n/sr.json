@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "title": "NOMAD — Nosiljka za kuk (hip sling) za roditelje u pokretu",
+    "description": "Premium nosiljka za kuk (hip sling) za decu od 1 do 4 godine. Bolja podrška ramenu, kompaktna i brza za stavljanje. Od 79 €.",
+    "ogTitle": "NOMAD hip sling — sloboda kretanja sa mališanom",
+    "ogDescription": "Grad, planina, putovanja. Meka nosiljka za kuk za roditelje u pokretu. Lista čekanja je otvorena — od 79 €."
+  },
+  "nav": {
+    "joinWaitlist": "Prijavi se na listu",
+    "learnMore": "Saznaj više",
+    "languageLabel": "Jezik",
+    "skipToContent": "Preskoči na sadržaj"
+  },
+  "hero": {
+    "eyebrow": "Nosiljka za kuk (hip sling) · 1–4 godine · Uskoro",
+    "variants": {
+      "a": {
+        "headline": "Ponesi ih. Nastavi dalje.",
+        "subheadline": "NOMAD je meka nosiljka za kuk (hip sling) za mališane koji hoće gore, dole, pa opet gore. Široka podstavljena naramenica prijatnije raspoređuje težinu, dok duboki džep od tkanine drži dete blizu tvog kuka."
+      },
+      "b": {
+        "headline": "Napravljena za godine „uzmi me“.",
+        "subheadline": "Meka nosiljka za kuk sa podstavljenom, podesivom naramenicom za bolju raspodelu težine. Staje u mali prostor i stavlja se za par sekundi — za roditelje u pokretu."
+      }
+    },
+    "price": "Od 79 €",
+    "cta": "Prijavi se na listu",
+    "secondary": "Saznaj više",
+    "imageAlt": "Majka šeta sunčanim gradom sa mališanom u zelenoj NOMAD nosiljci za kuk tipa hip sling",
+    "badges": [
+      "Podstavljena naramenica",
+      "Kompaktna",
+      "Brzo stavljanje"
+    ]
+  },
+  "problem": {
+    "eyebrow": "Problem",
+    "title": "Neće u naručje. Dok ne hoće. Na svakih 40 sekundi.",
+    "items": [
+      {
+        "title": "Gore. Dole. Opet gore.",
+        "text": "Između prve i četvrte godine deca hodaju, staju, trče i stalno traže da ih uzmeš. Nijedna kolica ni klasična nosiljka ne prate taj ritam."
+      },
+      {
+        "title": "Jedna ruka trpi sve.",
+        "text": "Nošenje 12–18 kg na jednom kuku opterećuje rame, zglob i donji deo leđa. Većina roditelja to oseti do kraja dana."
+      },
+      {
+        "title": "Klasične nosiljke su previše.",
+        "text": "Strukturirane nosiljke su glomazne, tople i spore za oblačenje. Za pet minuta kroz pijacu, niko se ne trudi."
+      }
+    ]
+  },
+  "solution": {
+    "eyebrow": "Rešenje",
+    "title": "Meka podrška za dete. Bolja ravnoteža za tebe.",
+    "intro": "NOMAD je meka, oblikovana nosiljka za kuk (hip sling) koja se nosi dijagonalno preko jednog ramena. Duboki džep od tkanine pridržava dete na tvom kuku, a široka, podstavljena i podesiva naramenica udobnije raspoređuje težinu — bez čvrste platforme i pojasa oko struka.",
+    "features": [
+      {
+        "title": "Tvoja ruka odmara",
+        "text": "Duboki džep od tkanine drži dete uz tvoje telo, pa ga rukom usmeravaš i grliš umesto da nosiš svu težinu."
+      },
+      {
+        "title": "Bolja ergonomija ramena",
+        "text": "Široka, podstavljena i podesiva naramenica preko tela raspoređuje pritisak na rame za stabilnije i udobnije nošenje."
+      },
+      {
+        "title": "Kompaktna za putovanja",
+        "text": "Meka nosiljka se sklapa u ranac, torbu za pelene ili ispod kolica. Staje u ručni prtljag."
+      },
+      {
+        "title": "Brzo gore, brzo dole",
+        "text": "Prebaci je preko jednog ramena, smesti dete u džep i kreni — idealno za sva ona „gore-dole“ raspoloženja."
+      },
+      {
+        "title": "Premium, izdržljivi materijali",
+        "text": "Pamučno platno sa teksturom, ojačani šavovi i pažljivo birani detalji za svakodnevne avanture."
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Gde ide",
+    "title": "Napravljena za način na koji se zaista krećeš.",
+    "items": [
+      {
+        "key": "city",
+        "title": "Grad",
+        "text": "Pijace, stepenice, kafići. Dva minuta nošenja, spusti, pa opet.",
+        "alt": "Majka nosi mališana u zelenoj hip sling nosiljci sunčanom gradskom ulicom"
+      },
+      {
+        "key": "trail",
+        "title": "Planina",
+        "text": "Za poslednji kilometar kada male noge odustanu. Ide uz tvoj ranac.",
+        "alt": "Otac nosi mališana u zelenoj hip sling nosiljci na planinskoj stazi"
+      },
+      {
+        "key": "travel",
+        "title": "Putovanja",
+        "text": "Bezbednosne kontrole, ukrcavanje, peroni. Jedna ruka slobodna za kofer.",
+        "alt": "Otac nosi mališana u zelenoj hip sling nosiljci kroz železničku stanicu"
+      },
+      {
+        "key": "work",
+        "title": "Rad i istraživanje",
+        "text": "Digitalni nomad sa detetom na kuku i laptopom pod rukom.",
+        "alt": "Majka sa laptopom nosi mališana u zelenoj hip sling nosiljci u kafiću"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Cena",
+    "title": "Od 79 €",
+    "text": "Konačna cena zavisi od modela, materijala i dodatne opreme koju izabereš. Linija dodataka — torbica za odlaganje, zaštita od kiše i putna torba — stiže sa lansiranjem.",
+    "note": "Bez plaćanja sada. Prijava na listu je besplatna i donosi rani pristup i cenu po lansiranju.",
+    "cta": "Rezerviši mesto"
+  },
+  "safety": {
+    "eyebrow": "Bezbednost i standardi",
+    "title": "Dizajnirana po evropskim standardima.",
+    "items": [
+      {
+        "title": "EN 13209-2",
+        "text": "NOMAD se razvija tako da ispuni evropski bezbednosni standard EN 13209-2 za meke nosiljke za decu."
+      },
+      {
+        "title": "OEKO-TEX® Standard 100",
+        "text": "NOMAD se razvija sa namerom da koristi tkanine i komponente koje ispunjavaju zahteve OEKO-TEX® Standard 100 za štetne supstance."
+      }
+    ],
+    "disclaimer": "NOMAD je u razvoju. Sertifikaciona testiranja biće završena pre lansiranja; ne tvrdimo da smo sertifikovani dok sertifikat ne bude izdat."
+  },
+  "faq": {
+    "eyebrow": "Česta pitanja",
+    "title": "Pitanja, odgovoreno.",
+    "items": [
+      {
+        "id": "launch",
+        "q": "Kada NOMAD izlazi?",
+        "a": "Cilj nam je prvo izdanje u 2027. Članovi liste čekanja saznaju prvi i dobijaju rani pristup."
+      },
+      {
+        "id": "age",
+        "q": "Za koji uzrast i težinu je namenjena?",
+        "a": "NOMAD je dizajnirana za decu od oko 1 godine (koja samostalno sede) do 4 godine, okvirno 9–20 kg. Konačna ograničenja biće potvrđena nakon bezbednosnih testova."
+      },
+      {
+        "id": "price",
+        "q": "Koliko će koštati?",
+        "a": "Od 79 €. Konačna cena zavisi od modela, materijala i dodatne opreme. Članovi liste dobijaju cenu po lansiranju."
+      },
+      {
+        "id": "shipping",
+        "q": "U koje zemlje se prvo šalje?",
+        "a": "Prvo Španija i Srbija, zatim šira EU. Ostali regioni slede prema interesovanju — reci nam gde si u formularu."
+      },
+      {
+        "id": "data",
+        "q": "Kako se koriste moji podaci?",
+        "a": "Tvoj imejl koristimo samo da te obavestimo o lansiranju NOMAD-a. Odgovore čuvamo radi planiranja proizvodnje i isporuke. Možeš se odjaviti ili zatražiti brisanje podataka u bilo kom trenutku — pogledaj Politiku privatnosti."
+      }
+    ]
+  },
+  "waitlist": {
+    "eyebrow": "Lista čekanja",
+    "title": "Budi prvi u redu.",
+    "text": "Rani pristup, cena po lansiranju i glas o tome koje dodatke prvo pravimo.",
+    "fields": {
+      "email": "Imejl",
+      "emailPlaceholder": "ti@primer.com",
+      "country": "Zemlja",
+      "countryPlaceholder": "Izaberi zemlju",
+      "childAge": "Uzrast deteta",
+      "mainUse": "Glavna namena",
+      "consentBefore": "Slažem se da primam obaveštenja o lansiranju NOMAD-a i prihvatam ",
+      "consentLink": "Politiku privatnosti",
+      "consentAfter": ".",
+      "website": "Ostavi ovo polje prazno"
+    },
+    "childAges": {
+      "under_1": "Mlađe od 1 godine",
+      "1_2": "1–2 godine",
+      "2_3": "2–3 godine",
+      "3_4": "3–4 godine",
+      "4_plus": "4+"
+    },
+    "mainUses": {
+      "city": "Grad",
+      "nature": "Priroda i planinarenje",
+      "travel": "Putovanja",
+      "all": "Sve navedeno"
+    },
+    "countries": {
+      "OTHER": "Druga zemlja"
+    },
+    "submit": "Prijavi se na listu",
+    "submitting": "Prijava…",
+    "errors": {
+      "email": "Unesi ispravnu imejl adresu.",
+      "country": "Izaberi zemlju.",
+      "childAge": "Izaberi uzrast deteta.",
+      "mainUse": "Reci nam za šta bi je uglavnom koristio/la.",
+      "consent": "Prihvati Politiku privatnosti da nastaviš.",
+      "duplicate": "Već si na listi — javljamo se uskoro.",
+      "generic": "Nešto je pošlo naopako. Pokušaj ponovo za trenutak."
+    },
+    "success": {
+      "title": "Upisan/a si.",
+      "text": "Hvala na prijavi. Pišemo ti čim NOMAD bude spreman — sa cenom po lansiranju.",
+      "share": "Podeli sa prijateljem",
+      "whatsapp": "Podeli na WhatsApp-u",
+      "copy": "Kopiraj link",
+      "copied": "Link kopiran",
+      "shareText": "Pogledaj NOMAD — mekanu nosiljku za kuk (hip sling) za mališane i roditelje u pokretu. Prijavi se na listu:"
+    }
+  },
+  "footer": {
+    "tagline": "Nosiljka za kuk (hip sling) za roditelje u pokretu.",
+    "privacy": "Politika privatnosti",
+    "cookies": "Politika kolačića",
+    "legal": "Pravno obaveštenje",
+    "instagram": "Instagram",
+    "cookieSettings": "Podešavanja kolačića",
+    "rights": "Sva prava zadržana."
+  },
+  "cookie": {
+    "title": "Kolačići, ukratko.",
+    "text": "Koristimo kolačiće da razumemo kako se stranica koristi i, ako dozvoliš, da merimo naše oglase. Ništa se ne uključuje dok ne izabereš.",
+    "acceptAll": "Prihvati sve",
+    "rejectAll": "Odbij sve",
+    "customize": "Prilagodi",
+    "save": "Sačuvaj izbor",
+    "necessary": "Neophodni",
+    "necessaryDesc": "Potrebni da sajt radi. Uvek uključeni.",
+    "analytics": "Analitika",
+    "analyticsDesc": "Pomaže nam da vidimo koje delove ljudi čitaju i gde odustaju.",
+    "marketing": "Marketing",
+    "marketingDesc": "Omogućava nam da merimo da li naši oglasi na Instagramu i pretraživačima stižu do pravih roditelja."
+  },
+  "legalPages": {
+    "back": "Nazad na NOMAD",
+    "placeholder": "Ova stranica je privremena. Pun tekst biće objavljen pre lansiranja.",
+    "privacy": {
+      "title": "Politika privatnosti",
+      "body": "Prikupljamo imejl adresu i odgovore koje daš u formularu za listu čekanja, kao i osnovne tehničke podatke o tome kako si stigao/la na ovu stranicu (parametri kampanje i sajt sa kog dolaziš). Te podatke koristimo da te obavestimo o lansiranju NOMAD-a i da planiramo proizvodnju i isporuku. Podaci se bezbedno čuvaju u EU. U svakom trenutku možeš zatražiti pristup, ispravku ili brisanje tako što ćeš nas kontaktirati."
+    },
+    "cookies": {
+      "title": "Politika kolačića",
+      "body": "Ovaj sajt koristi neophodne kolačiće da zapamti tvoj jezik i izbor saglasnosti. Analitički i marketinški kolačići uključuju se tek nakon što ih prihvatiš u baneru. Izbor možeš promeniti u bilo kom trenutku preko „Podešavanja kolačića“ u podnožju."
+    },
+    "legal": {
+      "title": "Pravno obaveštenje",
+      "body": "NOMAD je proizvod u razvoju. Podaci o kompaniji, matični broj i adresa za kontakt biće objavljeni ovde pre lansiranja."
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "title": "NOMAD — The hip sling carrier for parents on the move",
+    "description": "A premium hip sling carrier for children aged 1–4. Better shoulder support, packs small, goes on in seconds. From €79. Join the waitlist.",
+    "ogTitle": "NOMAD hip sling carrier — freedom of movement with your toddler",
+    "ogDescription": "City, trail, travel. The soft hip sling carrier built for parents who keep moving. Join the waitlist — from €79."
+  },
+  "nav": {
+    "joinWaitlist": "Join the waitlist",
+    "learnMore": "Learn more",
+    "languageLabel": "Language",
+    "skipToContent": "Skip to content"
+  },
+  "hero": {
+    "eyebrow": "Hip sling carrier · Ages 1–4 · Launching soon",
+    "variants": {
+      "a": {
+        "headline": "Carry them. Keep moving.",
+        "subheadline": "NOMAD is a soft hip sling carrier for toddlers who want up, down and up again. A wide padded shoulder strap distributes the load more comfortably, while the deep fabric pocket keeps them close on your hip."
+      },
+      "b": {
+        "headline": "Made for the up-and-down years.",
+        "subheadline": "A soft hip sling carrier with a padded, adjustable shoulder strap for better weight distribution. It packs small and slips on in seconds — made for parents who keep moving."
+      }
+    },
+    "price": "From €79",
+    "cta": "Join the waitlist",
+    "secondary": "Learn more",
+    "imageAlt": "Mother walking through a sunny city with a toddler sitting in a sage-green NOMAD hip sling carrier",
+    "badges": [
+      "Padded shoulder strap",
+      "Packs small",
+      "Quick on and off"
+    ]
+  },
+  "problem": {
+    "eyebrow": "The problem",
+    "title": "Toddlers don't want to be carried. Until they do. Every 40 seconds.",
+    "items": [
+      {
+        "title": "Up. Down. Up again.",
+        "text": "Between 1 and 4, kids walk, stop, run, and demand to be picked up — constantly. No stroller or full carrier keeps up with that rhythm."
+      },
+      {
+        "title": "One arm takes the hit.",
+        "text": "Carrying 12–18 kg on one hip strains your shoulder, wrist and lower back. Most parents feel it by the end of the day."
+      },
+      {
+        "title": "Full carriers are overkill.",
+        "text": "Structured carriers are bulky, hot and slow to put on. For a five-minute carry through the market, nobody bothers."
+      }
+    ]
+  },
+  "solution": {
+    "eyebrow": "The solution",
+    "title": "Soft support for their seat. Better balance for you.",
+    "intro": "NOMAD is a soft, structured hip sling worn diagonally over one shoulder. A deep fabric pocket supports your child on your hip, while the wide padded strap adjusts to spread the load more comfortably — with no rigid platform or waist belt.",
+    "features": [
+      {
+        "title": "Your arm gets a break",
+        "text": "The deep fabric pocket supports your child close to your body, so your arm guides and cuddles instead of carrying the full load."
+      },
+      {
+        "title": "Better shoulder ergonomics",
+        "text": "A wide, padded and adjustable cross-body strap spreads pressure across the shoulder for a steadier, more comfortable carry."
+      },
+      {
+        "title": "Packs small for travel",
+        "text": "The soft fabric sling folds into a backpack, diaper bag or under a stroller. Cabin-bag friendly."
+      },
+      {
+        "title": "Quick on, quick off",
+        "text": "Slip it over one shoulder, settle your toddler into the pocket, and go — ideal for all those up-and-down moments."
+      },
+      {
+        "title": "Premium, durable materials",
+        "text": "Textured cotton canvas, reinforced stitching and carefully chosen details made for everyday adventures."
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Where it goes",
+    "title": "Built for the way you actually move.",
+    "items": [
+      {
+        "key": "city",
+        "title": "City",
+        "text": "Markets, metro stairs, café stops. Carry for two minutes, set down, carry again.",
+        "alt": "Mother carrying a toddler in a sage-green hip sling on a sunny city street"
+      },
+      {
+        "key": "trail",
+        "title": "Trail",
+        "text": "For the last kilometre when little legs give up. Pairs with your daypack.",
+        "alt": "Father carrying a toddler in a sage-green hip sling on a mountain trail"
+      },
+      {
+        "key": "travel",
+        "title": "Travel",
+        "text": "Security lines, boarding, train platforms. One hand free for the suitcase.",
+        "alt": "Father carrying a toddler in a sage-green hip sling while walking through a train station"
+      },
+      {
+        "key": "work",
+        "title": "Work & explore",
+        "text": "Digital nomad life with a kid on your hip and a laptop under your arm.",
+        "alt": "Mother with a laptop carrying a toddler in a sage-green hip sling at a café"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "From €79",
+    "text": "The final price depends on the model, materials and accessories you choose. A line of accessories — storage pouch, weather cover and travel bag — is coming with the launch.",
+    "note": "No payment now. Joining the waitlist is free and gets you early access and launch pricing.",
+    "cta": "Reserve my spot"
+  },
+  "safety": {
+    "eyebrow": "Safety & standards",
+    "title": "Designed to European standards.",
+    "items": [
+      {
+        "title": "EN 13209-2",
+        "text": "NOMAD is being developed to meet the EU safety standard EN 13209-2 for soft child carriers."
+      },
+      {
+        "title": "OEKO-TEX® Standard 100",
+        "text": "NOMAD is being developed to use fabrics and components that meet OEKO-TEX® Standard 100 requirements for harmful substances."
+      }
+    ],
+    "disclaimer": "NOMAD is in development. Certification testing will be completed before launch; we do not claim certification until it is issued."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, answered.",
+    "items": [
+      {
+        "id": "launch",
+        "q": "When does NOMAD launch?",
+        "a": "We're targeting a first release in 2027. Waitlist members hear first and get early access."
+      },
+      {
+        "id": "age",
+        "q": "What age and weight range is it for?",
+        "a": "NOMAD is designed for children from about 1 year (sitting independently) up to 4 years, roughly 9–20 kg. Final limits will be confirmed after safety testing."
+      },
+      {
+        "id": "price",
+        "q": "How much will it cost?",
+        "a": "From €79. The final price depends on the model, materials and accessories. Waitlist members get launch pricing."
+      },
+      {
+        "id": "shipping",
+        "q": "Which countries ship first?",
+        "a": "Spain and Serbia first, then the wider EU. Other regions will follow based on demand — tell us where you are in the form."
+      },
+      {
+        "id": "data",
+        "q": "How is my data used?",
+        "a": "We use your email only to update you about NOMAD's launch. We store the answers you give us to plan production and shipping. You can unsubscribe or ask us to delete your data at any time — see our Privacy Policy."
+      }
+    ]
+  },
+  "waitlist": {
+    "eyebrow": "Waitlist",
+    "title": "Be first in line.",
+    "text": "Early access, launch pricing, and a say in which accessories we build first.",
+    "fields": {
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "country": "Country",
+      "countryPlaceholder": "Select your country",
+      "childAge": "Child's age",
+      "mainUse": "Main use",
+      "consentBefore": "I agree to receive launch updates from NOMAD and accept the ",
+      "consentLink": "Privacy Policy",
+      "consentAfter": ".",
+      "website": "Leave this field empty"
+    },
+    "childAges": {
+      "under_1": "Under 1",
+      "1_2": "1–2 years",
+      "2_3": "2–3 years",
+      "3_4": "3–4 years",
+      "4_plus": "4+"
+    },
+    "mainUses": {
+      "city": "City",
+      "nature": "Nature & hiking",
+      "travel": "Travel",
+      "all": "All of these"
+    },
+    "countries": {
+      "OTHER": "Other"
+    },
+    "submit": "Join the waitlist",
+    "submitting": "Joining…",
+    "errors": {
+      "email": "Please enter a valid email address.",
+      "country": "Please select your country.",
+      "childAge": "Please select your child's age.",
+      "mainUse": "Please tell us how you'd mainly use it.",
+      "consent": "Please accept the Privacy Policy to continue.",
+      "duplicate": "You're already on the list — we'll be in touch soon.",
+      "generic": "Something went wrong. Please try again in a moment."
+    },
+    "success": {
+      "title": "You're in.",
+      "text": "Thanks for joining. We'll email you as soon as NOMAD is ready — and you'll get launch pricing.",
+      "share": "Share with a friend",
+      "whatsapp": "Share on WhatsApp",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "shareText": "Check out NOMAD — a soft hip sling carrier for toddlers, made for parents on the move. Join the waitlist:"
+    }
+  },
+  "footer": {
+    "tagline": "Soft hip sling carrier for parents on the move.",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy",
+    "legal": "Legal notice",
+    "instagram": "Instagram",
+    "cookieSettings": "Cookie settings",
+    "rights": "All rights reserved."
+  },
+  "cookie": {
+    "title": "Cookies, briefly.",
+    "text": "We use cookies to understand how people use this page and, if you allow it, to measure our ads. Nothing is set until you choose.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "customize": "Customize",
+    "save": "Save choices",
+    "necessary": "Necessary",
+    "necessaryDesc": "Required for the site to work. Always on.",
+    "analytics": "Analytics",
+    "analyticsDesc": "Helps us understand which sections people read and where they drop off.",
+    "marketing": "Marketing",
+    "marketingDesc": "Lets us measure whether our Instagram and search ads reach the right parents."
+  },
+  "legalPages": {
+    "back": "Back to NOMAD",
+    "placeholder": "This page is a placeholder. The full text will be published before launch.",
+    "privacy": {
+      "title": "Privacy Policy",
+      "body": "We collect the email address and the answers you provide in the waitlist form, plus basic technical information about how you arrived at this page (campaign parameters and referring site). We use this data to inform you about NOMAD's launch and to plan production and shipping. Your data is stored securely within the EU. You can request access, correction or deletion at any time by contacting us."
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "body": "This site uses strictly necessary cookies to remember your language and consent choices. Analytics and marketing cookies are only set after you accept them in the cookie banner. You can change your choice at any time via \"Cookie settings\" in the footer."
+    },
+    "legal": {
+      "title": "Legal notice",
+      "body": "NOMAD is a product in development. Company details, registration number and contact address will be listed here before launch."
+    }
+  }
+}
