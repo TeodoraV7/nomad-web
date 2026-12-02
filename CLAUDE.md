@@ -1,237 +1,237 @@
-# CLAUDE.md — NOMAD web
+# CLAUDE.md — NOMAD website
 
-Višejezični pre-launch landing sajt sa waitlistom za **NOMAD**, soft hip sling carrier za roditelje
-dece od 1 do 4 godine. Sajt se razvija paralelno u **Lovable-u** (vizuelni editor, AI izmene) i
-ovde (Claude Code). Podaci se čuvaju u **sopstvenom Supabase projektu** (ne u Lovable Cloud bazi).
+Multilingual (EN / ES / SR) pre-launch landing page with a waitlist for **NOMAD**, a premium soft
+hip sling carrier for children aged 1–4. The site is developed in parallel in **Lovable** (visual
+editor, AI edits) and here in Claude Code. Data is stored in the **owner's own Supabase project**,
+not in a Lovable Cloud database.
 
-- `README.md`: originalni spec/prompt sa kojim je sajt napravljen u Lovable-u (sekcije, i18n,
-  waitlist, analitika, A/B). Delimično zastareo: šema baze i pozicioniranje proizvoda su se
-  promenili, pa važi ono što piše ovde.
-- `.lovable/plan.md`: poslednji Lovable plan (redizajn: boje, tipografija, copy).
-- `AGENTS.md`: Lovable upravlja blokom između `LOVABLE:BEGIN/END`; ne menjaj ga ručno.
+Documentation map:
+
+- [`docs/00_data_architecture.md`](docs/00_data_architecture.md): Supabase schema, event contract,
+  attribution and A/B, path to BigQuery, privacy. Source of truth for data; imported below.
+- [`README.md`](README.md): project overview and status.
+- [`docs/lovable_build_spec.md`](docs/lovable_build_spec.md): the original Lovable prompt. Outdated
+  where its header says so.
+- [`.lovable/plan.md`](.lovable/plan.md): latest Lovable plan (visual and copy refresh).
+- [`AGENTS.md`](AGENTS.md): Lovable manages the block between `LOVABLE:BEGIN/END`. Do not edit it.
+
+## Market validation context
+
+The site is the behavioural test (Phase 5, plus infrastructure for Phase 6) of
+[`TeodoraV7/hip-sling-market-analysis`](https://github.com/TeodoraV7/hip-sling-market-analysis),
+a separate repo with the survey, BigQuery pipeline and go / no-go analysis. Relevant docs there:
+`docs/00_data_architecture.md` (warehouse, privacy rules), `docs/01_hypotheses.md` (kill criteria,
+unit economics floor), `docs/05_competitive_pricing.md` (competitors, category taxonomy, prices).
+
+What this means for work here:
+
+- The site exists to **measure behaviour**: signups, conversion by channel and hero variant, and
+  later cost per signup. Changes to event names or parameters, UTM capture, hero variants, form
+  fields or the price anchor are **experiment changes**. Keep `docs/00_data_architecture.md` in
+  sync and tell the user, so the change can be recorded in the analysis repo.
+- Ingestion and transformation of website data into BigQuery belong in the analysis repo, not here.
+- Survey findings are not final. Do not put survey statistics on the site.
 
 ## Stack
 
-| Sloj             | Tehnologija                                                                                         |
-| ---------------- | --------------------------------------------------------------------------------------------------- |
-| Framework        | **TanStack Start** (React 19, SSR, server funkcije) + TanStack Router (file-based)                  |
-| Build            | Vite 8 preko `@lovable.dev/vite-tanstack-config`, Nitro (default target: Cloudflare)                |
-| Jezik            | TypeScript, vrlo strog `tsconfig` (vidi Konvencije koda)                                            |
-| Stil             | Tailwind CSS v4 (tokeni u `src/styles.css`, `@theme inline`), shadcn/ui (`new-york`), lucide ikone  |
-| Forme/validacija | Ručna validacija na klijentu + **zod** na serveru                                                   |
-| Podaci           | Supabase (Postgres) preko `@supabase/supabase-js`; upis isključivo kroz RPC sa service role ključem |
-| Analitika        | `window.dataLayer` + GTM (opciono, `VITE_GTM_ID`), Google Consent Mode v2                           |
-| Package manager  | **bun** (`bun.lock`, `bunfig.toml`). README pominje npm, ali lockfile je bun                        |
+| Layer              | Technology                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| Framework          | **TanStack Start** (React 19, SSR, server functions) + TanStack Router (file-based)                   |
+| Build              | Vite 8 via `@lovable.dev/vite-tanstack-config`, Nitro (default target: Cloudflare)                    |
+| Language           | TypeScript with a very strict `tsconfig` (see Code conventions)                                       |
+| Styling            | Tailwind CSS v4 (tokens in `src/styles.css`, `@theme inline`), shadcn/ui (`new-york`), lucide icons   |
+| Forms / validation | Hand-written client validation + **zod** on the server                                                |
+| Data               | Supabase (Postgres) via `@supabase/supabase-js`; writes only through an RPC with the service role key |
+| Analytics          | `window.dataLayer` + GTM (optional, `VITE_GTM_ID`), Google Consent Mode v2                            |
+| Package manager    | **bun** (`bun.lock`, `bunfig.toml`)                                                                   |
 
-Nema test frameworka.
+There is no test framework.
 
-## Komande
+## Commands
 
 ```bash
-bun install          # instalacija (bunfig: paketi mlađi od 24h se preskaču)
+bun install          # install (bunfig skips package versions younger than 24h)
 bun run dev          # dev server
-bun run lint         # ESLint + Prettier (preko eslint-plugin-prettier)
-bunx tsc --noEmit    # typecheck (Vite build NE proverava tipove)
-bun run build        # produkcioni build
+bun run lint         # ESLint + Prettier (via eslint-plugin-prettier)
+bunx tsc --noEmit    # typecheck (the Vite build does NOT check types)
+bun run build        # production build
 bun run format       # prettier --write .
 ```
 
-Pre svakog commita koji ide ka `main`-u: `bun run lint`, `bunx tsc --noEmit` i `bun run build`
-moraju da prođu.
+Before anything is merged into `main`: `bun run lint`, `bunx tsc --noEmit` and `bun run build`
+must pass.
 
-## Struktura
+## Structure
 
 ```
 src/
-  routes/                  file-based rute (vidi src/routes/README.md)
-    __root.tsx             HTML shell, fontovi, Consent Mode bootstrap skripta
-    index.tsx              "/" → detekcija jezika → redirect na /en | /es | /sr
+  routes/                  file-based routes (see src/routes/README.md)
+    __root.tsx             HTML shell, fonts, Consent Mode bootstrap script
+    index.tsx              "/" → language detection → redirect to /en | /es | /sr
     $lang.tsx              layout: Header, Footer, CookieBanner, LandingProvider
     $lang.index.tsx        landing (Hero, Problem, Solution, UseCases, Pricing, Safety, Faq, WaitlistForm)
-    $lang.{privacy,cookies,legal}.tsx   placeholder pravne stranice
-  routeTree.gen.ts         AUTO-GENERISAN, ne menjati ručno
-  components/landing/      komponente landing stranice + LandingContext (locale, t, heroVariant)
-  components/ui/           shadcn/ui komponente
-  config/site.ts           GTM_ID, SITE_URL, A/B flag, liste zemalja, CHILD_AGES, MAIN_USES
-  i18n/{en,es,sr}.json     SAV tekst sajta; index.ts: LOCALES, detekcija, localStorage
+    $lang.{privacy,cookies,legal}.tsx   placeholder legal pages
+  routeTree.gen.ts         AUTO-GENERATED, never edit by hand
+  components/landing/      landing page components + LandingContext (locale, t, heroVariant)
+  components/ui/           shadcn/ui components
+  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES
+  i18n/{en,es,sr}.json     ALL site copy; index.ts: LOCALES, detection, localStorage
   lib/
-    waitlist.functions.ts  server funkcija joinWaitlist (zod + honeypot + RPC)
-    locale.functions.ts    server funkcija za Accept-Language detekciju
-    analytics.ts           jedini modul za tracking: track(), updateConsent(), bootstrap skripta
-    attribution.ts         UTM + referrer u sessionStorage (prvo sletanje)
-    consent.ts             cookie izbor u localStorage
-    experiment.ts          hero A/B dodela (?variant= > localStorage > 50/50)
+    waitlist.functions.ts  server function joinWaitlist (zod + honeypot + RPC)
+    locale.functions.ts    server function for Accept-Language detection
+    analytics.ts           the only tracking module: track(), updateConsent(), bootstrap script
+    attribution.ts         UTMs + referrer in sessionStorage (first landing)
+    consent.ts             cookie choice in localStorage
+    experiment.ts          hero A/B assignment (?variant= > localStorage > 50/50)
     seo.ts                 buildHead(): meta, OG, canonical, hreflang
-  integrations/supabase/   AUTO-GENERISANO od Lovable-a (vidi Supabase)
-  start.ts                 request middleware: error handler + CSRF zaštita server funkcija
-  server.ts                SSR entry wrapper (lepa 500 stranica)
+  integrations/supabase/   AUTO-GENERATED by Lovable (see Supabase)
+  start.ts                 request middleware: error handler + CSRF protection for server functions
+  server.ts                SSR entry wrapper (friendly 500 page)
 supabase/
   config.toml              project_id
-  migrations/              SQL migracije (primenjuju se RUČNO, vidi dole)
+  migrations/              SQL migrations (see Supabase workflow)
+docs/                      data architecture, original build spec
 ```
 
-## Konvencije koda
+## Code conventions
 
-- **Server kod**: `*.functions.ts` = `createServerFn` (ulazi u client bundle kao RPC stub, pa
-  bez top-level importa server-only modula). `*.server.ts` = samo server. `supabaseAdmin` se
-  učitava dinamički unutar handlera:
+- **Server code**: `*.functions.ts` = `createServerFn`. These ship to the client bundle as RPC
+  stubs, so no top-level imports of server-only modules. `*.server.ts` = server only. Load
+  `supabaseAdmin` dynamically inside the handler:
   `const { supabaseAdmin } = await import("@/integrations/supabase/client.server");`
-  Ne koristi Next.js paket `server-only` (ESLint ga blokira).
-- **TS strogost**: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
-  `noPropertyAccessFromIndexSignature`. Zato `import.meta.env["VITE_X"]` i `process.env["X"]`
-  sa uglastim zagradama.
-- **Importi** preko aliasa `@/` (→ `src/`).
-- **Prettier**: širina 100, dvostruki navodnici, `;`, trailing commas.
-- **Rute**: TanStack konvencije (`$param`, `{-$opt}`, `$` splat). Nema `src/pages/` niti
-  Next/Remix layouta.
-- **i18n**: nema hardkodovanog teksta u komponentama. Svaki novi ključ se dodaje u **sva tri**
-  fajla (`en`, `es`, `sr`). `Dictionary = typeof en`, pa je `en.json` izvor tipova. Srpski je
-  **latinica** (`sr-Latn`). Sva tri fajla trenutno imaju iste ključeve i tako treba da ostane.
-- **Analitika**: sve ide kroz `track()` iz `lib/analytics.ts`. Novi događaj prvo dodaj u
-  `AnalyticsEvent` union. Imena su `snake_case`, a `language` i `hero_variant` se dodaju
-  automatski.
-- **Stil**: koristi semantičke tokene i postojeće utility klase (`container-nomad`, `display-lg`,
-  `eyebrow`, `grain`, boje `moss`, `sand`, `terracotta`...) iz `src/styles.css`, ne hex vrednosti.
-- **`vite.config.ts`**: ne dodaji pluginove koje Lovable config već uključuje (React, Tailwind,
-  tsconfig paths, Nitro...), jer se app tada lomi zbog duplikata.
+  Do not use the Next.js `server-only` package (ESLint blocks it).
+- **Strict TS**: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
+  `noPropertyAccessFromIndexSignature`. Hence `import.meta.env["VITE_X"]` and `process.env["X"]`
+  with brackets.
+- **Imports** use the `@/` alias (→ `src/`).
+- **Prettier**: width 100, double quotes, semicolons, trailing commas.
+- **Routes**: TanStack conventions (`$param`, `{-$opt}`, `$` splat). No `src/pages/` and no
+  Next/Remix layouts.
+- **i18n**: no hardcoded copy in components. Every new key goes into **all three** files (`en`,
+  `es`, `sr`). `Dictionary = typeof en`, so `en.json` defines the types. Serbian uses **Latin
+  script** (`sr-Latn`). All three files currently have identical keys; keep it that way.
+- **Analytics**: everything goes through `track()` in `lib/analytics.ts`. Add a new event to the
+  `AnalyticsEvent` union first, and to the event contract in `docs/00_data_architecture.md`. Names
+  are `snake_case`; `language` and `hero_variant` are added automatically.
+- **Styling**: use the semantic tokens and existing utility classes (`container-nomad`,
+  `display-lg`, `eyebrow`, `grain`, colours `moss`, `sand`, `terracotta`…) from `src/styles.css`,
+  not hex values.
+- **`vite.config.ts`**: do not add plugins the Lovable config already includes (React, Tailwind,
+  tsconfig paths, Nitro…). Duplicates break the app.
 
 ## Supabase
 
-### Pristup i bezbednost
+### Rules
 
-- **RLS je uključen na svim tabelama, a polisa nema.** `anon` i `authenticated` nemaju nikakav
-  pristup. Browser klijent (`integrations/supabase/client.ts`) **ne može** da čita ni piše waitlist
-  podatke, i tako treba da ostane.
-- Jedini put upisa: `WaitlistForm` → server fn `joinWaitlist` (zod validacija, honeypot polje
-  `website`) → `supabaseAdmin.rpc("join_waitlist", { p })` → `SECURITY DEFINER` funkcija upisuje
-  sve tri tabele u jednoj transakciji. `EXECUTE` ima samo `service_role`.
-- Duplikat email-a → Postgres `23505` → `{ ok: false, error: "duplicate" }` (prijateljska poruka).
-- Novo čitanje (npr. admin pregled ili export) ide samo na serveru, preko `supabaseAdmin`. Ako
-  nešto mora sa klijenta, dodaj eksplicitnu RLS polisu u migraciji, nikad ne gasi RLS.
+- **RLS is on for every table and there are no policies.** The browser client
+  (`integrations/supabase/client.ts`) cannot read or write waitlist data, and must not be given
+  access. Never disable RLS.
+- The only write path is `WaitlistForm` → `joinWaitlist` → `supabaseAdmin.rpc("join_waitlist")`.
+  New reads (admin view, export) run on the server with `supabaseAdmin`. If something truly must run
+  from the browser, add an explicit RLS policy in a migration.
+- Personal data goes **only** into `waitlist_signups`. `signup_attribution` stays free of it.
+- `country`, `child_age` and `main_use` have no CHECK constraint. Allowed values live in
+  `src/config/site.ts` and the zod schema. A new value means updating `config/site.ts` and all three
+  i18n files.
+- When the Privacy Policy changes, bump `policy_version` in `waitlist.functions.ts`.
+- A new form field means, together: migration (column + updated `join_waitlist`), zod schema,
+  payload in `joinWaitlist`, form, i18n, and `docs/00_data_architecture.md`.
 
-### Šema (`public`), izvor: `supabase/migrations/20260929_init_waitlist.sql`
+### Migration workflow
 
-**`waitlist_signups`**: jedina tabela sa PII podacima.
+- Every schema change is a **new file** in `supabase/migrations/`, named `YYYYMMDDHHMMSS_name.sql`
+  (Supabase CLI format). Never edit a migration that has already been applied.
+- The first migration (`20260929_init_waitlist.sql`) was applied manually in the Supabase SQL
+  Editor. Until the Supabase CLI is linked to the project, keep doing that and add
+  `-- Applied manually in Supabase SQL Editor on YYYY-MM-DD` to the file header. Once linked,
+  apply with `supabase db push`.
+- Lovable can also change the schema when Supabase is connected. Use one path per change, and make
+  sure the migration file always lands in `supabase/migrations/`.
+- Order: write the migration → apply it in Supabase → regenerate `types.ts` → only then merge code
+  that depends on it into `main` (`main` syncs with Lovable and is deployed).
+- Write migrations idempotently where possible (`if not exists`, `create or replace`). For new
+  functions always `revoke ... from public, anon, authenticated` plus an explicit `grant`.
 
-| Kolona                            | Tip                                  | Napomena                                                                                      |
-| --------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `id`                              | uuid PK                              | `gen_random_uuid()`                                                                           |
-| `email`                           | citext NOT NULL UNIQUE               | case-insensitive (ekstenzija `citext`)                                                        |
-| `country`                         | text NOT NULL                        | ISO-2 kod ili `OTHER` (`config/site.ts`)                                                      |
-| `child_age`                       | text                                 | `under_1` · `1_2` · `2_3` · `3_4` · `4_plus`                                                  |
-| `main_use`                        | text                                 | `city` · `nature` · `travel` · `all`                                                          |
-| `language`                        | text NOT NULL                        | `en` · `es` · `sr`                                                                            |
-| `status`                          | text NOT NULL default `pending`      | CHECK: `pending` · `confirmed` · `unsubscribed` (za budući double opt-in, sada se ne koristi) |
-| `confirmed_at`, `unsubscribed_at` | timestamptz                          | rezervisano za double opt-in                                                                  |
-| `created_at`                      | timestamptz NOT NULL default `now()` |                                                                                               |
+### Generated files and environment
 
-**`signup_attribution`**: **bez PII**, može da se spaja sa GA4. 1:1 sa signup-om.
+- `src/integrations/supabase/*` is generated by Lovable (`client.ts`, `client.server.ts`,
+  `auth-middleware.ts`, `previewAuthStorage.ts`). **Do not edit by hand.** `auth-middleware.ts` is
+  currently unused (the site has no login).
+- `types.ts` is generated from the database
+  (`supabase gen types typescript --project-id <id> > src/integrations/supabase/types.ts`, or via
+  Lovable). **Known issue:** it is currently empty because it was not regenerated after the manual
+  migration, so `rpc("join_waitlist")` is untyped. Regenerate after every schema change.
+- Environment variables:
+  - `.env` (committed): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` and their
+    `VITE_` variants. The publishable key is public by design.
+  - `SUPABASE_SERVICE_ROLE_KEY`: **server only, never in the repo.** `joinWaitlist` fails without
+    it. Set it as a secret in Lovable / the host, and locally in `.env.local` (ignored via `*.local`).
+  - Optional: `VITE_GTM_ID` (empty = GTM not loaded, `dataLayer` still works) and `VITE_SITE_URL`
+    (absolute canonical / OG URLs).
 
-| Kolona                                                                | Tip                                                   | Napomena                                            |
-| --------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------- |
-| `signup_id`                                                           | uuid PK, FK → `waitlist_signups.id` ON DELETE CASCADE |                                                     |
-| `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` | text                                                  | iz `lib/attribution.ts`                             |
-| `referrer`, `landing_path`                                            | text                                                  | prvo sletanje u sesiji                              |
-| `hero_variant`                                                        | text                                                  | `a` · `b`                                           |
-| `ga_client_id`, `ga_session_id`                                       | text                                                  | trenutno uvek `null` (popunjava se kad se doda GTM) |
-| `created_at`                                                          | timestamptz NOT NULL default `now()`                  |                                                     |
+### Schema and event contract
 
-**`consent_log`**: GDPR dokaz pristanka.
+@docs/00_data_architecture.md
 
-| Kolona           | Tip                                                         | Napomena                                                                              |
-| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `id`             | uuid PK                                                     |                                                                                       |
-| `signup_id`      | uuid NOT NULL, FK → `waitlist_signups.id` ON DELETE CASCADE |                                                                                       |
-| `consent_type`   | text NOT NULL                                               | trenutno `waitlist_email`                                                             |
-| `granted`        | boolean NOT NULL                                            |                                                                                       |
-| `policy_version` | text NOT NULL                                               | šalje ga `waitlist.functions.ts` (trenutno `2026-09-v0`), u funkciji je fallback `v0` |
-| `created_at`     | timestamptz NOT NULL default `now()`                        |                                                                                       |
+## Lovable sync
 
-**Funkcija `join_waitlist(p jsonb) returns uuid`**: `SECURITY DEFINER`, `search_path = public`.
-Čita ključeve iz `p` (email, country, child*age, main_use, language, utm*\*, referrer,
-landing_path, hero_variant, ga_client_id, ga_session_id, policy_version) i vraća `id` novog
-signup-a.
+- The GitHub repo `TeodoraV7/nomad-web` is connected to the Lovable project. **`main` is the
+  connected branch**: every commit on `main` shows up in the Lovable editor, and Lovable edits
+  arrive on `main` as commits from `gpt-engineer-app[bot]` / `Lovable`.
+- Lovable can push to `main` at any time. Before starting work and before merging, run
+  `git fetch origin main` and **merge** it (never rebase).
 
-Pravila za šemu:
+## Git: branches and commits
 
-- PII (email, ime, IP, telefon...) ide **samo** u `waitlist_signups`. `signup_attribution` mora
-  ostati bez PII.
-- Brisanje reda iz `waitlist_signups` kaskadno briše atribuciju i consent log (pravo na brisanje).
-- `child_age`, `main_use` i `country` nemaju CHECK u bazi. Dozvoljene vrednosti definišu
-  `config/site.ts` i zod šema. Nova vrednost = izmena u `config/site.ts` i u sva tri i18n fajla.
-- Kad se promeni Privacy Policy, podigni `policy_version` u `waitlist.functions.ts`.
-- Novo polje u formi znači: migracija (kolona + izmena `join_waitlist`), zod šema, payload u
-  `joinWaitlist`, forma i i18n. Sve to mora da ide zajedno.
-
-### Migracije
-
-- Migracije se trenutno **primenjuju ručno u Supabase SQL Editoru**. Fajl u `supabase/migrations/`
-  je zapis onoga što je primenjeno. U zaglavlju napiši `-- Applied manually in Supabase SQL Editor on YYYY-MM-DD`.
-- Nova migracija = **novi fajl** `YYYYMMDDHHMMSS_opis.sql` (Supabase CLI format). Nikad ne menjaj
-  već primenjenu migraciju.
-- Redosled: napiši migraciju → primeni je u Supabase-u → regeneriši tipove → tek onda na `main`
-  pushuj kod koji je koristi (`main` se sinhronizuje sa Lovable-om i deploy-uje se).
-- Pisati idempotentno gde može (`if not exists`, `create or replace`). Za nove funkcije uvek
-  `revoke ... from public, anon, authenticated` plus eksplicitni `grant`.
-
-### Generisani fajlovi i env
-
-- `src/integrations/supabase/*` generiše Lovable (`client.ts`, `client.server.ts`,
-  `auth-middleware.ts`, `previewAuthStorage.ts`). **Ne menjati ručno.** `auth-middleware.ts` se
-  trenutno ne koristi (sajt nema login).
-- `types.ts` se generiše iz baze (`supabase gen types typescript --project-id <id>` ili kroz
-  Lovable). **Poznat problem:** trenutno je prazan (nema tabela ni funkcija) jer nije regenerisan
-  posle ručne migracije, pa `rpc("join_waitlist")` nije tipiziran. Regeneriši ga posle svake
-  promene šeme.
-- Env promenljive:
-  - `.env` (commitovan): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` i
-    `VITE_` varijante. Publishable ključ je javan po dizajnu.
-  - `SUPABASE_SERVICE_ROLE_KEY`: **samo server, nikad u repo.** Bez njega `joinWaitlist` puca.
-    Postavlja se kao secret u Lovable-u / hostingu, a lokalno u `.env.local` (gitignored kroz `*.local`).
-  - Opciono: `VITE_GTM_ID` (prazno = GTM se ne učitava, dataLayer i dalje radi) i
-    `VITE_SITE_URL` (apsolutni canonical/OG URL-ovi).
-
-## Lovable sinhronizacija
-
-- GitHub repo `TeodoraV7/nomad-web` je povezan sa Lovable projektom. **`main` je povezana grana:**
-  svaki commit na `main` se pojavljuje u Lovable editoru, a Lovable izmene stižu na `main` kao
-  commitovi od `gpt-engineer-app[bot]` / `Lovable`.
-- Lovable može da pushuje na `main` u bilo kom trenutku. Pre rada i pre merge-a uradi
-  `git fetch origin main` i **merge** (ne rebase).
-
-## Pravila za commitove
-
-1. **Nikad ne prepisuj objavljenu istoriju**: bez `push --force`, bez rebase/amend/squash
-   commitova koji su već pushovani. To lomi istoriju na Lovable strani i gubi se istorija projekta.
-   Ispravka greške = novi commit (ili `git revert`).
-2. **Ne pushuj direktno na `main`** bez izričite dozvole. Radi na posebnoj grani (Claude sesije:
-   `claude/...`). U `main` se ulazi preko PR-a, a merge radi čovek, ne agent.
-3. **`main` mora uvek da radi**: lint, typecheck i build prolaze, i nema koda koji zavisi od
-   migracije koja još nije primenjena u Supabase-u.
-4. **Format poruke** (prati postojeću istoriju):
-   - na engleskom, u imperativu, prvo slovo veliko, bez tačke na kraju, do ~72 karaktera;
-   - opcioni prefiks oblasti: `Waitlist:`, `DB:`, `i18n:`, `SEO:`, `Analytics:`, `UI:`;
-   - telo (posle praznog reda) objašnjava **zašto**, ako to nije očigledno.
-   - Primeri iz istorije: `Add waitlist schema migration`, `Waitlist: use join_waitlist RPC`,
+1. **Never rewrite published history**: no `push --force`, no rebase / amend / squash of commits
+   that are already pushed. It breaks history on the Lovable side and the project history is lost.
+   Fix mistakes with a new commit (or `git revert`).
+2. **Branch names are descriptive `snake_case`** that say what the work is, e.g.
+   `website_project_update`, `waitlist_double_opt_in`, `ga4_tracking`. No `claude/…` prefixes and
+   no random or generated suffixes. If a session starts on such a branch, create a descriptive one
+   before the first commit.
+3. **Do not push directly to `main`** without explicit permission. Work goes into `main` through a
+   pull request, and a human merges it.
+4. **`main` must always work**: lint, typecheck and build pass, and no code depends on a migration
+   that has not been applied in Supabase yet.
+5. **Commit message format** (follows the existing history):
+   - English, imperative mood, capitalised, no trailing period, about 72 characters max;
+   - optional area prefix: `Waitlist:`, `DB:`, `i18n:`, `SEO:`, `Analytics:`, `UI:`, `Docs:`;
+   - a body after a blank line explains **why**, when it is not obvious;
+   - examples from history: `Add waitlist schema migration`, `Waitlist: use join_waitlist RPC`,
      `Restore start.ts without Cloud auth middleware`.
-5. **Jedan commit = jedna logička celina.** Izmena šeme ide u isti commit (ili isti PR) sa
-   regenerisanim `types.ts` i kodom koji je koristi.
-6. **Nikad ne commituj tajne**: service role ključ, `.env.local`, tokene. `.env` sme da sadrži
-   samo javne (publishable) vrednosti.
-7. **Lockfile**: `package.json` i `bun.lock` idu zajedno. Ne pravi `package-lock.json`. Ne dodaj
-   izuzetke u `minimumReleaseAgeExcludes` (`bunfig.toml`) bez pitanja.
-8. **Ne commituj ručne izmene generisanih fajlova** (`routeTree.gen.ts`,
-   `src/integrations/supabase/*` osim regenerisanog `types.ts`).
+6. **One commit = one logical change.** A schema change goes in the same commit (or the same PR) as
+   the regenerated `types.ts` and the code that uses it.
+7. **Never commit secrets**: service role key, `.env.local`, tokens. `.env` may hold only public
+   (publishable) values.
+8. **Lockfile**: `package.json` and `bun.lock` change together. Never create `package-lock.json`.
+   Do not add entries to `minimumReleaseAgeExcludes` (`bunfig.toml`) without asking.
+9. **Do not commit hand edits to generated files** (`routeTree.gen.ts`,
+   `src/integrations/supabase/*` except a regenerated `types.ts`).
 
-## Pravila za sadržaj i brend
+## Product and copy rules
 
-- Proizvod je **"hip sling carrier"** / **"carrier"**, a **nikad "baby carrier"**. Prema poslednjem
-  Lovable planu to je **soft** sling: bez opisa tipa hip-seat, kruta platforma ili pojas oko struka.
-- Bezbednost: NOMAD se **razvija tako da ispuni** EN 13209-2 i OEKO-TEX® Standard 100. **Nikad ne
-  tvrdi da je već sertifikovan.**
-- Cena: "From €79" / "Od €79". Nema checkout-a.
-- Prvo se isporučuje u Španiju i Srbiju, zatim u ostatak EU.
-- GDPR: consent checkbox je obavezan i podrazumevano neoznačen. Consent Mode v2 podrazumevano
-  stavlja sve na `denied`, a GTM se učitava tek posle bootstrap skripte u `__root.tsx`.
-- Mobile-first (većina saobraćaja dolazi sa Instagrama i WhatsApp-a), pristupačnost (semantički
-  HTML, alt tekstovi, tastatura) i SEO po jeziku (hreflang, kroz `buildHead`).
+- The product is a **"hip sling carrier"** / **"carrier"**, **never a "baby carrier"**.
+- Category (from the analysis repo's taxonomy): **hip sling / carry assist**. Single shoulder
+  strap, deep fabric seat, unstructured, packs flat. It is an assisted carry: one arm stays around
+  the child. It is **not** a hip seat (waist belt with a rigid or foam shelf) and **not** a soft
+  structured carrier (two straps + belt, hands-free). No hip-seat, rigid-platform, waist-belt or
+  hands-free language. "Carry assist" is an emerging trade term worth using for SEO beside "hip
+  sling".
+- **Safety**: NOMAD is **being developed to meet** EN 13209-2 and to use OEKO-TEX® Standard 100
+  materials. **Never claim it is certified.** The applicable standard for slings is not confirmed
+  yet (EN 13209-2 vs. CEN/TR 16512), so the safety copy may change. If it does, change all three
+  i18n files together.
+- **No uniqueness claims on shoulder comfort.** Ergobaby Upsie and Tushbaby Liftoff already market
+  padded shoulder straps. Avoid "the only", "the first" or "unlike any other"; describe concrete
+  features instead.
+- **Price**: "From €79" is the price anchor. For context (list prices, July 2026): Ergobaby Upsie
+  €59.90 (category entry price), Wildride from €79, Nest For Rest €79–89. The target price is not
+  set yet (the unit economics floor is pending in the analysis repo). Do not change the anchor
+  without the user; it is an experiment variable. No checkout.
+- **Markets**: Spain and Serbia first, then the wider EU.
+- **GDPR**: the consent checkbox is required and unchecked by default. Emails are for launch
+  notification only. Consent Mode v2 defaults everything to `denied`, and GTM loads only after the
+  bootstrap script in `__root.tsx`.
+- Mobile-first (most traffic comes from Instagram and WhatsApp), accessible (semantic HTML, alt
+  text, keyboard support), and SEO per language (hreflang via `buildHead`).
