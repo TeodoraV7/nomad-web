@@ -10,9 +10,7 @@ export function Hero() {
 
   return (
     <section ref={ref} id="hero" className="relative overflow-hidden bg-background grain" data-variant={heroVariant}>
-      <div aria-hidden className="absolute -right-20 top-8 hidden h-56 w-56 rounded-full bg-sage lg:block" />
-      <div aria-hidden className="absolute -left-24 bottom-2 h-48 w-72 rounded-[50%] bg-mint" />
-      <div className="container-nomad grid gap-10 pb-16 pt-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pb-28 lg:pt-20">
+      <div className="container-nomad grid gap-10 pb-16 pt-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-12 lg:pb-24 lg:pt-16">
         <div className="animate-fade-up">
           <p className="eyebrow mb-5">{t.hero.eyebrow}</p>
           <h1 className="display-xl text-foreground">{copy.headline}</h1>
@@ -39,7 +37,6 @@ export function Hero() {
         </div>
 
         <figure className="relative -mx-5 sm:mx-0 animate-fade-up [animation-delay:150ms]">
-          <div aria-hidden className="absolute -top-8 right-4 -z-10 h-32 w-32 rounded-full bg-sage lg:hidden" />
           <div className="overflow-hidden rounded-lg border-8 border-card shadow-lift">
             <img
               src={heroImg}
@@ -47,10 +44,9 @@ export function Hero() {
               width={1536}
               height={1152}
               fetchPriority="high"
-              className="aspect-[4/3] w-full object-cover lg:aspect-[5/6]"
+              className="aspect-[4/5] w-full object-cover sm:aspect-[4/3] lg:aspect-[4/5]"
             />
           </div>
-          <div aria-hidden className="absolute -bottom-6 -left-3 hidden h-20 w-20 rotate-[-8deg] rounded-full border-4 border-card bg-blush shadow-soft sm:block" />
         </figure>
       </div>
     </section>

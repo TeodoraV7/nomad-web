@@ -32,8 +32,7 @@ export function Problem() {
   const { t } = useLanding();
   const ref = useSectionView<HTMLElement>("problem");
   return (
-    <section ref={ref} id="problem" className="relative overflow-hidden bg-blush text-foreground grain [--eyebrow-color:var(--ink)]">
-      <div aria-hidden className="absolute right-8 top-8 h-20 w-20 rounded-full border-4 border-dusk/40" />
+    <section ref={ref} id="problem" className="bg-blush text-foreground grain [--eyebrow-color:var(--ink)]">
       <div className="container-nomad py-20 lg:py-28">
         <p className="eyebrow mb-4">{t.problem.eyebrow}</p>
         <h2 className="display-lg max-w-4xl text-balance text-foreground">{t.problem.title}</h2>
@@ -75,9 +74,7 @@ export function Solution() {
                 key={f.title}
                 className="rounded-lg border border-tan bg-card p-6 shadow-soft transition-transform duration-300 hover:-translate-y-1 first:bg-mint first:sm:col-span-2"
               >
-                <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-sand text-olive">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
+                <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
                 <h3 className="text-xl">{f.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{f.text}</p>
               </li>
