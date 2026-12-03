@@ -1,0 +1,237 @@
+# CLAUDE.md — NOMAD website
+
+Multilingual (EN / ES / SR) pre-launch landing page with a waitlist for **NOMAD**, a premium soft
+hip sling carrier for children aged 1–4. The site is developed in parallel in **Lovable** (visual
+editor, AI edits) and here in Claude Code. Data is stored in the **owner's own Supabase project**,
+not in a Lovable Cloud database.
+
+Documentation map:
+
+- [`docs/00_data_architecture.md`](docs/00_data_architecture.md): Supabase schema, event contract,
+  attribution and A/B, path to BigQuery, privacy. Source of truth for data; imported below.
+- [`README.md`](README.md): project overview and status.
+- [`docs/lovable_build_spec.md`](docs/lovable_build_spec.md): the original Lovable prompt. Outdated
+  where its header says so.
+- [`.lovable/plan.md`](.lovable/plan.md): latest Lovable plan (visual and copy refresh).
+- [`AGENTS.md`](AGENTS.md): Lovable manages the block between `LOVABLE:BEGIN/END`. Do not edit it.
+
+## Market validation context
+
+The site is the behavioural test (Phase 5, plus infrastructure for Phase 6) of
+[`TeodoraV7/hip-sling-market-analysis`](https://github.com/TeodoraV7/hip-sling-market-analysis),
+a separate repo with the survey, BigQuery pipeline and go / no-go analysis. Relevant docs there:
+`docs/00_data_architecture.md` (warehouse, privacy rules), `docs/01_hypotheses.md` (kill criteria,
+unit economics floor), `docs/05_competitive_pricing.md` (competitors, category taxonomy, prices).
+
+What this means for work here:
+
+- The site exists to **measure behaviour**: signups, conversion by channel and hero variant, and
+  later cost per signup. Changes to event names or parameters, UTM capture, hero variants, form
+  fields or the price anchor are **experiment changes**. Keep `docs/00_data_architecture.md` in
+  sync and tell the user, so the change can be recorded in the analysis repo.
+- Ingestion and transformation of website data into BigQuery belong in the analysis repo, not here.
+- Survey findings are not final. Do not put survey statistics on the site.
+
+## Stack
+
+| Layer              | Technology                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| Framework          | **TanStack Start** (React 19, SSR, server functions) + TanStack Router (file-based)                   |
+| Build              | Vite 8 via `@lovable.dev/vite-tanstack-config`, Nitro (default target: Cloudflare)                    |
+| Language           | TypeScript with a very strict `tsconfig` (see Code conventions)                                       |
+| Styling            | Tailwind CSS v4 (tokens in `src/styles.css`, `@theme inline`), shadcn/ui (`new-york`), lucide icons   |
+| Forms / validation | Hand-written client validation + **zod** on the server                                                |
+| Data               | Supabase (Postgres) via `@supabase/supabase-js`; writes only through an RPC with the service role key |
+| Analytics          | `window.dataLayer` + GTM (optional, `VITE_GTM_ID`), Google Consent Mode v2                            |
+| Package manager    | **bun** (`bun.lock`, `bunfig.toml`)                                                                   |
+
+There is no test framework.
+
+## Commands
+
+```bash
+bun install          # install (bunfig skips package versions younger than 24h)
+bun run dev          # dev server
+bun run lint         # ESLint + Prettier (via eslint-plugin-prettier)
+bunx tsc --noEmit    # typecheck (the Vite build does NOT check types)
+bun run build        # production build
+bun run format       # prettier --write .
+```
+
+Before anything is merged into `main`: `bun run lint`, `bunx tsc --noEmit` and `bun run build`
+must pass.
+
+## Structure
+
+```
+src/
+  routes/                  file-based routes (see src/routes/README.md)
+    __root.tsx             HTML shell, fonts, Consent Mode bootstrap script
+    index.tsx              "/" → language detection → redirect to /en | /es | /sr
+    $lang.tsx              layout: Header, Footer, CookieBanner, LandingProvider
+    $lang.index.tsx        landing (Hero, Problem, Solution, UseCases, Pricing, Safety, Faq, WaitlistForm)
+    $lang.{privacy,cookies,legal}.tsx   placeholder legal pages
+  routeTree.gen.ts         AUTO-GENERATED, never edit by hand
+  components/landing/      landing page components + LandingContext (locale, t, heroVariant)
+  components/ui/           shadcn/ui components
+  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES
+  i18n/{en,es,sr}.json     ALL site copy; index.ts: LOCALES, detection, localStorage
+  lib/
+    waitlist.functions.ts  server function joinWaitlist (zod + honeypot + RPC)
+    locale.functions.ts    server function for Accept-Language detection
+    analytics.ts           the only tracking module: track(), updateConsent(), bootstrap script
+    attribution.ts         UTMs + referrer in sessionStorage (first landing)
+    consent.ts             cookie choice in localStorage
+    experiment.ts          hero A/B assignment (?variant= > localStorage > 50/50)
+    seo.ts                 buildHead(): meta, OG, canonical, hreflang
+  integrations/supabase/   AUTO-GENERATED by Lovable (see Supabase)
+  start.ts                 request middleware: error handler + CSRF protection for server functions
+  server.ts                SSR entry wrapper (friendly 500 page)
+supabase/
+  config.toml              project_id
+  migrations/              SQL migrations (see Supabase workflow)
+docs/                      data architecture, original build spec
+```
+
+## Code conventions
+
+- **Server code**: `*.functions.ts` = `createServerFn`. These ship to the client bundle as RPC
+  stubs, so no top-level imports of server-only modules. `*.server.ts` = server only. Load
+  `supabaseAdmin` dynamically inside the handler:
+  `const { supabaseAdmin } = await import("@/integrations/supabase/client.server");`
+  Do not use the Next.js `server-only` package (ESLint blocks it).
+- **Strict TS**: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
+  `noPropertyAccessFromIndexSignature`. Hence `import.meta.env["VITE_X"]` and `process.env["X"]`
+  with brackets.
+- **Imports** use the `@/` alias (→ `src/`).
+- **Prettier**: width 100, double quotes, semicolons, trailing commas.
+- **Routes**: TanStack conventions (`$param`, `{-$opt}`, `$` splat). No `src/pages/` and no
+  Next/Remix layouts.
+- **i18n**: no hardcoded copy in components. Every new key goes into **all three** files (`en`,
+  `es`, `sr`). `Dictionary = typeof en`, so `en.json` defines the types. Serbian uses **Latin
+  script** (`sr-Latn`). All three files currently have identical keys; keep it that way.
+- **Analytics**: everything goes through `track()` in `lib/analytics.ts`. Add a new event to the
+  `AnalyticsEvent` union first, and to the event contract in `docs/00_data_architecture.md`. Names
+  are `snake_case`; `language` and `hero_variant` are added automatically.
+- **Styling**: use the semantic tokens and existing utility classes (`container-nomad`,
+  `display-lg`, `eyebrow`, `grain`, colours `moss`, `sand`, `terracotta`…) from `src/styles.css`,
+  not hex values.
+- **`vite.config.ts`**: do not add plugins the Lovable config already includes (React, Tailwind,
+  tsconfig paths, Nitro…). Duplicates break the app.
+
+## Supabase
+
+### Rules
+
+- **RLS is on for every table and there are no policies.** The browser client
+  (`integrations/supabase/client.ts`) cannot read or write waitlist data, and must not be given
+  access. Never disable RLS.
+- The only write path is `WaitlistForm` → `joinWaitlist` → `supabaseAdmin.rpc("join_waitlist")`.
+  New reads (admin view, export) run on the server with `supabaseAdmin`. If something truly must run
+  from the browser, add an explicit RLS policy in a migration.
+- Personal data goes **only** into `waitlist_signups`. `signup_attribution` stays free of it.
+- `country`, `child_age` and `main_use` have no CHECK constraint. Allowed values live in
+  `src/config/site.ts` and the zod schema. A new value means updating `config/site.ts` and all three
+  i18n files.
+- When the Privacy Policy changes, bump `policy_version` in `waitlist.functions.ts`.
+- A new form field means, together: migration (column + updated `join_waitlist`), zod schema,
+  payload in `joinWaitlist`, form, i18n, and `docs/00_data_architecture.md`.
+
+### Migration workflow
+
+- Every schema change is a **new file** in `supabase/migrations/`, named `YYYYMMDDHHMMSS_name.sql`
+  (Supabase CLI format). Never edit a migration that has already been applied.
+- The first migration (`20260929_init_waitlist.sql`) was applied manually in the Supabase SQL
+  Editor. Until the Supabase CLI is linked to the project, keep doing that and add
+  `-- Applied manually in Supabase SQL Editor on YYYY-MM-DD` to the file header. Once linked,
+  apply with `supabase db push`.
+- Lovable can also change the schema when Supabase is connected. Use one path per change, and make
+  sure the migration file always lands in `supabase/migrations/`.
+- Order: write the migration → apply it in Supabase → regenerate `types.ts` → only then merge code
+  that depends on it into `main` (`main` syncs with Lovable and is deployed).
+- Write migrations idempotently where possible (`if not exists`, `create or replace`). For new
+  functions always `revoke ... from public, anon, authenticated` plus an explicit `grant`.
+
+### Generated files and environment
+
+- `src/integrations/supabase/*` is generated by Lovable (`client.ts`, `client.server.ts`,
+  `auth-middleware.ts`, `previewAuthStorage.ts`). **Do not edit by hand.** `auth-middleware.ts` is
+  currently unused (the site has no login).
+- `types.ts` is generated from the database
+  (`supabase gen types typescript --project-id <id> > src/integrations/supabase/types.ts`, or via
+  Lovable). **Known issue:** it is currently empty because it was not regenerated after the manual
+  migration, so `rpc("join_waitlist")` is untyped. Regenerate after every schema change.
+- Environment variables:
+  - `.env` (committed): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` and their
+    `VITE_` variants. The publishable key is public by design.
+  - `SUPABASE_SERVICE_ROLE_KEY`: **server only, never in the repo.** `joinWaitlist` fails without
+    it. Set it as a secret in Lovable / the host, and locally in `.env.local` (ignored via `*.local`).
+  - Optional: `VITE_GTM_ID` (empty = GTM not loaded, `dataLayer` still works) and `VITE_SITE_URL`
+    (absolute canonical / OG URLs).
+
+### Schema and event contract
+
+@docs/00_data_architecture.md
+
+## Lovable sync
+
+- The GitHub repo `TeodoraV7/nomad-web` is connected to the Lovable project. **`main` is the
+  connected branch**: every commit on `main` shows up in the Lovable editor, and Lovable edits
+  arrive on `main` as commits from `gpt-engineer-app[bot]` / `Lovable`.
+- Lovable can push to `main` at any time. Before starting work and before merging, run
+  `git fetch origin main` and **merge** it (never rebase).
+
+## Git: branches and commits
+
+1. **Never rewrite published history**: no `push --force`, no rebase / amend / squash of commits
+   that are already pushed. It breaks history on the Lovable side and the project history is lost.
+   Fix mistakes with a new commit (or `git revert`).
+2. **Branch names are descriptive `snake_case`** that say what the work is, e.g.
+   `website_project_update`, `waitlist_double_opt_in`, `ga4_tracking`. No `claude/…` prefixes and
+   no random or generated suffixes. If a session starts on such a branch, create a descriptive one
+   before the first commit.
+3. **Do not push directly to `main`** without explicit permission. Work goes into `main` through a
+   pull request, and a human merges it.
+4. **`main` must always work**: lint, typecheck and build pass, and no code depends on a migration
+   that has not been applied in Supabase yet.
+5. **Commit message format** (follows the existing history):
+   - English, imperative mood, capitalised, no trailing period, about 72 characters max;
+   - optional area prefix: `Waitlist:`, `DB:`, `i18n:`, `SEO:`, `Analytics:`, `UI:`, `Docs:`;
+   - a body after a blank line explains **why**, when it is not obvious;
+   - examples from history: `Add waitlist schema migration`, `Waitlist: use join_waitlist RPC`,
+     `Restore start.ts without Cloud auth middleware`.
+6. **One commit = one logical change.** A schema change goes in the same commit (or the same PR) as
+   the regenerated `types.ts` and the code that uses it.
+7. **Never commit secrets**: service role key, `.env.local`, tokens. `.env` may hold only public
+   (publishable) values.
+8. **Lockfile**: `package.json` and `bun.lock` change together. Never create `package-lock.json`.
+   Do not add entries to `minimumReleaseAgeExcludes` (`bunfig.toml`) without asking.
+9. **Do not commit hand edits to generated files** (`routeTree.gen.ts`,
+   `src/integrations/supabase/*` except a regenerated `types.ts`).
+
+## Product and copy rules
+
+- The product is a **"hip sling carrier"** / **"carrier"**, **never a "baby carrier"**.
+- Category (from the analysis repo's taxonomy): **hip sling / carry assist**. Single shoulder
+  strap, deep fabric seat, unstructured, packs flat. It is an assisted carry: one arm stays around
+  the child. It is **not** a hip seat (waist belt with a rigid or foam shelf) and **not** a soft
+  structured carrier (two straps + belt, hands-free). No hip-seat, rigid-platform, waist-belt or
+  hands-free language. "Carry assist" is an emerging trade term worth using for SEO beside "hip
+  sling".
+- **Safety**: NOMAD is **being developed to meet** EN 13209-2 and to use OEKO-TEX® Standard 100
+  materials. **Never claim it is certified.** The applicable standard for slings is not confirmed
+  yet (EN 13209-2 vs. CEN/TR 16512), so the safety copy may change. If it does, change all three
+  i18n files together.
+- **No uniqueness claims on shoulder comfort.** Ergobaby Upsie and Tushbaby Liftoff already market
+  padded shoulder straps. Avoid "the only", "the first" or "unlike any other"; describe concrete
+  features instead.
+- **Price**: "From €79" is the price anchor. For context (list prices, July 2026): Ergobaby Upsie
+  €59.90 (category entry price), Wildride from €79, Nest For Rest €79–89. The target price is not
+  set yet (the unit economics floor is pending in the analysis repo). Do not change the anchor
+  without the user; it is an experiment variable. No checkout.
+- **Markets**: Spain and Serbia first, then the wider EU.
+- **GDPR**: the consent checkbox is required and unchecked by default. Emails are for launch
+  notification only. Consent Mode v2 defaults everything to `denied`, and GTM loads only after the
+  bootstrap script in `__root.tsx`.
+- Mobile-first (most traffic comes from Instagram and WhatsApp), accessible (semantic HTML, alt
+  text, keyboard support), and SEO per language (hreflang via `buildHead`).

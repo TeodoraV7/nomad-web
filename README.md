@@ -1,72 +1,89 @@
-# NOMAD
+# NOMAD — Pre-Launch Website
 
-Build a multilingual pre-launch landing page with waitlist for NOMAD — a premium hip sling carrier (hip seat carrier) for parents of children aged 1–4. Always call the product a "carrier" / "hip carrier", never "baby carrier".
+## 📋 Project Description
 
-## Brand & design direction
-- Brand: NOMAD. Audience: modern parents who live on the move with their kids — city life, nature adventures, travel, digital nomads working and exploring with children.
-- Feel: premium but cool. Think outdoor/travel lifestyle brand meets urban design: confident typography (bold condensed or geometric sans for headings, clean sans for body), earthy palette (sand, stone, olive/moss, charcoal, one warm accent like terracotta or burnt orange), generous whitespace, subtle texture/grain, large lifestyle imagery.
-- Imagery: generate lifestyle images — parent carrying toddler on hip in a city street, on a mountain trail, at an airport/train station, in a café with laptop. No identifiable real people or brands.
-- Fully responsive, mobile-first (most traffic will come from Instagram/WhatsApp on phones).
+Multilingual (EN / ES / SR) pre-launch landing page with a waitlist for **NOMAD**, a premium soft
+hip sling carrier for parents of children aged 1–4, sold online in the EU. Spain and Serbia are the
+first markets.
 
-## Page sections (single page)
-1. Header: NOMAD logo (wordmark), language switcher (EN / ES / SR), "Join the waitlist" CTA button.
-2. Hero: headline + subheadline around freedom of movement with a toddler (city, trail, travel), primary CTA "Join the waitlist", secondary "Learn more". Small price anchor: "From €79".
-3. The problem: toddlers 1–4 want up-and-down constantly; carrying on one arm strains shoulders/back; full carriers are bulky for quick carries.
-4. The solution / key features: hip seat that takes the weight off your arm, improved shoulder ergonomics, packs small for travel, quick on/off, premium durable materials.
-5. Use cases: 3–4 cards — City, Trail, Travel, Work & explore.
-6. Pricing teaser: "From €79" with explanation that final price depends on model, materials and accessories (accessories line coming). No checkout.
-7. Safety & standards: state that NOMAD is being developed to meet EU safety standard EN 13209-2 and to use OEKO-TEX Standard 100 materials. Do NOT claim it is already certified.
-8. FAQ (accordion): when does it launch, what age/weight range, price, which countries ship first (Spain and Serbia first, then wider EU), how is my data used.
-9. Waitlist form section (also anchor target for all CTAs).
-10. Footer: links to Privacy Policy, Cookie Policy, Legal notice (placeholder pages), Instagram placeholder link.
+The website is the behavioural test in the
+[**Hip Sling Carrier Market Validation**](https://github.com/TeodoraV7/hip-sling-market-analysis)
+project. The survey there is a kill gate built on stated preference. This site is the next and
+cheaper test: it measures what people actually do (waitlist signups, conversion by channel and
+messaging variant, and cost per signup once paid traffic runs). It covers **Phase 5 (Landing Page
+& Pre-Order Test)** and the infrastructure for **Phase 6 (A/B Testing & Email Campaign)**.
 
-## Internationalization
-- Languages: English (default), Spanish, Serbian (Latin script). Routes /en, /es, /sr; detect browser language on first visit, remember choice.
-- All copy in translation files (one JSON per language), no hardcoded strings. Write natural, native-sounding copy for each language.
+## 🗂️ Status
 
-## Waitlist
-- Fields: email (required), country (dropdown, Spain and Serbia on top), child age range (under 1 / 1–2 / 2–3 / 3–4 / 4+), main use (City / Nature & hiking / Travel / All of these), GDPR consent checkbox (required, unchecked by default) linking to Privacy Policy.
-- Store submissions in a Lovable Cloud database table `waitlist_signups` with: email, country, child_age, main_use, language, utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer, landing_path, hero_variant, consent_given_at, created_at. Unique on email (friendly message if already signed up). Validate email; add basic spam protection (honeypot field).
-- Capture UTM params and document.referrer on first landing and persist them for the session so they're attached to the signup.
-- Success state: thank-you message + "Share with a friend" (WhatsApp share link and copy link).
+The site is a **first version**: every area is still in progress and the design will change.
 
-## Analytics (Google Tag Manager, ready but not yet active)
-- Read GTM container ID from a single config constant/env var `VITE_GTM_ID`. If empty, don't load GTM, but still push events to window.dataLayer so tracking can be verified.
-- Google Consent Mode v2: set defaults BEFORE GTM loads — ad_storage, ad_user_data, ad_personalization, analytics_storage all 'denied'. Cookie banner (on-brand, bottom) with Accept all / Reject all / Customize (Analytics, Marketing toggles). On choice push gtag('consent','update', …), store choice, allow reopening via "Cookie settings" link in footer.
-- dataLayer events (snake_case, with `language` and `hero_variant` on every event):
-  - `cta_click` {cta_location: header|hero|pricing|footer, cta_text}
-  - `section_view` {section_name} — fire once per section when 50% visible
-  - `language_switch` {from_language, to_language}
-  - `faq_open` {question_id}
-  - `waitlist_form_start` {} — first interaction with the form
-  - `waitlist_signup` {country, child_age, main_use}
-  - `waitlist_error` {error_type}
-  - `share_click` {channel: whatsapp|copy_link}
-- Put all tracking in one small analytics module (track(eventName, params)) so it's easy to audit.
+| Area                  | Description                                                                                 | Status         |
+| --------------------- | ------------------------------------------------------------------------------------------- | -------------- |
+| Landing page          | Single page in EN / ES / SR, language detection, SEO with hreflang                          | 🟡 In Progress |
+| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | 🟡 In Progress |
+| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | 🟡 In Progress |
+| Hero A/B test         | Variants `a` / `b`, 50/50 split, `?variant=` override, on every event and signup            | 🟡 In Progress |
+| Consent               | Consent Mode v2 (default denied), cookie banner; waitlist consent recorded in `consent_log` | 🟡 In Progress |
+| Analytics             | `dataLayer` events are live; GTM / GA4 container not configured yet                         | 🟡 In Progress |
+| Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | 🟡 In Progress |
+| Double opt-in & email | Confirmation flow and email tool sync (Brevo)                                               | 🟡 In Progress |
+| Pre-order             | A pre-order or deposit signal; the site collects waitlist intent only                       | 🟡 In Progress |
+| Warehouse export      | Website data into BigQuery (built in the analysis repo)                                     | 🟡 In Progress |
 
-## A/B test readiness
-- Hero headline/subheadline defined as variants in a config (variant "a" and "b", both translated). Assign each visitor to a variant 50/50 on first visit, persist it, allow override via ?variant=a|b URL param, expose as `hero_variant` on all events and in the waitlist record. Include a config flag to disable the experiment (everyone gets "a").
+**Legend:** 🟢 Done · 🟡 In Progress · ⚪ Not Started
 
-## Quality
-- Fast, accessible (semantic HTML, alt text, keyboard-accessible accordion and form), good SEO meta tags per language with hreflang, Open Graph image.
+## 🛠️ Tools & Stack
 
-This project was built with [Lovable](https://lovable.dev).
+- **App:** TanStack Start (React 19, SSR, server functions), TanStack Router, TypeScript
+- **UI:** Tailwind CSS v4, shadcn/ui, lucide icons
+- **Database:** Supabase (Postgres), own project, RLS on every table
+- **Analytics:** `dataLayer` → Google Tag Manager → GA4 (Consent Mode v2)
+- **Editing & hosting:** [Lovable](https://lovable.dev/projects/411dd03c-1504-4249-bcdc-9e8da7a16f4f), synced with this repository
+- **Package manager:** bun
 
-## Build with Lovable
+## 🚀 Development
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/411dd03c-1504-4249-bcdc-9e8da7a16f4f).
+Changes can be made in the Lovable editor or in code. Lovable commits straight to `main`, and
+commits merged into `main` sync back into Lovable, so `main` must always build. Never force-push or
+rewrite pushed history (see [`AGENTS.md`](AGENTS.md)).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install
+bun run dev
 ```
+
+Before merging into `main`:
+
+```bash
+bun run lint
+bunx tsc --noEmit
+bun run build
+```
+
+Environment: `.env` holds the public Supabase URL and publishable key. The server also needs
+`SUPABASE_SERVICE_ROLE_KEY`, which is a secret and is never committed. Optional: `VITE_GTM_ID`,
+`VITE_SITE_URL`.
+
+Branch, commit and database workflow rules are in [`CLAUDE.md`](CLAUDE.md).
+
+## 📁 Repository Structure
+
+| Path                                                           | Contents                                                                                 |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`docs/00_data_architecture.md`](docs/00_data_architecture.md) | Supabase schema, event contract, attribution and A/B, path to BigQuery, privacy          |
+| [`docs/lovable_build_spec.md`](docs/lovable_build_spec.md)     | Original Lovable build prompt, with notes on what has changed since                      |
+| [`CLAUDE.md`](CLAUDE.md)                                       | Working rules: stack, conventions, database workflow, branches and commits, copy rules   |
+| [`.lovable/plan.md`](.lovable/plan.md)                         | Latest Lovable plan (visual and copy refresh)                                            |
+| [`src/routes/`](src/routes)                                    | Pages: `/` redirects to `/en`, `/es` or `/sr`; landing page and legal pages per language |
+| [`src/components/landing/`](src/components/landing)            | Landing page sections, waitlist form, cookie banner                                      |
+| [`src/i18n/`](src/i18n)                                        | All site copy, one JSON file per language                                                |
+| [`src/lib/`](src/lib)                                          | Waitlist server function, analytics, attribution, consent, A/B assignment, SEO           |
+| [`src/config/site.ts`](src/config/site.ts)                     | GTM ID, A/B switch, country list, form options                                           |
+| [`supabase/migrations/`](supabase/migrations)                  | Database schema as SQL migrations                                                        |
+
+## 🔐 Data & Privacy
+
+Email addresses live only in Supabase table `waitlist_signups`, are used only for launch
+notification, and are not exported for analysis. Attribution data is stored without
+personal data so it can be joined with GA4. Details in
+[`docs/00_data_architecture.md`](docs/00_data_architecture.md).
