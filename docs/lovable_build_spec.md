@@ -9,7 +9,7 @@ Known differences from the current site:
 | Spec says                                                                            | Current state                                                                                                                                                                               |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "hip seat carrier", "hip seat that takes the weight off your arm"                    | NOMAD is a **soft hip sling** (single shoulder strap, fabric seat). No hip-seat, rigid-platform or waist-belt language (see `.lovable/plan.md`).                                            |
-| Earthy palette (sand, stone, olive, charcoal, terracotta), bold condensed headings   | Redesigned: warm cream, sage, blush, butter yellow, powder blue, coral; rounded Fredoka headings (see `.lovable/plan.md`).                                                                  |
+| Earthy palette (sand, stone, olive, charcoal, terracotta), bold condensed headings   | Redesigned: Open Sans throughout; vanilla and sand backgrounds, sage brand colour, copper calls to action (see `src/styles.css` and the Styling rules in `../CLAUDE.md`).                   |
 | One table `waitlist_signups` in Lovable Cloud with UTM fields and `consent_given_at` | Own Supabase project, three tables (`waitlist_signups`, `signup_attribution`, `consent_log`) written by the `join_waitlist` RPC (see [`00_data_architecture.md`](00_data_architecture.md)). |
 
 ---

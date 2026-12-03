@@ -44,7 +44,7 @@ export function CookieBanner() {
   if (!visible) return null;
 
   const btn =
-    "inline-flex h-11 items-center justify-center rounded-full px-5 font-display text-sm font-semibold tracking-normal transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    "inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
     <div
@@ -53,24 +53,24 @@ export function CookieBanner() {
       aria-labelledby="cookie-title"
       className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5 animate-slide-up"
     >
-      <div className="mx-auto max-w-3xl rounded-3xl border border-moss/20 bg-butter p-5 text-card-foreground shadow-lift sm:p-6">
-        <h2 id="cookie-title" className="font-display text-2xl font-semibold leading-none">
+      <div className="mx-auto max-w-3xl rounded-lg border border-tan bg-sand p-5 text-foreground shadow-lift sm:p-6">
+        <h2 id="cookie-title" className="text-2xl">
           {t.cookie.title}
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.cookie.text}</p>
 
         {customize && (
-          <ul className="mt-5 divide-y divide-border rounded-2xl border border-border bg-card/60">
+          <ul className="mt-5 divide-y divide-tan rounded-lg border border-tan bg-card">
             <li className="flex items-center justify-between gap-4 p-4">
               <div>
-                <p className="font-medium">{t.cookie.necessary}</p>
+                <p className="font-semibold">{t.cookie.necessary}</p>
                 <p className="text-sm text-muted-foreground">{t.cookie.necessaryDesc}</p>
               </div>
               <Switch checked disabled aria-label={t.cookie.necessary} />
             </li>
             <li className="flex items-center justify-between gap-4 p-4">
               <div>
-                <label htmlFor="consent-analytics" className="font-medium">
+                <label htmlFor="consent-analytics" className="font-semibold">
                   {t.cookie.analytics}
                 </label>
                 <p className="text-sm text-muted-foreground">{t.cookie.analyticsDesc}</p>
@@ -79,7 +79,7 @@ export function CookieBanner() {
             </li>
             <li className="flex items-center justify-between gap-4 p-4">
               <div>
-                <label htmlFor="consent-marketing" className="font-medium">
+                <label htmlFor="consent-marketing" className="font-semibold">
                   {t.cookie.marketing}
                 </label>
                 <p className="text-sm text-muted-foreground">{t.cookie.marketingDesc}</p>
@@ -90,14 +90,14 @@ export function CookieBanner() {
         )}
 
         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-          <button type="button" onClick={() => choose(true, true)} className={`${btn} bg-primary text-primary-foreground hover:bg-moss`}>
+          <button type="button" onClick={() => choose(true, true)} className={`${btn} bg-copper text-white hover:bg-terracotta`}>
             {t.cookie.acceptAll}
           </button>
-          <button type="button" onClick={() => choose(false, false)} className={`${btn} border border-foreground/30 hover:bg-foreground/5`}>
+          <button type="button" onClick={() => choose(false, false)} className={`${btn} border-[1.5px] border-ink hover:bg-vanilla`}>
             {t.cookie.rejectAll}
           </button>
           {customize ? (
-            <button type="button" onClick={() => choose(analytics, marketing)} className={`${btn} bg-sky hover:bg-blush`}>
+            <button type="button" onClick={() => choose(analytics, marketing)} className={`${btn} border-[1.5px] border-ink hover:bg-vanilla`}>
               {t.cookie.save}
             </button>
           ) : (

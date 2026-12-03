@@ -113,9 +113,22 @@ docs/                      data architecture, original build spec
 - **Analytics**: everything goes through `track()` in `lib/analytics.ts`. Add a new event to the
   `AnalyticsEvent` union first, and to the event contract in `docs/00_data_architecture.md`. Names
   are `snake_case`; `language` and `hero_variant` are added automatically.
-- **Styling**: use the semantic tokens and existing utility classes (`container-nomad`,
-  `display-lg`, `eyebrow`, `grain`, colours `moss`, `sand`, `terracotta`…) from `src/styles.css`,
-  not hex values.
+- **Styling**: use the tokens and utility classes from `src/styles.css` (`container-nomad`,
+  `display-xl`, `display-lg`, `eyebrow`, `grain`), never hex values. Design system:
+  - Font: **Open Sans** only (400, 600, 700, 800 loaded in `__root.tsx`; other weights fall back).
+    Headings 800 with -0.02em tracking, body 400 at 17–18px / 1.6, eyebrows 700 uppercase,
+    buttons 700 without uppercase.
+  - Palette: `ink` (text), `ink-soft` (secondary text), `vanilla` (page), `sand` (alternating
+    sections, chips), `blush` / `mint` (soft sections and cards), `sunrise` (small accents only:
+    price, badges, active language), `sage` (brand: large surfaces, footer, hero shape),
+    `sage-deep` (eyebrows, links, focus ring), `olive` (icons), `copper` (primary CTA) with
+    `terracotta` on hover, `tan` (borders, inputs), `dusk` (decorative only, never text).
+  - Primary CTAs are copper pills with white text; secondary buttons are transparent with a 1.5px
+    `ink` border. Cards and images use `rounded-lg` (1.25rem). Inputs are white with a `tan`
+    border and a 2px `sage-deep` focus ring. No pure black and no pure white page background.
+  - Every text must pass WCAG AA. Never white or light text on sage, mint, blush, sunrise or tan;
+    on `sage` use `ink` only. Sections with a blush, mint or sage background set
+    `[--eyebrow-color:var(--ink)]` so eyebrows stay readable.
 - **`vite.config.ts`**: do not add plugins the Lovable config already includes (React, Tailwind,
   tsconfig paths, Nitro…). Duplicates break the app.
 
