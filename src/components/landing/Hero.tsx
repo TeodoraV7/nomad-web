@@ -10,27 +10,27 @@ export function Hero() {
 
   return (
     <section ref={ref} id="hero" className="relative overflow-hidden bg-background grain" data-variant={heroVariant}>
-      <div aria-hidden className="absolute -right-20 top-8 h-56 w-56 rounded-full bg-butter/70" />
-      <div aria-hidden className="absolute -left-24 bottom-2 h-48 w-72 rounded-[50%] bg-sky/60" />
+      <div aria-hidden className="absolute -right-20 top-8 hidden h-56 w-56 rounded-full bg-sage lg:block" />
+      <div aria-hidden className="absolute -left-24 bottom-2 h-48 w-72 rounded-[50%] bg-mint" />
       <div className="container-nomad grid gap-10 pb-16 pt-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pb-28 lg:pt-20">
         <div className="animate-fade-up">
           <p className="eyebrow mb-5">{t.hero.eyebrow}</p>
           <h1 className="display-xl text-foreground">{copy.headline}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {copy.subheadline}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <CtaLink location="hero" label={t.hero.cta} variant="accent" size="lg" />
-            <CtaLink location="hero" label={t.hero.secondary} variant="ghost" size="lg" href="#problem" />
+            <CtaLink location="hero" label={t.hero.cta} size="lg" />
+            <CtaLink location="hero" label={t.hero.secondary} variant="secondary" size="lg" href="#problem" />
           </div>
-          <p className="mt-6 font-display text-2xl font-semibold text-foreground">
+          <p className="mt-6 inline-flex items-center rounded-full bg-sunrise px-5 py-2 text-xl font-extrabold tracking-[-0.01em] text-foreground">
             {t.hero.price}
           </p>
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Highlights">
             {t.hero.badges.map((b) => (
               <li
                 key={b}
-                className="rounded-full border border-border bg-card/80 px-3 py-1 text-xs font-medium tracking-normal text-muted-foreground"
+                className="rounded-full border border-tan bg-sand px-3 py-1 text-sm font-semibold text-muted-foreground"
               >
                 {b}
               </li>
@@ -39,7 +39,8 @@ export function Hero() {
         </div>
 
         <figure className="relative -mx-5 sm:mx-0 animate-fade-up [animation-delay:150ms]">
-          <div className="organic-card overflow-hidden border-8 border-card shadow-lift">
+          <div aria-hidden className="absolute -top-8 right-4 -z-10 h-32 w-32 rounded-full bg-sage lg:hidden" />
+          <div className="overflow-hidden rounded-lg border-8 border-card shadow-lift">
             <img
               src={heroImg}
               alt={t.hero.imageAlt}

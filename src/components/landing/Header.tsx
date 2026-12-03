@@ -7,7 +7,7 @@ import { useLanding } from "./LandingContext";
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("font-display text-2xl font-semibold tracking-normal", className)}>
+    <span className={cn("text-xl font-extrabold tracking-[-0.02em] sm:text-2xl", className)}>
       NOMAD
     </span>
   );
@@ -36,10 +36,10 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             }
           }}
           className={cn(
-            "rounded-full px-2.5 py-1 font-display text-sm font-semibold tracking-normal transition-colors",
+            "rounded-full px-2 py-1 text-sm font-bold transition-colors sm:px-2.5",
             l === locale
-              ? "bg-butter text-foreground"
-              : "text-muted-foreground hover:bg-sky hover:text-foreground",
+              ? "bg-sunrise text-foreground"
+              : "text-muted-foreground hover:bg-sand hover:text-foreground",
           )}
         >
           {LOCALE_LABELS[l]}
@@ -52,7 +52,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
 export function Header() {
   const { locale, t } = useLanding();
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-tan/60 bg-background/90 backdrop-blur-md">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
@@ -63,13 +63,13 @@ export function Header() {
         <Link to="/$lang" params={{ lang: locale }} aria-label="NOMAD home" className="shrink-0">
           <Wordmark />
         </Link>
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1.5 sm:gap-4">
           <LanguageSwitcher />
           <CtaLink location="header" label={t.nav.joinWaitlist} className="hidden sm:inline-flex" />
           <CtaLink
             location="header"
             label={t.nav.joinWaitlist}
-            className="sm:hidden h-9 px-4 text-xs"
+            className="sm:hidden h-9 px-3.5 text-xs"
           />
         </div>
       </div>

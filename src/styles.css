@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* NOMAD design system — joyful, airy, family adventure. */
+/* NOMAD design system — warm vanilla and sand, sage brand colour, copper calls to action. */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -15,8 +15,10 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --font-display: "Fredoka", "DM Sans", system-ui, sans-serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-sans: "Open Sans", system-ui, sans-serif;
+
+  /* Body copy line height (also used by `leading-relaxed`). */
+  --leading-relaxed: 1.6;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -39,20 +41,23 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
 
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-vanilla: var(--vanilla);
   --color-sand: var(--sand);
-  --color-sand-deep: var(--sand-deep);
-  --color-stone: var(--stone);
-  --color-moss: var(--moss);
-  --color-moss-deep: var(--moss-deep);
-  --color-charcoal: var(--charcoal);
-  --color-terracotta: var(--terracotta);
-  --color-terracotta-foreground: var(--terracotta-foreground);
   --color-blush: var(--blush);
-  --color-butter: var(--butter);
-  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-sunrise: var(--sunrise);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-olive: var(--olive);
+  --color-copper: var(--copper);
+  --color-terracotta: var(--terracotta);
+  --color-tan: var(--tan);
+  --color-dusk: var(--dusk);
 
-  --shadow-soft: 0 14px 36px -20px color-mix(in oklab, var(--charcoal) 30%, transparent);
-  --shadow-lift: 0 28px 64px -28px color-mix(in oklab, var(--charcoal) 38%, transparent);
+  --shadow-soft: 0 14px 36px -20px color-mix(in oklab, var(--ink) 30%, transparent);
+  --shadow-lift: 0 28px 64px -28px color-mix(in oklab, var(--ink) 38%, transparent);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-slide-up: slide-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -79,60 +84,48 @@
   }
 }
 
+/*
+ * Palette. Text contrast (WCAG AA) is checked for every pairing used on the site.
+ * Never put white or light text on sage, mint, blush, sunrise or tan; on sage use ink only.
+ */
 :root {
-  --radius: 1rem;
+  --radius: 1.25rem;
 
-  --sand: oklch(0.985 0.014 88);
-  --sand-deep: oklch(0.95 0.03 91);
-  --stone: oklch(0.78 0.025 70);
-  --moss: oklch(0.68 0.09 139);
-  --moss-deep: oklch(0.48 0.09 142);
-  --charcoal: oklch(0.29 0.03 48);
-  --terracotta: oklch(0.7 0.16 35);
-  --terracotta-foreground: oklch(0.99 0.01 88);
-  --blush: oklch(0.94 0.055 18);
-  --butter: oklch(0.95 0.075 92);
-  --sky: oklch(0.93 0.048 232);
+  --ink: #292421; /* all text and headings */
+  --ink-soft: #5a514c; /* secondary text (not on sage) */
+  --vanilla: #f2e7dd; /* page background */
+  --sand: #ece9df; /* alternating sections, chips */
+  --blush: #f2d6ce; /* soft sections and cards */
+  --mint: #bae0da; /* soft sections and cards */
+  --sunrise: #eecb8e; /* small accents only: price, badges, active language */
+  --sage: #7a958f; /* brand colour: large surfaces, footer, hero shape */
+  --sage-deep: #4e6660; /* eyebrows, links, focus ring */
+  --olive: #8d957e; /* icons and illustrations */
+  --copper: #a75f37; /* primary call-to-action buttons (white text) */
+  --terracotta: #974315; /* call-to-action hover / active */
+  --tan: #d9b99f; /* borders, dividers, inputs */
+  --dusk: #788990; /* decorative icons and doodles only, never text */
 
-  --background: var(--sand);
-  --foreground: var(--charcoal);
-  --card: oklch(0.995 0.006 88);
-  --card-foreground: var(--charcoal);
-  --popover: oklch(0.985 0.01 85);
-  --popover-foreground: var(--charcoal);
-  --primary: var(--moss-deep);
-  --primary-foreground: oklch(0.99 0.01 88);
-  --secondary: var(--sky);
-  --secondary-foreground: var(--charcoal);
-  --muted: oklch(0.95 0.025 83);
-  --muted-foreground: oklch(0.48 0.035 53);
-  --accent: var(--terracotta);
-  --accent-foreground: var(--terracotta-foreground);
-  --destructive: oklch(0.55 0.2 27);
-  --destructive-foreground: oklch(0.98 0.01 80);
-  --border: oklch(0.87 0.035 80);
-  --input: oklch(0.87 0.035 80);
-  --ring: var(--moss);
-}
-
-.dark {
-  --background: var(--charcoal);
-  --foreground: var(--sand);
-  --card: oklch(0.29 0.012 60);
-  --card-foreground: var(--sand);
-  --popover: oklch(0.29 0.012 60);
-  --popover-foreground: var(--sand);
-  --primary: var(--sand);
-  --primary-foreground: var(--charcoal);
-  --secondary: oklch(0.32 0.012 60);
-  --secondary-foreground: var(--sand);
-  --muted: oklch(0.32 0.012 60);
-  --muted-foreground: var(--stone);
-  --accent: var(--terracotta);
-  --accent-foreground: var(--terracotta-foreground);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: var(--moss);
+  --background: var(--vanilla);
+  --foreground: var(--ink);
+  /* Cards: vanilla lifted towards white, so the page itself is never pure white. */
+  --card: color-mix(in srgb, var(--vanilla) 40%, white);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--ink);
+  --primary: var(--sage-deep);
+  --primary-foreground: #ffffff;
+  --secondary: var(--sand);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sand);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--copper);
+  --accent-foreground: #ffffff;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: var(--tan);
+  --input: var(--tan);
+  --ring: var(--sage-deep);
 }
 
 @layer base {
@@ -147,19 +140,31 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    @media (min-width: 768px) {
+      font-size: 1.125rem;
+    }
   }
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display);
-    letter-spacing: 0;
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  h1 {
+    line-height: 1.05;
   }
   ::selection {
-    background: var(--terracotta);
-    color: var(--terracotta-foreground);
+    background: var(--sunrise);
+    color: var(--ink);
   }
 }
 
-/* Soft tactile grain keeps large pastel fields from feeling flat. */
+/* Soft tactile grain keeps large flat colour fields from feeling flat. */
 @utility grain {
   position: relative;
   &::after {
@@ -173,38 +178,31 @@
   }
 }
 
+/*
+ * Eyebrow labels. sage-deep passes AA on vanilla, sand and card only; sections with a blush,
+ * mint or sage background set `[--eyebrow-color:var(--ink)]`.
+ */
 @utility eyebrow {
-  font-family: var(--font-display);
-  font-weight: 650;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.11em;
-  font-size: 0.75rem;
-  color: var(--moss-deep);
+  letter-spacing: 0.12em;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--eyebrow-color, var(--sage-deep));
 }
 
 @utility display-xl {
-  font-family: var(--font-display);
-  font-weight: 650;
-  line-height: 0.96;
-  letter-spacing: 0;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   font-size: clamp(2.75rem, 8vw, 6rem);
 }
 
 @utility display-lg {
-  font-family: var(--font-display);
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: 0;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   font-size: clamp(2.1rem, 5.5vw, 3.75rem);
-}
-
-@utility pastel-dots {
-  background-image: radial-gradient(circle, color-mix(in oklab, var(--moss) 30%, transparent) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
-}
-
-@utility organic-card {
-  border-radius: 2rem 2rem 2rem 0.75rem;
 }
 
 @utility container-nomad {
@@ -215,8 +213,4 @@
   @media (min-width: 640px) {
     padding-inline: 2rem;
   }
-}
-
-@utility image-fade-bottom {
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }

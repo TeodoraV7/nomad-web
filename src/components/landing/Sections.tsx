@@ -32,8 +32,8 @@ export function Problem() {
   const { t } = useLanding();
   const ref = useSectionView<HTMLElement>("problem");
   return (
-    <section ref={ref} id="problem" className="relative overflow-hidden bg-blush text-foreground grain">
-      <div aria-hidden className="absolute right-8 top-8 h-20 w-20 rounded-full border-4 border-accent/30" />
+    <section ref={ref} id="problem" className="relative overflow-hidden bg-blush text-foreground grain [--eyebrow-color:var(--ink)]">
+      <div aria-hidden className="absolute right-8 top-8 h-20 w-20 rounded-full border-4 border-dusk/40" />
       <div className="container-nomad py-20 lg:py-28">
         <p className="eyebrow mb-4">{t.problem.eyebrow}</p>
         <h2 className="display-lg max-w-4xl text-balance text-foreground">{t.problem.title}</h2>
@@ -41,11 +41,9 @@ export function Problem() {
           {t.problem.items.map((item, i) => {
             const Icon = problemIcons[i] ?? Waves;
             return (
-              <li key={item.title} className="rounded-3xl bg-card/65 p-6 shadow-soft">
-                <Icon className="mb-4 h-7 w-7 text-accent" aria-hidden />
-                <h3 className="font-display text-2xl font-semibold leading-tight">
-                  {item.title}
-                </h3>
+              <li key={item.title} className="rounded-lg bg-card p-6 shadow-soft">
+                <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
+                <h3 className="text-2xl">{item.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
               </li>
             );
@@ -63,7 +61,7 @@ export function Solution() {
   const { t } = useLanding();
   const ref = useSectionView<HTMLElement>("solution");
   return (
-    <section ref={ref} id="solution" className="bg-background">
+    <section ref={ref} id="solution" className="bg-sand">
       <div className="container-nomad grid gap-12 py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-20 lg:py-28">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow={t.solution.eyebrow} title={t.solution.title} />
@@ -75,12 +73,12 @@ export function Solution() {
             return (
               <li
                 key={f.title}
-                className="organic-card border border-border bg-card p-6 shadow-soft transition-transform duration-300 hover:-translate-y-1 first:bg-butter first:sm:col-span-2"
+                className="rounded-lg border border-tan bg-card p-6 shadow-soft transition-transform duration-300 hover:-translate-y-1 first:bg-mint first:sm:col-span-2"
               >
-                <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky text-moss-deep">
+                <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-sand text-olive">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
-                <h3 className="font-display text-xl font-semibold">{f.title}</h3>
+                <h3 className="text-xl">{f.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{f.text}</p>
               </li>
             );
@@ -99,35 +97,37 @@ const useCaseImages: Record<string, { src: string; w: number; h: number }> = {
   work: { src: workImg, w: 1024, h: 1280 },
 };
 
+/** Use-case cards cycle through the soft surface colours. */
+const useCaseCardColors = ["bg-blush", "bg-mint", "bg-sand"] as const;
+
 export function UseCases() {
   const { t } = useLanding();
   const ref = useSectionView<HTMLElement>("use_cases");
   return (
-    <section ref={ref} id="use-cases" className="bg-sky grain">
+    <section ref={ref} id="use-cases" className="bg-background grain">
       <div className="container-nomad py-20 lg:py-28">
         <SectionHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.useCases.items.map((item) => {
+          {t.useCases.items.map((item, i) => {
             const img = useCaseImages[item.key] ?? { src: cityImg, w: 1536, h: 1152 };
             return (
               <li
                 key={item.key}
-                className="group relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-moss-deep shadow-soft"
+                className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${useCaseCardColors[i % useCaseCardColors.length]}`}
               >
-                <img
-                  src={img.src}
-                  alt={item.alt}
-                  width={img.w}
-                  height={img.h}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/15 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-primary-foreground">
-                  <h3 className="font-display text-3xl font-semibold leading-none">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">{item.text}</p>
+                <div className="aspect-[4/5] overflow-hidden">
+                  <img
+                    src={img.src}
+                    alt={item.alt}
+                    width={img.w}
+                    height={img.h}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-2xl">{item.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
                 </div>
               </li>
             );
@@ -143,19 +143,19 @@ export function Pricing() {
   const { t } = useLanding();
   const ref = useSectionView<HTMLElement>("pricing");
   return (
-    <section ref={ref} id="pricing" className="bg-background">
+    <section ref={ref} id="pricing" className="bg-sand">
       <div className="container-nomad py-20 lg:py-28">
-        <div className="grid items-center gap-10 rounded-[2rem] border border-border bg-butter p-8 shadow-soft md:grid-cols-[auto_1fr] md:p-12">
+        <div className="grid items-center gap-10 rounded-lg border border-tan bg-card p-8 shadow-soft md:grid-cols-[auto_1fr] md:p-12">
           <div>
             <p className="eyebrow mb-3">{t.pricing.eyebrow}</p>
-            <p className="font-display text-6xl font-semibold leading-none sm:text-7xl">
+            <p className="inline-flex items-center rounded-full bg-sunrise px-6 py-3 text-5xl font-extrabold leading-none tracking-[-0.02em] sm:text-6xl">
               {t.pricing.title}
             </p>
           </div>
-          <div className="md:border-l md:border-border md:pl-10">
-            <p className="text-lg leading-relaxed">{t.pricing.text}</p>
+          <div className="md:border-l md:border-tan md:pl-10">
+            <p className="leading-relaxed">{t.pricing.text}</p>
             <p className="mt-3 text-sm text-muted-foreground">{t.pricing.note}</p>
-            <CtaLink location="pricing" label={t.pricing.cta} variant="accent" className="mt-6" />
+            <CtaLink location="pricing" label={t.pricing.cta} className="mt-6" />
           </div>
         </div>
       </div>
@@ -168,15 +168,15 @@ export function Safety() {
   const { t } = useLanding();
   const ref = useSectionView<HTMLElement>("safety");
   return (
-    <section ref={ref} id="safety" className="bg-butter text-foreground grain">
+    <section ref={ref} id="safety" className="bg-mint text-foreground grain [--eyebrow-color:var(--ink)]">
       <div className="container-nomad py-20 lg:py-28">
         <p className="eyebrow mb-4">{t.safety.eyebrow}</p>
         <h2 className="display-lg text-foreground">{t.safety.title}</h2>
         <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {t.safety.items.map((item) => (
-            <li key={item.title} className="rounded-3xl border border-moss/20 bg-card/70 p-6">
-              <ShieldCheck className="mb-4 h-7 w-7 text-moss-deep" aria-hidden />
-              <h3 className="font-display text-2xl font-semibold">{item.title}</h3>
+            <li key={item.title} className="rounded-lg border border-tan bg-card p-6">
+              <ShieldCheck className="mb-4 h-7 w-7 text-olive" aria-hidden />
+              <h3 className="text-2xl">{item.title}</h3>
               <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
             </li>
           ))}

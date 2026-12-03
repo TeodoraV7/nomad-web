@@ -23,8 +23,8 @@ type FieldErrors = Partial<Record<"email" | "country" | "childAge" | "mainUse" |
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const fieldClass =
-  "h-12 w-full rounded-xl border border-input bg-card px-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-destructive";
-const labelClass = "mb-1.5 block text-sm font-medium";
+  "h-12 w-full rounded-lg border border-tan bg-white px-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep aria-[invalid=true]:border-destructive";
+const labelClass = "mb-1.5 block text-sm font-semibold";
 
 function useCountryNames(locale: string) {
   return useMemo(() => {
@@ -131,7 +131,7 @@ export function WaitlistForm() {
   };
 
   return (
-    <section ref={ref} id="waitlist" className="bg-moss/35 text-foreground grain scroll-mt-20">
+    <section ref={ref} id="waitlist" className="bg-blush text-foreground grain scroll-mt-20 [--eyebrow-color:var(--ink)]">
       <div className="container-nomad grid gap-10 py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:py-28">
         <div>
           <p className="eyebrow mb-4">{t.waitlist.eyebrow}</p>
@@ -139,13 +139,13 @@ export function WaitlistForm() {
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{t.waitlist.text}</p>
         </div>
 
-        <div className="organic-card bg-card p-6 text-card-foreground shadow-lift sm:p-8">
+        <div className="rounded-lg bg-card p-6 text-card-foreground shadow-lift sm:p-8">
           {status === "success" ? (
             <div role="status" aria-live="polite" className="animate-fade-up">
-               <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-moss text-primary-foreground">
+               <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sage-deep text-white">
                 <Check className="h-6 w-6" aria-hidden />
               </span>
-               <h3 className="mt-5 font-display text-4xl font-semibold leading-none">
+               <h3 className="mt-5 text-4xl">
                 {t.waitlist.success.title}
               </h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">{t.waitlist.success.text}</p>
@@ -158,7 +158,7 @@ export function WaitlistForm() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => track("share_click", { channel: "whatsapp" })}
-                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-moss px-6 font-display font-semibold text-primary-foreground transition hover:bg-moss-deep"
+                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-copper px-6 font-bold text-white transition hover:bg-terracotta"
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden />
                   {t.waitlist.success.whatsapp}
@@ -166,7 +166,7 @@ export function WaitlistForm() {
                 <button
                   type="button"
                   onClick={copyLink}
-                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-6 font-display font-semibold transition hover:bg-secondary"
+                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-6 font-bold transition hover:bg-sand"
                 >
                   {copied ? <Check className="h-5 w-5" aria-hidden /> : <Copy className="h-5 w-5" aria-hidden />}
                   {copied ? t.waitlist.success.copied : t.waitlist.success.copy}
@@ -322,14 +322,14 @@ export function WaitlistForm() {
                     onChange={(e) => setConsent(e.target.checked)}
                     aria-invalid={!!errors.consent}
                     aria-describedby={errors.consent ? "wl-consent-err" : undefined}
-                    className="mt-1 h-4 w-4 shrink-0 accent-moss"
+                    className="mt-1 h-4 w-4 shrink-0 accent-sage-deep"
                   />
                   <span>
                     {t.waitlist.fields.consentBefore}
                     <Link
                       to="/$lang/privacy"
                       params={{ lang: locale }}
-                      className="font-medium underline underline-offset-2 hover:text-moss-deep"
+                      className="font-semibold text-sage-deep underline underline-offset-2 hover:text-foreground"
                     >
                       {t.waitlist.fields.consentLink}
                     </Link>
@@ -344,7 +344,7 @@ export function WaitlistForm() {
               </div>
 
               {formError && (
-                <p role="alert" className="rounded-xl bg-secondary px-4 py-3 text-sm">
+                <p role="alert" className="rounded-lg bg-sand px-4 py-3 text-sm">
                   {formError}
                 </p>
               )}
@@ -352,7 +352,7 @@ export function WaitlistForm() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex h-14 w-full items-center justify-center rounded-full bg-accent font-display text-base font-semibold tracking-normal text-accent-foreground shadow-soft transition hover:brightness-105 disabled:opacity-60"
+                className="inline-flex h-14 w-full items-center justify-center rounded-full bg-copper text-base font-bold text-white shadow-soft transition hover:bg-terracotta active:bg-terracotta disabled:opacity-60"
               >
                 {status === "submitting" ? t.waitlist.submitting : t.waitlist.submit}
               </button>
