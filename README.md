@@ -15,18 +15,20 @@ messaging variant, and cost per signup once paid traffic runs). It covers **Phas
 
 ## 🗂️ Status
 
+The site is a **first version**: every area is still in progress and the design will change.
+
 | Area                  | Description                                                                                 | Status         |
 | --------------------- | ------------------------------------------------------------------------------------------- | -------------- |
-| Landing page          | Single page in EN / ES / SR, language detection, SEO with hreflang                          | 🟢 Built       |
-| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | 🟢 Built       |
-| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | 🟢 Built       |
-| Hero A/B test         | Variants `a` / `b`, 50/50 split, `?variant=` override, on every event and signup            | 🟢 Built       |
-| Consent               | Consent Mode v2 (default denied), cookie banner; waitlist consent recorded in `consent_log` | 🟢 Built       |
+| Landing page          | Single page in EN / ES / SR, language detection, SEO with hreflang                          | 🟡 In Progress |
+| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | 🟡 In Progress |
+| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | 🟡 In Progress |
+| Hero A/B test         | Variants `a` / `b`, 50/50 split, `?variant=` override, on every event and signup            | 🟡 In Progress |
+| Consent               | Consent Mode v2 (default denied), cookie banner; waitlist consent recorded in `consent_log` | 🟡 In Progress |
 | Analytics             | `dataLayer` events are live; GTM / GA4 container not configured yet                         | 🟡 In Progress |
-| Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | ⚪ Not Started |
-| Double opt-in & email | Confirmation flow and email tool sync (Brevo)                                               | ⚪ Not Started |
-| Pre-order             | A pre-order or deposit signal; the site collects waitlist intent only                       | ⚪ Not Started |
-| Warehouse export      | Website data into BigQuery (built in the analysis repo)                                     | ⚪ Not Started |
+| Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | 🟡 In Progress |
+| Double opt-in & email | Confirmation flow and email tool sync (Brevo)                                               | 🟡 In Progress |
+| Pre-order             | A pre-order or deposit signal; the site collects waitlist intent only                       | 🟡 In Progress |
+| Warehouse export      | Website data into BigQuery (built in the analysis repo)                                     | 🟡 In Progress |
 
 **Legend:** 🟢 Done · 🟡 In Progress · ⚪ Not Started
 
