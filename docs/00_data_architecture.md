@@ -168,6 +168,13 @@ slightly overcount real signups. Supabase is the authoritative count.
 - **Hero variant** (`src/lib/experiment.ts`) priority: `?variant=a|b` override, then the stored
   assignment, then a random 50/50 split. It is stored in `localStorage` and sent on every event and
   with every signup. `HERO_EXPERIMENT_ENABLED = false` in `src/config/site.ts` puts everyone on `a`.
+- **Status: off.** `HERO_EXPERIMENT_ENABLED = false`, so everyone sees `a`, and every event and
+  signup carries `hero_variant = a`. The `?variant=` override works only while the experiment is on.
+  The experiment (hypothesis, metrics, sample size) is designed and recorded in the analysis repo
+  before it is switched on.
+- **Before switching it on:** the server always renders `a` and the client switches after
+  hydration, so `b` visitors briefly see `a`. The assignment is also written to `localStorage`
+  before any cookie choice; check whether that needs consent.
 - Hero copy for both variants lives in the i18n files. Changing variant copy mid-test changes the
   experiment, so record it in the analysis repo when it happens.
 
@@ -217,5 +224,6 @@ only the operational schema and the event contract.
 | Regenerate `src/integrations/supabase/types.ts`    | Empty since the manual migration; `rpc("join_waitlist")` is untyped             |
 | Configure GTM/GA4                                  | Set `VITE_GTM_ID`; fill `ga_client_id` / `ga_session_id` at signup with consent |
 | Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                    |
+| Hero test readiness                                | Fix the `a` flash and check consent for the stored assignment (§6)              |
 | Pre-order signal                                   | Not built; the site measures waitlist intent only                               |
 | Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                       |

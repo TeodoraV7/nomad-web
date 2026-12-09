@@ -7,8 +7,12 @@ export const GTM_ID: string = (import.meta.env["VITE_GTM_ID"] as string | undefi
 export const SITE_URL: string =
   (import.meta.env["VITE_SITE_URL"] as string | undefined)?.replace(/\/$/, "") ?? "";
 
-/** Hero A/B experiment. When false everyone sees variant "a". */
-export const HERO_EXPERIMENT_ENABLED = true;
+/**
+ * Hero A/B experiment. When false everyone sees variant "a".
+ * Off until the experiment is designed (hypothesis, metrics, sample size); see
+ * docs/00_data_architecture.md §6.
+ */
+export const HERO_EXPERIMENT_ENABLED = false;
 
 export type HeroVariant = "a" | "b";
 export const HERO_VARIANTS: HeroVariant[] = ["a", "b"];
