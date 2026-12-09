@@ -1,7 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Faq } from "@/components/landing/Faq";
 import { Hero } from "@/components/landing/Hero";
-import { Pricing, Problem, Safety, Solution, UseCases } from "@/components/landing/Sections";
+import {
+  Accessories,
+  Pricing,
+  Problem,
+  Safety,
+  Solution,
+  UseCases,
+} from "@/components/landing/Sections";
 import { WaitlistForm } from "@/components/landing/WaitlistForm";
 import { isLocale } from "@/i18n";
 import { buildHead } from "@/lib/seo";
@@ -19,6 +26,7 @@ function LandingPage() {
       <Solution />
       <UseCases />
       <Pricing />
+      <Accessories />
       <Safety />
       <Faq />
       <WaitlistForm />

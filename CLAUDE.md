@@ -69,12 +69,12 @@ src/
     __root.tsx             HTML shell, fonts, Consent Mode bootstrap script
     index.tsx              "/" → language detection → redirect to /en | /es | /sr
     $lang.tsx              layout: Header, Footer, CookieBanner, LandingProvider
-    $lang.index.tsx        landing (Hero, Problem, Solution, UseCases, Pricing, Safety, Faq, WaitlistForm)
+    $lang.index.tsx        landing (Hero, Problem, Solution, UseCases, Pricing, Accessories, Safety, Faq, WaitlistForm)
     $lang.{privacy,cookies,legal}.tsx   placeholder legal pages
   routeTree.gen.ts         AUTO-GENERATED, never edit by hand
   components/landing/      landing page components + LandingContext (locale, t, heroVariant)
   components/ui/           shadcn/ui components
-  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES
+  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES, ACCESSORIES
   i18n/{en,es,sr}.json     ALL site copy; index.ts: LOCALES, detection, localStorage
   lib/
     waitlist.functions.ts  server function joinWaitlist (zod + honeypot + RPC)
@@ -143,9 +143,9 @@ docs/                      data architecture, original build spec
   New reads (admin view, export) run on the server with `supabaseAdmin`. If something truly must run
   from the browser, add an explicit RLS policy in a migration.
 - Personal data goes **only** into `waitlist_signups`. `signup_attribution` stays free of it.
-- `country`, `child_age` and `main_use` have no CHECK constraint. Allowed values live in
-  `src/config/site.ts` and the zod schema. A new value means updating `config/site.ts` and all three
-  i18n files.
+- `country`, `child_age`, `main_use` and `first_accessory` have no CHECK constraint. Allowed values
+  live in `src/config/site.ts` and the zod schema. A new value means updating `config/site.ts` and
+  all three i18n files.
 - When the Privacy Policy changes, bump `policy_version` in `waitlist.functions.ts`.
 - A new form field means, together: migration (column + updated `join_waitlist`), zod schema,
   payload in `joinWaitlist`, form, i18n, and `docs/00_data_architecture.md`.

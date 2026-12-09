@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { CHILD_AGES, MAIN_USES } from "@/config/site";
+import { CHILD_AGES, FIRST_ACCESSORIES, MAIN_USES } from "@/config/site";
 
 const optionalText = z.string().max(300).nullable().optional();
 
@@ -9,6 +9,7 @@ export const waitlistInputSchema = z.object({
   country: z.string().min(2).max(10),
   child_age: z.enum(CHILD_AGES),
   main_use: z.enum(MAIN_USES),
+  first_accessory: z.enum(FIRST_ACCESSORIES).nullable().optional(),
   consent: z.literal(true),
   language: z.enum(["en", "es", "sr"]),
   hero_variant: z.enum(["a", "b"]),
@@ -44,6 +45,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
         country: data.country,
         child_age: data.child_age,
         main_use: data.main_use,
+        first_accessory: data.first_accessory ?? null,
         language: data.language,
         hero_variant: data.hero_variant,
         utm_source: data.utm_source ?? null,

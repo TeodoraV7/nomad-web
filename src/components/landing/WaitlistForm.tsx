@@ -4,10 +4,12 @@ import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, MessageCircle } from "lucide-react";
 import {
   CHILD_AGES,
+  FIRST_ACCESSORIES,
   MAIN_USES,
   OTHER_COUNTRIES,
   PRIORITY_COUNTRIES,
   type ChildAge,
+  type FirstAccessory,
   type MainUse,
 } from "@/config/site";
 import { LOCALE_TAGS } from "@/i18n";
@@ -49,6 +51,7 @@ export function WaitlistForm() {
   const [country, setCountry] = useState("");
   const [childAge, setChildAge] = useState<ChildAge | "">("");
   const [mainUse, setMainUse] = useState<MainUse | "">("");
+  const [firstAccessory, setFirstAccessory] = useState<FirstAccessory | "">("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -94,6 +97,7 @@ export function WaitlistForm() {
           country,
           child_age: childAge as ChildAge,
           main_use: mainUse as MainUse,
+          first_accessory: firstAccessory || null,
           consent: true,
           language: locale,
           hero_variant: heroVariant,
@@ -102,7 +106,12 @@ export function WaitlistForm() {
         },
       });
       if (result.ok) {
-        track("waitlist_signup", { country, child_age: childAge, main_use: mainUse });
+        track("waitlist_signup", {
+          country,
+          child_age: childAge,
+          main_use: mainUse,
+          first_accessory: firstAccessory || "none",
+        });
         setStatus("success");
       } else {
         track("waitlist_error", { error_type: result.error });
@@ -295,6 +304,26 @@ export function WaitlistForm() {
                     </p>
                   )}
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="wl-firstAccessory" className={labelClass}>
+                  {t.waitlist.fields.firstAccessory}
+                </label>
+                <select
+                  id="wl-firstAccessory"
+                  name="first_accessory"
+                  value={firstAccessory}
+                  onChange={(e) => setFirstAccessory(e.target.value as FirstAccessory | "")}
+                  className={cn(fieldClass, !firstAccessory && "text-muted-foreground")}
+                >
+                  <option value="">{t.waitlist.fields.firstAccessoryPlaceholder}</option>
+                  {FIRST_ACCESSORIES.map((a) => (
+                    <option key={a} value={a}>
+                      {t.waitlist.firstAccessories[a]}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* Honeypot — hidden from humans, tempting for bots */}

@@ -111,9 +111,38 @@
   "pricing": {
     "eyebrow": "Cena",
     "title": "Od 79 €",
-    "text": "Konačna cena zavisi od modela, materijala i dodatne opreme koju izabereš. Linija dodataka — torbica za odlaganje, zaštita od kiše i putna torba — stiže sa lansiranjem.",
+    "text": "Konačna cena zavisi od modela, materijala i dodatne opreme koju izabereš. Spremamo liniju dodataka — pomozi nam da odlučimo koji stiže prvi.",
     "note": "Bez plaćanja sada. Prijava na listu je besplatna i donosi rani pristup i cenu po lansiranju.",
     "cta": "Rezerviši mesto"
+  },
+  "accessories": {
+    "eyebrow": "Dodaci",
+    "badge": "Uskoro",
+    "title": "Ti biraš šta stiže sledeće.",
+    "text": "Dizajniramo malu liniju dodataka uz NOMAD. Tvoje mišljenje odlučuje koji pravimo prvi — izaberi ga kad se prijaviš na listu čekanja.",
+    "items": [
+      {
+        "key": "backpack",
+        "title": "Ranac",
+        "text": "Lagan ranac za svaki dan, sa mestom za užinu, rezervnu garderobu i složenu nosiljku."
+      },
+      {
+        "key": "bag",
+        "title": "Torba za svaki dan",
+        "text": "Prostrana torba za park, pijacu ili vikend putovanje."
+      },
+      {
+        "key": "strap_pouch",
+        "title": "Torbica za naramenicu",
+        "text": "Mala torbica koja se navlači na NOMAD naramenicu, da telefon, ključevi i maramice budu uvek pri ruci."
+      },
+      {
+        "key": "toddler_hat",
+        "title": "Kapa za mališane",
+        "text": "Mekana kapa za sunčane dane i prohladne šetnje, u NOMAD bojama."
+      }
+    ],
+    "cta": "Prijavi se i glasaj"
   },
   "safety": {
     "eyebrow": "Bezbednost i standardi",
@@ -172,6 +201,8 @@
       "countryPlaceholder": "Izaberi zemlju",
       "childAge": "Uzrast deteta",
       "mainUse": "Glavna namena",
+      "firstAccessory": "Koji dodatak da napravimo prvi?",
+      "firstAccessoryPlaceholder": "Izaberi jedan (opciono)",
       "consentBefore": "Slažem se da primam obaveštenja o lansiranju NOMAD-a i prihvatam ",
       "consentLink": "Politiku privatnosti",
       "consentAfter": ".",
@@ -189,6 +220,13 @@
       "nature": "Priroda i planinarenje",
       "travel": "Putovanja",
       "all": "Sve navedeno"
+    },
+    "firstAccessories": {
+      "backpack": "Ranac",
+      "bag": "Torba za svaki dan",
+      "strap_pouch": "Torbica za naramenicu",
+      "toddler_hat": "Kapa za mališane",
+      "other": "Nešto drugo"
     },
     "countries": {
       "OTHER": "Druga zemlja"

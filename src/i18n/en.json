@@ -111,9 +111,38 @@
   "pricing": {
     "eyebrow": "Pricing",
     "title": "From €79",
-    "text": "The final price depends on the model, materials and accessories you choose. A line of accessories — storage pouch, weather cover and travel bag — is coming with the launch.",
+    "text": "The final price depends on the model, materials and accessories you choose. A line of accessories is on its way — help us decide which one comes first.",
     "note": "No payment now. Joining the waitlist is free and gets you early access and launch pricing.",
     "cta": "Reserve my spot"
+  },
+  "accessories": {
+    "eyebrow": "Accessories",
+    "badge": "Coming soon",
+    "title": "You decide what comes next.",
+    "text": "We're designing a small line of accessories to go with NOMAD. Your feedback decides which one we make first — choose it when you join the waitlist.",
+    "items": [
+      {
+        "key": "backpack",
+        "title": "Backpack",
+        "text": "A light everyday backpack with room for snacks, a change of clothes and the folded sling."
+      },
+      {
+        "key": "bag",
+        "title": "Everyday bag",
+        "text": "A roomy carry-all for the park, the market or a weekend away."
+      },
+      {
+        "key": "strap_pouch",
+        "title": "Strap pouch",
+        "text": "A small pouch that slides onto the NOMAD strap, with your phone, keys and wipes within reach."
+      },
+      {
+        "key": "toddler_hat",
+        "title": "Toddler hat",
+        "text": "A soft hat for sunny days and chilly walks, in NOMAD colours."
+      }
+    ],
+    "cta": "Join the waitlist and vote"
   },
   "safety": {
     "eyebrow": "Safety & standards",
@@ -172,6 +201,8 @@
       "countryPlaceholder": "Select your country",
       "childAge": "Child's age",
       "mainUse": "Main use",
+      "firstAccessory": "Which accessory should we make first?",
+      "firstAccessoryPlaceholder": "Choose one (optional)",
       "consentBefore": "I agree to receive launch updates from NOMAD and accept the ",
       "consentLink": "Privacy Policy",
       "consentAfter": ".",
@@ -189,6 +220,13 @@
       "nature": "Nature & hiking",
       "travel": "Travel",
       "all": "All of these"
+    },
+    "firstAccessories": {
+      "backpack": "Backpack",
+      "bag": "Everyday bag",
+      "strap_pouch": "Strap pouch",
+      "toddler_hat": "Toddler hat",
+      "other": "Something else"
     },
     "countries": {
       "OTHER": "Other"
