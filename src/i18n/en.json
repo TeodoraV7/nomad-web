@@ -11,6 +11,9 @@
     "languageLabel": "Language",
     "skipToContent": "Skip to content"
   },
+  "images": {
+    "prototypeNote": "Prototype, not the final design"
+  },
   "hero": {
     "eyebrow": "Hip sling carrier · Ages 1–4 · Launching soon",
     "variants": {

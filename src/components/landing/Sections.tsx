@@ -16,6 +16,7 @@ import travelImg from "@/assets/use-travel.jpg";
 import workImg from "@/assets/use-work.jpg";
 import cityImg from "@/assets/hero-city.jpg";
 import { CtaLink } from "./CtaLink";
+import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
 
@@ -115,7 +116,7 @@ export function UseCases() {
                 key={item.key}
                 className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${useCaseCardColors[i % useCaseCardColors.length]}`}
               >
-                <div className="aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden">
                   <img
                     src={img.src}
                     alt={item.alt}
@@ -124,6 +125,7 @@ export function UseCases() {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+                  <PrototypeNote />
                 </div>
                 <div className="p-5">
                   <h3 className="text-2xl">{item.title}</h3>

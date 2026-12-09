@@ -11,6 +11,9 @@
     "languageLabel": "Idioma",
     "skipToContent": "Ir al contenido"
   },
+  "images": {
+    "prototypeNote": "Prototipo, no es el diseño final"
+  },
   "hero": {
     "eyebrow": "Hip sling · 1–4 años · Muy pronto",
     "variants": {

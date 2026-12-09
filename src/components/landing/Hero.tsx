@@ -1,5 +1,6 @@
 import heroImg from "@/assets/hero-city.jpg";
 import { CtaLink } from "./CtaLink";
+import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
 
@@ -37,7 +38,7 @@ export function Hero() {
         </div>
 
         <figure className="relative -mx-5 sm:mx-0 animate-fade-up [animation-delay:150ms]">
-          <div className="overflow-hidden rounded-lg border-8 border-card shadow-lift">
+          <div className="relative overflow-hidden rounded-lg border-8 border-card shadow-lift">
             <img
               src={heroImg}
               alt={t.hero.imageAlt}
@@ -46,6 +47,7 @@ export function Hero() {
               fetchPriority="high"
               className="aspect-[4/5] w-full object-cover sm:aspect-[4/3] lg:aspect-[4/5]"
             />
+            <PrototypeNote />
           </div>
         </figure>
       </div>
