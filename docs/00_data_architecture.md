@@ -39,8 +39,9 @@ only. There is **no pre-order or payment signal yet**.
 | Behavioural events     | `window.dataLayer` → GTM → GA4              | No                 | `dataLayer` live; GTM not loaded while `VITE_GTM_ID` is empty |
 | Cookie choice          | Browser `localStorage` (`nomad_consent_v1`) | No                 | live; not stored server-side                                  |
 
-Browser storage keys: `nomad_lang_v1`, `nomad_hero_variant_v1`, `nomad_consent_v1`
-(`localStorage`) and `nomad_attribution_v1` (`sessionStorage`).
+Browser storage keys: `nomad_lang_v1`, `nomad_consent_v1` and `nomad_hero_variant_v1`
+(`localStorage`; the variant key is written only while the hero test is on, §6) and
+`nomad_attribution_v1` (`sessionStorage`).
 
 ---
 
@@ -172,15 +173,21 @@ slightly overcount real signups. Supabase is the authoritative count.
   load, and kept in `sessionStorage`. A signup later in the session carries the first landing's
   UTMs, referrer and path.
 - **Hero variant** (`src/lib/experiment.ts`) priority: `?variant=a|b` override, then the stored
-  assignment, then a random 50/50 split. It is stored in `localStorage` and sent on every event and
-  with every signup. `HERO_EXPERIMENT_ENABLED = false` in `src/config/site.ts` puts everyone on `a`.
+  assignment, then a random 50/50 split. While the experiment is on, the assignment is stored in
+  `localStorage` (`nomad_hero_variant_v1`) and sent on every event and with every signup.
+  `HERO_EXPERIMENT_ENABLED = false` in `src/config/site.ts` puts everyone on `a` and stores nothing.
 - **Status: off.** `HERO_EXPERIMENT_ENABLED = false`, so everyone sees `a`, and every event and
   signup carries `hero_variant = a`. The `?variant=` override works only while the experiment is on.
   The experiment (hypothesis, metrics, sample size) is designed and recorded in the analysis repo
   before it is switched on.
-- **Before switching it on:** the server always renders `a` and the client switches after
-  hydration, so `b` visitors briefly see `a`. The assignment is also written to `localStorage`
-  before any cookie choice; check whether that needs consent.
+- **Before switching it on:**
+  - The server always renders `a` and the client switches after hydration, so `b` visitors briefly
+    see `a`.
+  - The assignment is written to `localStorage` before any cookie choice; check whether that needs
+    consent.
+  - Browsers of earlier visitors still hold assignments from before the test was turned off. Change
+    the key in `src/lib/experiment.ts` (e.g. `nomad_hero_variant_v2`) so every visitor gets a fresh
+    assignment and no one carries earlier exposure into the experiment.
 - Hero copy for both variants lives in the i18n files. Changing variant copy mid-test changes the
   experiment, so record it in the analysis repo when it happens.
 
@@ -230,6 +237,6 @@ only the operational schema and the event contract.
 | Regenerate `src/integrations/supabase/types.ts`    | Empty since the manual migration; `rpc("join_waitlist")` is untyped             |
 | Configure GTM/GA4                                  | Set `VITE_GTM_ID`; fill `ga_client_id` / `ga_session_id` at signup with consent |
 | Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                    |
-| Hero test readiness                                | Fix the `a` flash and check consent for the stored assignment (§6)              |
+| Hero test readiness                                | Fix the `a` flash, check consent and use a new storage key (§6)                 |
 | Pre-order signal                                   | Not built; the site measures waitlist intent only                               |
 | Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                       |
