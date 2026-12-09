@@ -1,7 +1,5 @@
 -- Waitlist: which accessory the person wants us to make first (optional form field)
--- NOT APPLIED YET. Run it in the Supabase SQL Editor before merging the code that sends
--- first_accessory, then replace this line with:
--- Applied manually in Supabase SQL Editor on YYYY-MM-DD
+-- Applied manually in Supabase SQL Editor on 2026-12-09
 --
 -- Allowed values (no CHECK, like child_age and main_use) live in src/config/site.ts:
 -- backpack · bag · strap_pouch · toddler_hat · other. null = no answer.

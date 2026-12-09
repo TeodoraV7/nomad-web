@@ -70,10 +70,10 @@ track()  (src/lib/analytics.ts) ──► window.dataLayer ──► GTM (if VIT
 Source of truth: [`supabase/migrations/`](../supabase/migrations), applied manually in the Supabase
 SQL Editor until the CLI is linked:
 
-| Migration                                     | Change                                                        | Applied          |
-| --------------------------------------------- | ------------------------------------------------------------- | ---------------- |
-| `20260929_init_waitlist.sql`                  | Three tables, RLS, `join_waitlist`                            | 2026-09-29       |
-| `20261209120000_waitlist_first_accessory.sql` | `waitlist_signups.first_accessory`, `join_waitlist` stores it | **not yet** (§9) |
+| Migration                                     | Change                                                        | Applied    |
+| --------------------------------------------- | ------------------------------------------------------------- | ---------- |
+| `20260929_init_waitlist.sql`                  | Three tables, RLS, `join_waitlist`                            | 2026-09-29 |
+| `20261209120000_waitlist_first_accessory.sql` | `waitlist_signups.first_accessory`, `join_waitlist` stores it | 2026-12-09 |
 
 ### Access
 
@@ -225,12 +225,11 @@ only the operational schema and the event contract.
 
 ## 9. Open items
 
-| Item                                                | Notes                                                                                     |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Regenerate `src/integrations/supabase/types.ts`     | Empty since the manual migration; `rpc("join_waitlist")` is untyped                       |
-| Configure GTM/GA4                                   | Set `VITE_GTM_ID`; fill `ga_client_id` / `ga_session_id` at signup with consent           |
-| Double opt-in and email tool sync (Brevo, Phase 6)  | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                              |
-| Apply `20261209120000_waitlist_first_accessory.sql` | Run it in the SQL Editor before merging; until then `first_accessory` is silently dropped |
-| Hero test readiness                                 | Fix the `a` flash and check consent for the stored assignment (§6)                        |
-| Pre-order signal                                    | Not built; the site measures waitlist intent only                                         |
-| Supabase → BigQuery export                          | Design and code in the analysis repo (§7)                                                 |
+| Item                                               | Notes                                                                           |
+| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Regenerate `src/integrations/supabase/types.ts`    | Empty since the manual migration; `rpc("join_waitlist")` is untyped             |
+| Configure GTM/GA4                                  | Set `VITE_GTM_ID`; fill `ga_client_id` / `ga_session_id` at signup with consent |
+| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                    |
+| Hero test readiness                                | Fix the `a` flash and check consent for the stored assignment (§6)              |
+| Pre-order signal                                   | Not built; the site measures waitlist intent only                               |
+| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                       |
