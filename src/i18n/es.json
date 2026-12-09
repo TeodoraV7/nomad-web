@@ -34,7 +34,7 @@
     ]
   },
   "problem": {
-    "eyebrow": "El problema",
+    "eyebrow": "La vida con un peque",
     "title": "No quieren brazos. Hasta que sí. Cada 40 segundos.",
     "items": [
       {
@@ -43,7 +43,7 @@
       },
       {
         "title": "Un brazo se lleva la peor parte.",
-        "text": "Cargar 12–18 kg en una cadera castiga el hombro, la muñeca y la zona lumbar. Casi todos lo notamos al final del día."
+        "text": "Cargar en una cadera a un peque de 1 a 4 años (hasta 20 kg) castiga el hombro, la muñeca y la zona lumbar. Casi todos lo notamos al final del día."
       },
       {
         "title": "Las mochilas son demasiado.",
@@ -52,17 +52,17 @@
     ]
   },
   "solution": {
-    "eyebrow": "La solución",
+    "eyebrow": "Aquí entra NOMAD",
     "title": "Apoyo suave para su asiento. Mejor equilibrio para ti.",
-    "intro": "NOMAD es un portabebés de cadera tipo bandolera, suave y estructurado, que se lleva en diagonal sobre un hombro. Un bolsillo profundo de tela sostiene a tu peque en la cadera y el tirante ancho, acolchado y ajustable reparte mejor el peso, sin plataforma rígida ni cinturón.",
+    "intro": "NOMAD es un portabebés de cadera tipo bandolera, suave, que se lleva en diagonal sobre un hombro. Un bolsillo profundo de tela sostiene a tu peque en la cadera y el tirante, acolchado en toda su longitud y ajustable, reparte mejor el peso, sin plataforma rígida ni cinturón.",
     "features": [
       {
         "title": "Tu brazo descansa",
         "text": "El bolsillo profundo sostiene a tu peque cerca del cuerpo, para que tu brazo acompañe y abrace sin cargar todo el peso."
       },
       {
-        "title": "Mejor ergonomía para el hombro",
-        "text": "El tirante cruzado, ancho, acolchado y ajustable reparte la presión sobre el hombro para llevarlo con más comodidad."
+        "title": "Tirante acolchado, ajuste preciso",
+        "text": "El tirante cruzado va acolchado en toda su longitud y se ajusta para repartir la presión sobre el hombro. Las marcas en centímetros te indican cuánto aflojar o apretar."
       },
       {
         "title": "Ocupa poco para viajar",

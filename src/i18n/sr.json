@@ -34,7 +34,7 @@
     ]
   },
   "problem": {
-    "eyebrow": "Problem",
+    "eyebrow": "Život sa mališanom",
     "title": "Neće u naručje. Dok ne hoće. Na svakih 40 sekundi.",
     "items": [
       {
@@ -43,7 +43,7 @@
       },
       {
         "title": "Jedna ruka trpi sve.",
-        "text": "Nošenje 12–18 kg na jednom kuku opterećuje rame, zglob i donji deo leđa. Većina roditelja to oseti do kraja dana."
+        "text": "Nošenje deteta od 1 do 4 godine (do 20 kg) na jednom kuku opterećuje rame, zglob i donji deo leđa. Većina roditelja to oseti do kraja dana."
       },
       {
         "title": "Klasične nosiljke su previše.",
@@ -52,17 +52,17 @@
     ]
   },
   "solution": {
-    "eyebrow": "Rešenje",
+    "eyebrow": "Tu uskače NOMAD",
     "title": "Meka podrška za dete. Bolja ravnoteža za tebe.",
-    "intro": "NOMAD je meka, oblikovana nosiljka za kuk (hip sling) koja se nosi dijagonalno preko jednog ramena. Duboki džep od tkanine pridržava dete na tvom kuku, a široka, podstavljena i podesiva naramenica udobnije raspoređuje težinu — bez čvrste platforme i pojasa oko struka.",
+    "intro": "NOMAD je meka nosiljka za kuk (hip sling) koja se nosi dijagonalno preko jednog ramena. Duboki džep od tkanine pridržava dete na tvom kuku, a naramenica, podstavljena celom dužinom i podesiva, udobnije raspoređuje težinu — bez čvrste platforme i pojasa oko struka.",
     "features": [
       {
         "title": "Tvoja ruka odmara",
         "text": "Duboki džep od tkanine drži dete uz tvoje telo, pa ga rukom usmeravaš i grliš umesto da nosiš svu težinu."
       },
       {
-        "title": "Bolja ergonomija ramena",
-        "text": "Široka, podstavljena i podesiva naramenica preko tela raspoređuje pritisak na rame za stabilnije i udobnije nošenje."
+        "title": "Podstavljena naramenica, precizno podešavanje",
+        "text": "Naramenica preko tela podstavljena je celom dužinom i podešava se tako da ravnomerno rasporedi pritisak na rame. Oznake u centimetrima pokazuju koliko da je olabaviš ili zategneš."
       },
       {
         "title": "Kompaktna za putovanja",
