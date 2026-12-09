@@ -11,6 +11,9 @@
     "languageLabel": "Idioma",
     "skipToContent": "Ir al contenido"
   },
+  "images": {
+    "prototypeNote": "Prototipo, no es el diseño final"
+  },
   "hero": {
     "eyebrow": "Hip sling · 1–4 años · Muy pronto",
     "variants": {
@@ -34,7 +37,7 @@
     ]
   },
   "problem": {
-    "eyebrow": "El problema",
+    "eyebrow": "La vida con un peque",
     "title": "No quieren brazos. Hasta que sí. Cada 40 segundos.",
     "items": [
       {
@@ -43,7 +46,7 @@
       },
       {
         "title": "Un brazo se lleva la peor parte.",
-        "text": "Cargar 12–18 kg en una cadera castiga el hombro, la muñeca y la zona lumbar. Casi todos lo notamos al final del día."
+        "text": "Cargar en una cadera a un peque de 1 a 4 años (hasta 20 kg) castiga el hombro, la muñeca y la zona lumbar. Casi todos lo notamos al final del día."
       },
       {
         "title": "Las mochilas son demasiado.",
@@ -52,17 +55,17 @@
     ]
   },
   "solution": {
-    "eyebrow": "La solución",
+    "eyebrow": "Aquí entra NOMAD",
     "title": "Apoyo suave para su asiento. Mejor equilibrio para ti.",
-    "intro": "NOMAD es un portabebés de cadera tipo bandolera, suave y estructurado, que se lleva en diagonal sobre un hombro. Un bolsillo profundo de tela sostiene a tu peque en la cadera y el tirante ancho, acolchado y ajustable reparte mejor el peso, sin plataforma rígida ni cinturón.",
+    "intro": "NOMAD es un portabebés de cadera tipo bandolera, suave, que se lleva en diagonal sobre un hombro. Un bolsillo profundo de tela sostiene a tu peque en la cadera y el tirante, acolchado en toda su longitud y ajustable, reparte mejor el peso.",
     "features": [
       {
         "title": "Tu brazo descansa",
         "text": "El bolsillo profundo sostiene a tu peque cerca del cuerpo, para que tu brazo acompañe y abrace sin cargar todo el peso."
       },
       {
-        "title": "Mejor ergonomía para el hombro",
-        "text": "El tirante cruzado, ancho, acolchado y ajustable reparte la presión sobre el hombro para llevarlo con más comodidad."
+        "title": "Tirante acolchado, ajuste preciso",
+        "text": "El tirante cruzado va acolchado en toda su longitud y se ajusta para repartir la presión sobre el hombro. Las marcas en centímetros te indican cuánto aflojar o apretar."
       },
       {
         "title": "Ocupa poco para viajar",
@@ -111,9 +114,38 @@
   "pricing": {
     "eyebrow": "Precio",
     "title": "Desde 79 €",
-    "text": "El precio final depende del modelo, los materiales y los accesorios que elijas. Con el lanzamiento llegará una línea de accesorios: bolsa de almacenaje, funda para la lluvia y bolsa de viaje.",
+    "text": "El precio final depende del modelo, los materiales y los accesorios que elijas. Estamos preparando una línea de accesorios: ayúdanos a decidir cuál llega primero.",
     "note": "Sin pagar nada ahora. Apuntarse es gratis y te da acceso anticipado y precio de lanzamiento.",
     "cta": "Reservar mi sitio"
+  },
+  "accessories": {
+    "eyebrow": "Accesorios",
+    "badge": "Muy pronto",
+    "title": "Tú decides qué llega después.",
+    "text": "Estamos diseñando una pequeña línea de accesorios para NOMAD. Tu opinión decide cuál fabricamos primero: elígelo al apuntarte a la lista de espera.",
+    "items": [
+      {
+        "key": "backpack",
+        "title": "Mochila",
+        "text": "Una mochila ligera para el día a día, con sitio para la merienda, una muda y la bandolera plegada."
+      },
+      {
+        "key": "bag",
+        "title": "Bolso para el día a día",
+        "text": "Un bolso amplio para el parque, el mercado o una escapada de fin de semana."
+      },
+      {
+        "key": "strap_pouch",
+        "title": "Bolsita para el tirante",
+        "text": "Una bolsita que se desliza en el tirante de NOMAD, con el móvil, las llaves y las toallitas siempre a mano."
+      },
+      {
+        "key": "toddler_hat",
+        "title": "Gorro infantil",
+        "text": "Un gorro suave para días de sol y paseos con fresco, en los colores de NOMAD."
+      }
+    ],
+    "cta": "Únete y vota"
   },
   "safety": {
     "eyebrow": "Seguridad y normativa",
@@ -172,6 +204,8 @@
       "countryPlaceholder": "Elige tu país",
       "childAge": "Edad de tu peque",
       "mainUse": "Uso principal",
+      "firstAccessory": "¿Qué accesorio fabricamos primero?",
+      "firstAccessoryPlaceholder": "Elige uno (opcional)",
       "consentBefore": "Acepto recibir novedades sobre el lanzamiento de NOMAD y la ",
       "consentLink": "Política de privacidad",
       "consentAfter": ".",
@@ -189,6 +223,13 @@
       "nature": "Naturaleza y senderismo",
       "travel": "Viajes",
       "all": "Todo lo anterior"
+    },
+    "firstAccessories": {
+      "backpack": "Mochila",
+      "bag": "Bolso para el día a día",
+      "strap_pouch": "Bolsita para el tirante",
+      "toddler_hat": "Gorro infantil",
+      "other": "Otra cosa"
     },
     "countries": {
       "OTHER": "Otro"

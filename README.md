@@ -22,7 +22,7 @@ The site is a **first version**: every area is still in progress and the design 
 | Landing page          | Single page in EN / ES / SR, language detection, SEO with hreflang                          | 🟡 In Progress |
 | Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | 🟡 In Progress |
 | Attribution           | UTM parameters, referrer and landing path stored with every signup                          | 🟡 In Progress |
-| Hero A/B test         | Variants `a` / `b`, 50/50 split, `?variant=` override, on every event and signup            | 🟡 In Progress |
+| Hero A/B test         | Variants `a` / `b`, 50/50 split, sent with every event and signup; currently off (all `a`)  | 🟡 In Progress |
 | Consent               | Consent Mode v2 (default denied), cookie banner; waitlist consent recorded in `consent_log` | 🟡 In Progress |
 | Analytics             | `dataLayer` events are live; GTM / GA4 container not configured yet                         | 🟡 In Progress |
 | Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | 🟡 In Progress |

@@ -4,7 +4,7 @@
  */
 import type { HeroVariant } from "@/config/site";
 
-export type CtaLocation = "header" | "hero" | "pricing" | "footer";
+export type CtaLocation = "header" | "hero" | "pricing" | "accessories" | "footer";
 
 export type AnalyticsEvent =
   | { name: "cta_click"; params: { cta_location: CtaLocation; cta_text: string } }
@@ -12,7 +12,10 @@ export type AnalyticsEvent =
   | { name: "language_switch"; params: { from_language: string; to_language: string } }
   | { name: "faq_open"; params: { question_id: string } }
   | { name: "waitlist_form_start"; params: Record<string, never> }
-  | { name: "waitlist_signup"; params: { country: string; child_age: string; main_use: string } }
+  | {
+      name: "waitlist_signup";
+      params: { country: string; child_age: string; main_use: string; first_accessory: string };
+    }
   | { name: "waitlist_error"; params: { error_type: string } }
   | { name: "share_click"; params: { channel: "whatsapp" | "copy_link" } };
 

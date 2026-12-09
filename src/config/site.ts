@@ -7,8 +7,12 @@ export const GTM_ID: string = (import.meta.env["VITE_GTM_ID"] as string | undefi
 export const SITE_URL: string =
   (import.meta.env["VITE_SITE_URL"] as string | undefined)?.replace(/\/$/, "") ?? "";
 
-/** Hero A/B experiment. When false everyone sees variant "a". */
-export const HERO_EXPERIMENT_ENABLED = true;
+/**
+ * Hero A/B experiment. When false everyone sees variant "a".
+ * Off until the experiment is designed (hypothesis, metrics, sample size); see
+ * docs/00_data_architecture.md §6.
+ */
+export const HERO_EXPERIMENT_ENABLED = false;
 
 export type HeroVariant = "a" | "b";
 export const HERO_VARIANTS: HeroVariant[] = ["a", "b"];
@@ -25,6 +29,10 @@ export const OTHER_COUNTRIES = [
 
 export const CHILD_AGES = ["under_1", "1_2", "2_3", "3_4", "4_plus"] as const;
 export const MAIN_USES = ["city", "nature", "travel", "all"] as const;
+/** Accessories shown as "coming soon"; the waitlist form asks which one to make first. */
+export const ACCESSORIES = ["backpack", "bag", "strap_pouch", "toddler_hat"] as const;
+export const FIRST_ACCESSORIES = [...ACCESSORIES, "other"] as const;
 
 export type ChildAge = (typeof CHILD_AGES)[number];
 export type MainUse = (typeof MAIN_USES)[number];
+export type FirstAccessory = (typeof FIRST_ACCESSORIES)[number];

@@ -39,8 +39,9 @@ only. There is **no pre-order or payment signal yet**.
 | Behavioural events     | `window.dataLayer` → GTM → GA4              | No                 | `dataLayer` live; GTM not loaded while `VITE_GTM_ID` is empty |
 | Cookie choice          | Browser `localStorage` (`nomad_consent_v1`) | No                 | live; not stored server-side                                  |
 
-Browser storage keys: `nomad_lang_v1`, `nomad_hero_variant_v1`, `nomad_consent_v1`
-(`localStorage`) and `nomad_attribution_v1` (`sessionStorage`).
+Browser storage keys: `nomad_lang_v1`, `nomad_consent_v1` and `nomad_hero_variant_v1`
+(`localStorage`; the variant key is written only while the hero test is on, §6) and
+`nomad_attribution_v1` (`sessionStorage`).
 
 ---
 
@@ -67,8 +68,13 @@ track()  (src/lib/analytics.ts) ──► window.dataLayer ──► GTM (if VIT
 
 ## 4. Supabase schema
 
-Source of truth: [`supabase/migrations/`](../supabase/migrations). The current schema is a single
-migration, `20260929_init_waitlist.sql`, applied manually in the Supabase SQL Editor.
+Source of truth: [`supabase/migrations/`](../supabase/migrations), applied manually in the Supabase
+SQL Editor until the CLI is linked:
+
+| Migration                                     | Change                                                        | Applied    |
+| --------------------------------------------- | ------------------------------------------------------------- | ---------- |
+| `20260929_init_waitlist.sql`                  | Three tables, RLS, `join_waitlist`                            | 2026-09-29 |
+| `20261209120000_waitlist_first_accessory.sql` | `waitlist_signups.first_accessory`, `join_waitlist` stores it | 2026-12-09 |
 
 ### Access
 
@@ -88,6 +94,7 @@ migration, `20260929_init_waitlist.sql`, applied manually in the Supabase SQL Ed
 | `country`         | `text` NOT NULL                         | ISO 3166-1 alpha-2 code or `OTHER` (`src/config/site.ts`)                                              |
 | `child_age`       | `text`                                  | `under_1` · `1_2` · `2_3` · `3_4` · `4_plus`                                                           |
 | `main_use`        | `text`                                  | `city` · `nature` · `travel` · `all`                                                                   |
+| `first_accessory` | `text`                                  | Optional: `backpack` · `bag` · `strap_pouch` · `toddler_hat` · `other`; `null` = no answer             |
 | `language`        | `text` NOT NULL                         | `en` · `es` · `sr`                                                                                     |
 | `status`          | `text` NOT NULL, default `pending`      | CHECK `pending` · `confirmed` · `unsubscribed`. Reserved for double opt-in; currently always `pending` |
 | `confirmed_at`    | `timestamptz`                           | Reserved for double opt-in                                                                             |
@@ -120,17 +127,17 @@ migration, `20260929_init_waitlist.sql`, applied manually in the Supabase SQL Ed
 ### `join_waitlist(p jsonb) returns uuid`
 
 `SECURITY DEFINER`, `search_path = public`. Reads `email`, `country`, `child_age`, `main_use`,
-`language`, `utm_*`, `referrer`, `landing_path`, `hero_variant`, `ga_client_id`, `ga_session_id`
-and `policy_version` from `p`, writes all three tables in one transaction and returns the new
-signup `id`.
+`first_accessory`, `language`, `utm_*`, `referrer`, `landing_path`, `hero_variant`, `ga_client_id`,
+`ga_session_id` and `policy_version` from `p`, writes all three tables in one transaction and
+returns the new signup `id`.
 
 ### Schema rules
 
 - Personal data (email, name, IP, phone…) goes **only** into `waitlist_signups`.
   `signup_attribution` stays free of it.
 - Deleting a `waitlist_signups` row cascades to its attribution and consent rows (right to erasure).
-- `country`, `child_age` and `main_use` have no CHECK constraint. Allowed values are defined in
-  `src/config/site.ts` and enforced by the zod schema.
+- `country`, `child_age`, `main_use` and `first_accessory` have no CHECK constraint. Allowed values
+  are defined in `src/config/site.ts` and enforced by the zod schema.
 - Column names follow the analysis conventions: `snake_case`, timestamps end in `_at`, booleans
   read as predicates (`is_`, `has_`).
 
@@ -142,17 +149,17 @@ Every event goes through `track()` and carries `language` (`en` · `es` · `sr`)
 (`a` · `b`). Event names and parameters are `snake_case`. Adding or renaming an event is a contract
 change: update `AnalyticsEvent` in `src/lib/analytics.ts`, this table, and any GTM tags.
 
-| Event                 | Parameters                                                                                                 | Fired when                                                              |
-| --------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `cta_click`           | `cta_location` (`header` · `hero` · `pricing` · `footer`), `cta_text`                                      | A waitlist CTA is clicked                                               |
-| `section_view`        | `section_name` (`hero` · `problem` · `solution` · `use_cases` · `pricing` · `safety` · `faq` · `waitlist`) | A section is ≥ 50% visible, once per page view                          |
-| `language_switch`     | `from_language`, `to_language`                                                                             | The language switcher is used                                           |
-| `faq_open`            | `question_id` (`launch` · `age` · `price` · `shipping` · `data`)                                           | An FAQ item is opened                                                   |
-| `waitlist_form_start` | —                                                                                                          | First interaction with the form                                         |
-| `waitlist_signup`     | `country`, `child_age`, `main_use`                                                                         | The server confirms the signup                                          |
-| `waitlist_error`      | `error_type` (`validation_<field>` · `duplicate` · `invalid` · `server` · `network`)                       | Validation or submission fails                                          |
-| `share_click`         | `channel` (`whatsapp` · `copy_link`)                                                                       | A share button on the success screen is used                            |
-| `consent_update`      | `consent_analytics`, `consent_marketing`                                                                   | The cookie choice is saved (pushed by `updateConsent()`, not `track()`) |
+| Event                 | Parameters                                                                                                                 | Fired when                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `cta_click`           | `cta_location` (`header` · `hero` · `pricing` · `accessories` · `footer`), `cta_text`                                      | A waitlist CTA is clicked                                               |
+| `section_view`        | `section_name` (`hero` · `problem` · `solution` · `use_cases` · `pricing` · `accessories` · `safety` · `faq` · `waitlist`) | A section is ≥ 50% visible, once per page view                          |
+| `language_switch`     | `from_language`, `to_language`                                                                                             | The language switcher is used                                           |
+| `faq_open`            | `question_id` (`launch` · `age` · `price` · `shipping` · `data`)                                                           | An FAQ item is opened                                                   |
+| `waitlist_form_start` | —                                                                                                                          | First interaction with the form                                         |
+| `waitlist_signup`     | `country`, `child_age`, `main_use`, `first_accessory` (form value or `none`)                                               | The server confirms the signup                                          |
+| `waitlist_error`      | `error_type` (`validation_<field>` · `duplicate` · `invalid` · `server` · `network`)                                       | Validation or submission fails                                          |
+| `share_click`         | `channel` (`whatsapp` · `copy_link`)                                                                                       | A share button on the success screen is used                            |
+| `consent_update`      | `consent_analytics`, `consent_marketing`                                                                                   | The cookie choice is saved (pushed by `updateConsent()`, not `track()`) |
 
 The bootstrap script in `src/routes/__root.tsx` also pushes `gtm_not_configured` when no GTM ID is
 set. A honeypot submission returns success without storing anything, so `waitlist_signup` can
@@ -166,8 +173,21 @@ slightly overcount real signups. Supabase is the authoritative count.
   load, and kept in `sessionStorage`. A signup later in the session carries the first landing's
   UTMs, referrer and path.
 - **Hero variant** (`src/lib/experiment.ts`) priority: `?variant=a|b` override, then the stored
-  assignment, then a random 50/50 split. It is stored in `localStorage` and sent on every event and
-  with every signup. `HERO_EXPERIMENT_ENABLED = false` in `src/config/site.ts` puts everyone on `a`.
+  assignment, then a random 50/50 split. While the experiment is on, the assignment is stored in
+  `localStorage` (`nomad_hero_variant_v1`) and sent on every event and with every signup.
+  `HERO_EXPERIMENT_ENABLED = false` in `src/config/site.ts` puts everyone on `a` and stores nothing.
+- **Status: off.** `HERO_EXPERIMENT_ENABLED = false`, so everyone sees `a`, and every event and
+  signup carries `hero_variant = a`. The `?variant=` override works only while the experiment is on.
+  The experiment (hypothesis, metrics, sample size) is designed and recorded in the analysis repo
+  before it is switched on.
+- **Before switching it on:**
+  - The server always renders `a` and the client switches after hydration, so `b` visitors briefly
+    see `a`.
+  - The assignment is written to `localStorage` before any cookie choice; check whether that needs
+    consent.
+  - Browsers of earlier visitors still hold assignments from before the test was turned off. Change
+    the key in `src/lib/experiment.ts` (e.g. `nomad_hero_variant_v2`) so every visitor gets a fresh
+    assignment and no one carries earlier exposure into the experiment.
 - Hero copy for both variants lives in the i18n files. Changing variant copy mid-test changes the
   experiment, so record it in the analysis repo when it happens.
 
@@ -180,11 +200,11 @@ The analysis warehouse is BigQuery project `nomad-503212`, layered
 transformation code for website data belongs in **the analysis repo**, not here. This repo owns
 only the operational schema and the event contract.
 
-| Source             | Proposed ingestion                                                                                                     | Proposed `staging` table              |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| GA4 events         | Native GA4 → BigQuery export                                                                                           | GA4's own export dataset (`events_*`) |
-| Waitlist signups   | Export of **non-personal columns only** (`id`, `country`, `child_age`, `main_use`, `language`, `status`, `created_at`) | `stg_waitlist_signups`                |
-| Signup attribution | Full export                                                                                                            | `stg_signup_attribution`              |
+| Source             | Proposed ingestion                                                                                                                        | Proposed `staging` table              |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| GA4 events         | Native GA4 → BigQuery export                                                                                                              | GA4's own export dataset (`events_*`) |
+| Waitlist signups   | Export of **non-personal columns only** (`id`, `country`, `child_age`, `main_use`, `first_accessory`, `language`, `status`, `created_at`) | `stg_waitlist_signups`                |
+| Signup attribution | Full export                                                                                                                               | `stg_signup_attribution`              |
 
 - **Email never leaves Supabase.** It is needed to send launch emails, not for analysis. This is
   stricter than the analysis rule (email stays in `staging`) and removes the question entirely.
@@ -217,5 +237,6 @@ only the operational schema and the event contract.
 | Regenerate `src/integrations/supabase/types.ts`    | Empty since the manual migration; `rpc("join_waitlist")` is untyped             |
 | Configure GTM/GA4                                  | Set `VITE_GTM_ID`; fill `ga_client_id` / `ga_session_id` at signup with consent |
 | Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                    |
+| Hero test readiness                                | Fix the `a` flash, check consent and use a new storage key (§6)                 |
 | Pre-order signal                                   | Not built; the site measures waitlist intent only                               |
 | Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                       |

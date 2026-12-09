@@ -3,8 +3,11 @@ import {
   Backpack,
   Feather,
   Gem,
+  Handbag,
   ShieldCheck,
+  Sun,
   Timer,
+  WalletMinimal,
   Waves,
   type LucideIcon,
 } from "lucide-react";
@@ -13,6 +16,7 @@ import travelImg from "@/assets/use-travel.jpg";
 import workImg from "@/assets/use-work.jpg";
 import cityImg from "@/assets/hero-city.jpg";
 import { CtaLink } from "./CtaLink";
+import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
 
@@ -112,7 +116,7 @@ export function UseCases() {
                 key={item.key}
                 className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${useCaseCardColors[i % useCaseCardColors.length]}`}
               >
-                <div className="aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden">
                   <img
                     src={img.src}
                     alt={item.alt}
@@ -121,6 +125,7 @@ export function UseCases() {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+                  <PrototypeNote />
                 </div>
                 <div className="p-5">
                   <h3 className="text-2xl">{item.title}</h3>
@@ -155,6 +160,48 @@ export function Pricing() {
             <CtaLink location="pricing" label={t.pricing.cta} className="mt-6" />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Accessories (coming soon) ---------- */
+const accessoryIcons: Record<string, LucideIcon> = {
+  backpack: Backpack,
+  bag: Handbag,
+  strap_pouch: WalletMinimal,
+  toddler_hat: Sun,
+};
+
+export function Accessories() {
+  const { t } = useLanding();
+  const ref = useSectionView<HTMLElement>("accessories");
+  return (
+    <section ref={ref} id="accessories" className="bg-background grain">
+      <div className="container-nomad py-20 lg:py-28">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <p className="eyebrow">{t.accessories.eyebrow}</p>
+          <span className="rounded-full bg-sunrise px-3 py-1 text-xs font-bold text-foreground">
+            {t.accessories.badge}
+          </span>
+        </div>
+        <h2 className="display-lg max-w-3xl text-balance">{t.accessories.title}</h2>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          {t.accessories.text}
+        </p>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {t.accessories.items.map((item) => {
+            const Icon = accessoryIcons[item.key] ?? Backpack;
+            return (
+              <li key={item.key} className="rounded-lg border border-tan bg-card p-6 shadow-soft">
+                <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
+                <h3 className="text-xl">{item.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+        <CtaLink location="accessories" label={t.accessories.cta} className="mt-10" />
       </div>
     </section>
   );
