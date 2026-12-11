@@ -12,7 +12,7 @@
     "skipToContent": "Preskoči na sadržaj"
   },
   "images": {
-    "prototypeNote": "Prototip, nije konačan dizajn"
+    "prototypeNote": "Prototip — nije konačan dizajn"
   },
   "hero": {
     "eyebrow": "Nosiljka za kuk (hip sling) · 1–4 godine · Uskoro",
@@ -29,10 +29,9 @@
     "price": "Od 79 €",
     "cta": "Prijavi se na listu",
     "secondary": "Saznaj više",
-    "imageAlt": "Majka šeta sunčanim gradom sa mališanom u zelenoj NOMAD nosiljci za kuk tipa hip sling",
+    "imageAlt": "Mama, okrenuta leđima, šeta sunčanom gradskom ulicom i nosi dete na kuku u NOMAD nosiljci boje žalfije sa podstavljenom naramenicom",
     "badges": [
       "Podstavljena naramenica",
-      "Kompaktna",
       "Brzo stavljanje"
     ]
   },
@@ -60,56 +59,74 @@
     "intro": "NOMAD je meka nosiljka za kuk (hip sling) koja se nosi dijagonalno preko jednog ramena. Duboki džep od tkanine pridržava dete na tvom kuku, a naramenica, podstavljena celom dužinom i podesiva, udobnije raspoređuje težinu.",
     "features": [
       {
-        "title": "Tvoja ruka odmara",
-        "text": "Duboki džep od tkanine drži dete uz tvoje telo, pa ga rukom usmeravaš i grliš umesto da nosiš svu težinu."
+        "title": "Brzo gore, brzo dole",
+        "text": "Prebaci je preko jednog ramena, smesti dete u džep i kreni — idealno za sva ona „gore-dole“ raspoloženja."
       },
       {
         "title": "Podstavljena naramenica, precizno podešavanje",
         "text": "Naramenica preko tela podstavljena je celom dužinom i podešava se tako da ravnomerno rasporedi pritisak na rame. Oznake u centimetrima pokazuju koliko da je olabaviš ili zategneš."
       },
       {
-        "title": "Kompaktna za putovanja",
-        "text": "Meka nosiljka se sklapa u ranac, torbu za pelene ili ispod kolica. Staje u ručni prtljag."
-      },
-      {
-        "title": "Brzo gore, brzo dole",
-        "text": "Prebaci je preko jednog ramena, smesti dete u džep i kreni — idealno za sva ona „gore-dole“ raspoloženja."
+        "title": "Tvoja ruka odmara",
+        "text": "Duboki džep od tkanine drži dete uz tvoje telo, pa ga rukom usmeravaš i grliš umesto da nosiš svu težinu."
       },
       {
         "title": "Premium, izdržljivi materijali",
         "text": "Pamučno platno sa teksturom, ojačani šavovi i pažljivo birani detalji za svakodnevne avanture."
+      },
+      {
+        "title": "Kompaktna za putovanja",
+        "text": "Meka nosiljka se sklapa u ranac, torbu za pelene ili ispod kolica. Staje u ručni prtljag."
       }
     ]
+  },
+  "details": {
+    "eyebrow": "Detalji",
+    "title": "Mali detalji. Lakše nošenje.",
+    "items": {
+      "strap_markings": {
+        "title": "Postepeno podešavanje, svaki put",
+        "text": "Ugrađene oznake u centimetrima na podstavljenoj naramenici.",
+        "alt": "Krupni plan podstavljene NOMAD naramenice boje žalfije na ramenu, sa oznakama u centimetrima 50, 60 i 70"
+      },
+      "adjust_in_use": {
+        "title": "Brzo i lako podešavanje",
+        "text": "Olabavi ili zategni jednim pomeranjem klizača.",
+        "alt": "Roditelj podešava NOMAD naramenicu na crnom klizaču dok nosi dete u nosiljci"
+      },
+      "flat_lay": {
+        "title": "Udobnost uz podstavu",
+        "text": "Naramenica podstavljena celom dužinom, za udobnost tokom celog dana.",
+        "alt": "Cela NOMAD nosiljka boje žalfije položena na podlogu: podstavljena naramenica sa oznakama u centimetrima, klizač i duboko platneno sedište"
+      },
+      "seat_detail": {
+        "title": "Duboko sedište u obliku polumeseca",
+        "text": "Sigurno i ergonomsko držanje za dete koje raste.",
+        "alt": "Krupni plan dubokog platnenog sedišta u obliku polumeseca na NOMAD nosiljci boje žalfije"
+      }
+    }
   },
   "useCases": {
     "eyebrow": "Gde ide",
     "title": "Napravljena za način na koji se zaista krećeš.",
-    "items": [
-      {
-        "key": "city",
+    "items": {
+      "city": {
         "title": "Grad",
-        "text": "Pijace, stepenice, kafići. Dva minuta nošenja, spusti, pa opet.",
-        "alt": "Majka nosi mališana u zelenoj hip sling nosiljci sunčanom gradskom ulicom"
+        "text": "Pijace, stepenice, kafići. Dva minuta nošenja, spusti, pa opet."
       },
-      {
-        "key": "trail",
+      "trail": {
         "title": "Planina",
-        "text": "Za poslednji kilometar kada male noge odustanu. Ide uz tvoj ranac.",
-        "alt": "Otac nosi mališana u zelenoj hip sling nosiljci na planinskoj stazi"
+        "text": "Za poslednji kilometar kada male noge odustanu. Ide uz tvoj ranac."
       },
-      {
-        "key": "travel",
+      "travel": {
         "title": "Putovanja",
-        "text": "Bezbednosne kontrole, ukrcavanje, peroni. Jedna ruka slobodna za kofer.",
-        "alt": "Otac nosi mališana u zelenoj hip sling nosiljci kroz železničku stanicu"
+        "text": "Bezbednosne kontrole, ukrcavanje, peroni. Jedna ruka slobodna za kofer."
       },
-      {
-        "key": "work",
+      "work": {
         "title": "Rad i istraživanje",
-        "text": "Digitalni nomad sa detetom na kuku i laptopom pod rukom.",
-        "alt": "Majka sa laptopom nosi mališana u zelenoj hip sling nosiljci u kafiću"
+        "text": "Digitalni nomad sa detetom na kuku i laptopom pod rukom."
       }
-    ]
+    }
   },
   "pricing": {
     "eyebrow": "Cena",
@@ -260,7 +277,6 @@
     "privacy": "Politika privatnosti",
     "cookies": "Politika kolačića",
     "legal": "Pravno obaveštenje",
-    "instagram": "Instagram",
     "cookieSettings": "Podešavanja kolačića",
     "rights": "Sva prava zadržana."
   },

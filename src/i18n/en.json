@@ -12,7 +12,7 @@
     "skipToContent": "Skip to content"
   },
   "images": {
-    "prototypeNote": "Prototype, not the final design"
+    "prototypeNote": "Prototype — not the final design"
   },
   "hero": {
     "eyebrow": "Hip sling carrier · Ages 1–4 · Launching soon",
@@ -29,10 +29,9 @@
     "price": "From €79",
     "cta": "Join the waitlist",
     "secondary": "Learn more",
-    "imageAlt": "Mother walking through a sunny city with a toddler sitting in a sage-green NOMAD hip sling carrier",
+    "imageAlt": "Mother seen from behind walking down a sunny city street, carrying a toddler on her hip in a sage-green NOMAD hip sling with a padded strap",
     "badges": [
       "Padded shoulder strap",
-      "Packs small",
       "Quick on and off"
     ]
   },
@@ -60,56 +59,74 @@
     "intro": "NOMAD is a soft hip sling worn diagonally over one shoulder. A deep fabric pocket supports your child on your hip, while the strap, padded along its full length, adjusts to spread the load more comfortably.",
     "features": [
       {
-        "title": "Your arm gets a break",
-        "text": "The deep fabric pocket supports your child close to your body, so your arm guides and cuddles instead of carrying the full load."
+        "title": "Quick on, quick off",
+        "text": "Slip it over one shoulder, settle your toddler into the pocket, and go — ideal for all those up-and-down moments."
       },
       {
         "title": "Padded strap, precise fit",
         "text": "The cross-body strap is padded along its full length and adjusts to spread pressure across your shoulder. Centimetre markings show exactly how far to loosen or tighten."
       },
       {
-        "title": "Packs small for travel",
-        "text": "The soft fabric sling folds into a backpack, diaper bag or under a stroller. Cabin-bag friendly."
-      },
-      {
-        "title": "Quick on, quick off",
-        "text": "Slip it over one shoulder, settle your toddler into the pocket, and go — ideal for all those up-and-down moments."
+        "title": "Your arm gets a break",
+        "text": "The deep fabric pocket supports your child close to your body, so your arm guides and cuddles instead of carrying the full load."
       },
       {
         "title": "Premium, durable materials",
         "text": "Textured cotton canvas, reinforced stitching and carefully chosen details made for everyday adventures."
+      },
+      {
+        "title": "Packs small for travel",
+        "text": "The soft fabric sling folds into a backpack, diaper bag or under a stroller. Cabin-bag friendly."
       }
     ]
+  },
+  "details": {
+    "eyebrow": "The details",
+    "title": "Small details. Easier carrying.",
+    "items": {
+      "strap_markings": {
+        "title": "Gradual fit, every time",
+        "text": "Built-in centimetre markings on the padded strap.",
+        "alt": "Close-up of the padded sage-green NOMAD strap on a shoulder, with printed centimetre markings at 50, 60 and 70"
+      },
+      "adjust_in_use": {
+        "title": "Quick and easy adjustment",
+        "text": "Loosen or tighten with a simple slide.",
+        "alt": "Parent adjusting the NOMAD strap at the black slider buckle while carrying a toddler in the sling"
+      },
+      "flat_lay": {
+        "title": "Padded comfort",
+        "text": "A fully padded strap for all-day ease.",
+        "alt": "The whole sage-green NOMAD hip sling laid flat: padded strap with centimetre markings, slider buckle and deep fabric seat"
+      },
+      "seat_detail": {
+        "title": "Deep half-moon seat",
+        "text": "A secure, ergonomic hold for your growing child.",
+        "alt": "Close-up of the deep half-moon fabric seat of the sage-green NOMAD hip sling"
+      }
+    }
   },
   "useCases": {
     "eyebrow": "Where it goes",
     "title": "Built for the way you actually move.",
-    "items": [
-      {
-        "key": "city",
+    "items": {
+      "city": {
         "title": "City",
-        "text": "Markets, metro stairs, café stops. Carry for two minutes, set down, carry again.",
-        "alt": "Mother carrying a toddler in a sage-green hip sling on a sunny city street"
+        "text": "Markets, metro stairs, café stops. Carry for two minutes, set down, carry again."
       },
-      {
-        "key": "trail",
+      "trail": {
         "title": "Trail",
-        "text": "For the last kilometre when little legs give up. Pairs with your daypack.",
-        "alt": "Father carrying a toddler in a sage-green hip sling on a mountain trail"
+        "text": "For the last kilometre when little legs give up. Pairs with your daypack."
       },
-      {
-        "key": "travel",
+      "travel": {
         "title": "Travel",
-        "text": "Security lines, boarding, train platforms. One hand free for the suitcase.",
-        "alt": "Father carrying a toddler in a sage-green hip sling while walking through a train station"
+        "text": "Security lines, boarding, train platforms. One hand free for the suitcase."
       },
-      {
-        "key": "work",
+      "work": {
         "title": "Work & explore",
-        "text": "Digital nomad life with a kid on your hip and a laptop under your arm.",
-        "alt": "Mother with a laptop carrying a toddler in a sage-green hip sling at a café"
+        "text": "Digital nomad life with a kid on your hip and a laptop under your arm."
       }
-    ]
+    }
   },
   "pricing": {
     "eyebrow": "Pricing",
@@ -260,7 +277,6 @@
     "privacy": "Privacy Policy",
     "cookies": "Cookie Policy",
     "legal": "Legal notice",
-    "instagram": "Instagram",
     "cookieSettings": "Cookie settings",
     "rights": "All rights reserved."
   },

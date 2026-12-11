@@ -8,7 +8,7 @@ export function buildHead(locale: Locale, subpath = "", override?: { title?: str
   const description = override?.description ?? t.meta.description;
   const path = `/${locale}${subpath}`;
   const abs = (p: string) => (SITE_URL ? `${SITE_URL}${p}` : p);
-  const ogImage = SITE_URL ? `${SITE_URL}/og-image.jpg` : null;
+  const ogImage = SITE_URL ? `${SITE_URL}/og-image-${locale}.jpg` : null;
 
   return {
     meta: [

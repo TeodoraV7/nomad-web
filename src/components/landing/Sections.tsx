@@ -1,9 +1,13 @@
 import {
   ArrowDownUp,
   Backpack,
+  Building2,
   Feather,
   Gem,
   Handbag,
+  Laptop,
+  Mountain,
+  Plane,
   ShieldCheck,
   Sun,
   Timer,
@@ -11,11 +15,9 @@ import {
   Waves,
   type LucideIcon,
 } from "lucide-react";
-import trailImg from "@/assets/use-trail.jpg";
-import travelImg from "@/assets/use-travel.jpg";
-import workImg from "@/assets/use-work.jpg";
-import cityImg from "@/assets/hero-city.jpg";
+import { DETAIL_IMAGES, USE_CASES, type UseCase } from "@/config/site";
 import { CtaLink } from "./CtaLink";
+import { ProductImage } from "./ProductImage";
 import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
@@ -58,7 +60,9 @@ export function Problem() {
 }
 
 /* ---------- Solution / Features ---------- */
-const featureIcons: LucideIcon[] = [Feather, ShieldCheck, Backpack, Timer, Gem];
+/** Same order as solution.features: ease of use → parent comfort → child comfort → materials →
+ * compactness. */
+const featureIcons: LucideIcon[] = [Timer, ShieldCheck, Feather, Gem, Backpack];
 
 export function Solution() {
   const { t } = useLanding();
@@ -90,39 +94,29 @@ export function Solution() {
   );
 }
 
-/* ---------- Use cases ---------- */
-const useCaseImages: Record<string, { src: string; w: number; h: number }> = {
-  city: { src: cityImg, w: 1536, h: 1152 },
-  trail: { src: trailImg, w: 1024, h: 1280 },
-  travel: { src: travelImg, w: 1024, h: 1280 },
-  work: { src: workImg, w: 1024, h: 1280 },
-};
+/* ---------- Product details ---------- */
+/** Detail cards cycle through the soft surface colours. */
+const detailCardColors = ["bg-blush", "bg-mint", "bg-sand"] as const;
 
-/** Use-case cards cycle through the soft surface colours. */
-const useCaseCardColors = ["bg-blush", "bg-mint", "bg-sand"] as const;
-
-export function UseCases() {
+export function Details() {
   const { t } = useLanding();
-  const ref = useSectionView<HTMLElement>("use_cases");
+  const ref = useSectionView<HTMLElement>("details");
   return (
-    <section ref={ref} id="use-cases" className="bg-background grain">
+    <section ref={ref} id="details" className="bg-background grain">
       <div className="container-nomad py-20 lg:py-28">
-        <SectionHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
+        <SectionHeading eyebrow={t.details.eyebrow} title={t.details.title} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.useCases.items.map((item, i) => {
-            const img = useCaseImages[item.key] ?? { src: cityImg, w: 1536, h: 1152 };
+          {DETAIL_IMAGES.map((image, i) => {
+            const item = t.details.items[image];
             return (
               <li
-                key={item.key}
-                className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${useCaseCardColors[i % useCaseCardColors.length]}`}
+                key={image}
+                className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${detailCardColors[i % detailCardColors.length]}`}
               >
                 <div className="relative aspect-[4/5] overflow-hidden">
-                  <img
-                    src={img.src}
+                  <ProductImage
+                    image={image}
                     alt={item.alt}
-                    width={img.w}
-                    height={img.h}
-                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <PrototypeNote />
@@ -131,6 +125,43 @@ export function UseCases() {
                   <h3 className="text-2xl">{item.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
                 </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Use cases (text only, no photos) ---------- */
+const useCaseIcons: Record<UseCase, LucideIcon> = {
+  city: Building2,
+  trail: Mountain,
+  travel: Plane,
+  work: Laptop,
+};
+
+export function UseCases() {
+  const { t } = useLanding();
+  const ref = useSectionView<HTMLElement>("use_cases");
+  return (
+    <section
+      ref={ref}
+      id="use-cases"
+      className="bg-mint text-foreground grain [--eyebrow-color:var(--ink)]"
+    >
+      <div className="container-nomad py-20 lg:py-28">
+        <SectionHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {USE_CASES.map((useCase) => {
+            const item = t.useCases.items[useCase];
+            const Icon = useCaseIcons[useCase];
+            return (
+              <li key={useCase} className="rounded-lg bg-card p-6 shadow-soft">
+                <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
+                <h3 className="text-2xl">{item.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
               </li>
             );
           })}

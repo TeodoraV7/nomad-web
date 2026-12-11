@@ -17,8 +17,6 @@ export const HERO_EXPERIMENT_ENABLED = false;
 export type HeroVariant = "a" | "b";
 export const HERO_VARIANTS: HeroVariant[] = ["a", "b"];
 
-export const INSTAGRAM_URL = "https://instagram.com/";
-
 /** ISO country codes shown in the waitlist dropdown. Priority countries first. */
 export const PRIORITY_COUNTRIES = ["ES", "RS"] as const;
 export const OTHER_COUNTRIES = [
@@ -36,3 +34,29 @@ export const FIRST_ACCESSORIES = [...ACCESSORIES, "other"] as const;
 export type ChildAge = (typeof CHILD_AGES)[number];
 export type MainUse = (typeof MAIN_USES)[number];
 export type FirstAccessory = (typeof FIRST_ACCESSORIES)[number];
+
+/**
+ * Product photos in public/images/: a WebP file plus a PNG fallback with the same name.
+ * w and h are the real pixel sizes (used for width/height, so the layout does not jump).
+ */
+export const PRODUCT_IMAGES = {
+  lifestyle_street: { file: "carrier-lifestyle-street", w: 587, h: 1008 },
+  strap_markings: { file: "carrier-strap-markings", w: 342, h: 511 },
+  seat_detail: { file: "carrier-seat-detail", w: 426, h: 458 },
+  adjust_in_use: { file: "carrier-adjust-in-use", w: 342, h: 458 },
+  flat_lay: { file: "carrier-flat-lay", w: 524, h: 511 },
+} as const;
+
+export type ProductImageKey = keyof typeof PRODUCT_IMAGES;
+
+/** Detail cards, in benefit order: ease of use → parent comfort → child comfort. */
+export const DETAIL_IMAGES = [
+  "strap_markings",
+  "adjust_in_use",
+  "flat_lay",
+  "seat_detail",
+] as const satisfies readonly ProductImageKey[];
+
+/** Use-case cards ("Where it goes"), text only. */
+export const USE_CASES = ["city", "trail", "travel", "work"] as const;
+export type UseCase = (typeof USE_CASES)[number];
