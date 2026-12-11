@@ -11,6 +11,7 @@ import {
   Solution,
   UseCases,
 } from "@/components/landing/Sections";
+import { StickyCta } from "@/components/landing/StickyCta";
 import { WaitlistForm } from "@/components/landing/WaitlistForm";
 import { isLocale } from "@/i18n";
 import { buildHead } from "@/lib/seo";
@@ -34,6 +35,7 @@ function LandingPage() {
       <Safety />
       <Faq />
       <WaitlistForm />
+      <StickyCta />
     </>
   );
 }

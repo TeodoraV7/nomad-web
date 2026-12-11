@@ -11,6 +11,9 @@
     "languageLabel": "Idioma",
     "skipToContent": "Ir al contenido"
   },
+  "stickyCta": {
+    "label": "Únete a la lista · Desde 79 €"
+  },
   "images": {
     "prototypeNote": "Prototipo — no es el diseño final"
   },

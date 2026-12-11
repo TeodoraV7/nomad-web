@@ -11,6 +11,9 @@
     "languageLabel": "Language",
     "skipToContent": "Skip to content"
   },
+  "stickyCta": {
+    "label": "Join the waitlist · From €79"
+  },
   "images": {
     "prototypeNote": "Prototype — not the final design"
   },
