@@ -83,58 +83,50 @@
   "details": {
     "eyebrow": "Detalji",
     "title": "Mali detalji. Lakše nošenje.",
-    "items": [
-      {
-        "key": "strap_markings",
+    "items": {
+      "strap_markings": {
         "title": "Postepeno podešavanje, svaki put",
         "text": "Ugrađene oznake u centimetrima na podstavljenoj naramenici.",
         "alt": "Krupni plan podstavljene NOMAD naramenice boje žalfije na ramenu, sa oznakama u centimetrima 50, 60 i 70"
       },
-      {
-        "key": "seat_detail",
-        "title": "Duboko sedište u obliku polumeseca",
-        "text": "Sigurno i ergonomsko držanje za dete koje raste.",
-        "alt": "Krupni plan dubokog platnenog sedišta u obliku polumeseca na NOMAD nosiljci boje žalfije"
-      },
-      {
-        "key": "adjust_in_use",
+      "adjust_in_use": {
         "title": "Brzo i lako podešavanje",
         "text": "Olabavi ili zategni jednim pomeranjem klizača.",
         "alt": "Roditelj podešava NOMAD naramenicu na crnom klizaču dok nosi dete u nosiljci"
       },
-      {
-        "key": "flat_lay",
+      "flat_lay": {
         "title": "Udobnost uz podstavu",
         "text": "Naramenica podstavljena celom dužinom, za udobnost tokom celog dana.",
         "alt": "Cela NOMAD nosiljka boje žalfije položena na podlogu: podstavljena naramenica sa oznakama u centimetrima, klizač i duboko platneno sedište"
+      },
+      "seat_detail": {
+        "title": "Duboko sedište u obliku polumeseca",
+        "text": "Sigurno i ergonomsko držanje za dete koje raste.",
+        "alt": "Krupni plan dubokog platnenog sedišta u obliku polumeseca na NOMAD nosiljci boje žalfije"
       }
-    ]
+    }
   },
   "useCases": {
     "eyebrow": "Gde ide",
     "title": "Napravljena za način na koji se zaista krećeš.",
-    "items": [
-      {
-        "key": "city",
+    "items": {
+      "city": {
         "title": "Grad",
         "text": "Pijace, stepenice, kafići. Dva minuta nošenja, spusti, pa opet."
       },
-      {
-        "key": "trail",
+      "trail": {
         "title": "Planina",
         "text": "Za poslednji kilometar kada male noge odustanu. Ide uz tvoj ranac."
       },
-      {
-        "key": "travel",
+      "travel": {
         "title": "Putovanja",
         "text": "Bezbednosne kontrole, ukrcavanje, peroni. Jedna ruka slobodna za kofer."
       },
-      {
-        "key": "work",
+      "work": {
         "title": "Rad i istraživanje",
         "text": "Digitalni nomad sa detetom na kuku i laptopom pod rukom."
       }
-    ]
+    }
   },
   "pricing": {
     "eyebrow": "Cena",

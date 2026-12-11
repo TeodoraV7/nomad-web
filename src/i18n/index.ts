@@ -8,7 +8,7 @@ export const DEFAULT_LOCALE: Locale = "en";
 
 export type Dictionary = typeof en;
 
-const dictionaries: Record<Locale, Dictionary> = { en, es: es as Dictionary, sr: sr as Dictionary };
+const dictionaries: Record<Locale, Dictionary> = { en, es, sr };
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);

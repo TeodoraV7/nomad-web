@@ -83,58 +83,50 @@
   "details": {
     "eyebrow": "The details",
     "title": "Small details. Easier carrying.",
-    "items": [
-      {
-        "key": "strap_markings",
+    "items": {
+      "strap_markings": {
         "title": "Gradual fit, every time",
         "text": "Built-in centimetre markings on the padded strap.",
         "alt": "Close-up of the padded sage-green NOMAD strap on a shoulder, with printed centimetre markings at 50, 60 and 70"
       },
-      {
-        "key": "seat_detail",
-        "title": "Deep half-moon seat",
-        "text": "A secure, ergonomic hold for your growing child.",
-        "alt": "Close-up of the deep half-moon fabric seat of the sage-green NOMAD hip sling"
-      },
-      {
-        "key": "adjust_in_use",
+      "adjust_in_use": {
         "title": "Quick and easy adjustment",
         "text": "Loosen or tighten with a simple slide.",
         "alt": "Parent adjusting the NOMAD strap at the black slider buckle while carrying a toddler in the sling"
       },
-      {
-        "key": "flat_lay",
+      "flat_lay": {
         "title": "Padded comfort",
         "text": "A fully padded strap for all-day ease.",
         "alt": "The whole sage-green NOMAD hip sling laid flat: padded strap with centimetre markings, slider buckle and deep fabric seat"
+      },
+      "seat_detail": {
+        "title": "Deep half-moon seat",
+        "text": "A secure, ergonomic hold for your growing child.",
+        "alt": "Close-up of the deep half-moon fabric seat of the sage-green NOMAD hip sling"
       }
-    ]
+    }
   },
   "useCases": {
     "eyebrow": "Where it goes",
     "title": "Built for the way you actually move.",
-    "items": [
-      {
-        "key": "city",
+    "items": {
+      "city": {
         "title": "City",
         "text": "Markets, metro stairs, café stops. Carry for two minutes, set down, carry again."
       },
-      {
-        "key": "trail",
+      "trail": {
         "title": "Trail",
         "text": "For the last kilometre when little legs give up. Pairs with your daypack."
       },
-      {
-        "key": "travel",
+      "travel": {
         "title": "Travel",
         "text": "Security lines, boarding, train platforms. One hand free for the suitcase."
       },
-      {
-        "key": "work",
+      "work": {
         "title": "Work & explore",
         "text": "Digital nomad life with a kid on your hip and a laptop under your arm."
       }
-    ]
+    }
   },
   "pricing": {
     "eyebrow": "Pricing",

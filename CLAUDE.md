@@ -74,7 +74,7 @@ src/
   routeTree.gen.ts         AUTO-GENERATED, never edit by hand
   components/landing/      landing page components + LandingContext (locale, t, heroVariant)
   components/ui/           shadcn/ui components
-  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES, ACCESSORIES, PRODUCT_IMAGES
+  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES, ACCESSORIES, PRODUCT_IMAGES, DETAIL_IMAGES, USE_CASES
   i18n/{en,es,sr}.json     ALL site copy; index.ts: LOCALES, detection, localStorage
   lib/
     waitlist.functions.ts  server function joinWaitlist (zod + honeypot + RPC)

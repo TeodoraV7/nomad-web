@@ -49,6 +49,14 @@ export const PRODUCT_IMAGES = {
 
 export type ProductImageKey = keyof typeof PRODUCT_IMAGES;
 
-export function isProductImageKey(key: string): key is ProductImageKey {
-  return key in PRODUCT_IMAGES;
-}
+/** Detail cards, in benefit order: ease of use → parent comfort → child comfort. */
+export const DETAIL_IMAGES = [
+  "strap_markings",
+  "adjust_in_use",
+  "flat_lay",
+  "seat_detail",
+] as const satisfies readonly ProductImageKey[];
+
+/** Use-case cards ("Where it goes"), text only. */
+export const USE_CASES = ["city", "trail", "travel", "work"] as const;
+export type UseCase = (typeof USE_CASES)[number];

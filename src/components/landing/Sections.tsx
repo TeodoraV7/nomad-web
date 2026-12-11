@@ -15,7 +15,7 @@ import {
   Waves,
   type LucideIcon,
 } from "lucide-react";
-import { isProductImageKey } from "@/config/site";
+import { DETAIL_IMAGES, USE_CASES, type UseCase } from "@/config/site";
 import { CtaLink } from "./CtaLink";
 import { ProductImage } from "./ProductImage";
 import { PrototypeNote } from "./PrototypeNote";
@@ -106,11 +106,11 @@ export function Details() {
       <div className="container-nomad py-20 lg:py-28">
         <SectionHeading eyebrow={t.details.eyebrow} title={t.details.title} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.details.items.map((item, i) => {
-            const image = isProductImageKey(item.key) ? item.key : "flat_lay";
+          {DETAIL_IMAGES.map((image, i) => {
+            const item = t.details.items[image];
             return (
               <li
-                key={item.key}
+                key={image}
                 className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${detailCardColors[i % detailCardColors.length]}`}
               >
                 <div className="relative aspect-[4/5] overflow-hidden">
@@ -135,7 +135,7 @@ export function Details() {
 }
 
 /* ---------- Use cases (text only, no photos) ---------- */
-const useCaseIcons: Record<string, LucideIcon> = {
+const useCaseIcons: Record<UseCase, LucideIcon> = {
   city: Building2,
   trail: Mountain,
   travel: Plane,
@@ -154,10 +154,11 @@ export function UseCases() {
       <div className="container-nomad py-20 lg:py-28">
         <SectionHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.useCases.items.map((item) => {
-            const Icon = useCaseIcons[item.key] ?? Building2;
+          {USE_CASES.map((useCase) => {
+            const item = t.useCases.items[useCase];
+            const Icon = useCaseIcons[useCase];
             return (
-              <li key={item.key} className="rounded-lg bg-card p-6 shadow-soft">
+              <li key={useCase} className="rounded-lg bg-card p-6 shadow-soft">
                 <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
                 <h3 className="text-2xl">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
