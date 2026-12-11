@@ -80,7 +80,7 @@
       }
     ]
   },
-  "useCases": {
+  "details": {
     "eyebrow": "The details",
     "title": "Small details. Easier carrying.",
     "items": [
@@ -107,6 +107,32 @@
         "title": "Padded comfort",
         "text": "A fully padded strap for all-day ease.",
         "alt": "The whole sage-green NOMAD hip sling laid flat: padded strap with centimetre markings, slider buckle and deep fabric seat"
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Where it goes",
+    "title": "Built for the way you actually move.",
+    "items": [
+      {
+        "key": "city",
+        "title": "City",
+        "text": "Markets, metro stairs, café stops. Carry for two minutes, set down, carry again."
+      },
+      {
+        "key": "trail",
+        "title": "Trail",
+        "text": "For the last kilometre when little legs give up. Pairs with your daypack."
+      },
+      {
+        "key": "travel",
+        "title": "Travel",
+        "text": "Security lines, boarding, train platforms. One hand free for the suitcase."
+      },
+      {
+        "key": "work",
+        "title": "Work & explore",
+        "text": "Digital nomad life with a kid on your hip and a laptop under your arm."
       }
     ]
   },

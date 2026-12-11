@@ -3,6 +3,7 @@ import { Faq } from "@/components/landing/Faq";
 import { Hero } from "@/components/landing/Hero";
 import {
   Accessories,
+  Details,
   Pricing,
   Problem,
   Safety,
@@ -24,6 +25,7 @@ function LandingPage() {
       <Hero />
       <Problem />
       <Solution />
+      <Details />
       <UseCases />
       <Pricing />
       <Accessories />

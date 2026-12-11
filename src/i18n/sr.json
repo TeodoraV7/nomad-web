@@ -80,7 +80,7 @@
       }
     ]
   },
-  "useCases": {
+  "details": {
     "eyebrow": "Detalji",
     "title": "Mali detalji. Lakše nošenje.",
     "items": [
@@ -107,6 +107,32 @@
         "title": "Udobnost uz podstavu",
         "text": "Naramenica podstavljena celom dužinom, za udobnost tokom celog dana.",
         "alt": "Cela NOMAD nosiljka boje žalfije položena na podlogu: podstavljena naramenica sa oznakama u centimetrima, klizač i duboko platneno sedište"
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Gde ide",
+    "title": "Napravljena za način na koji se zaista krećeš.",
+    "items": [
+      {
+        "key": "city",
+        "title": "Grad",
+        "text": "Pijace, stepenice, kafići. Dva minuta nošenja, spusti, pa opet."
+      },
+      {
+        "key": "trail",
+        "title": "Planina",
+        "text": "Za poslednji kilometar kada male noge odustanu. Ide uz tvoj ranac."
+      },
+      {
+        "key": "travel",
+        "title": "Putovanja",
+        "text": "Bezbednosne kontrole, ukrcavanje, peroni. Jedna ruka slobodna za kofer."
+      },
+      {
+        "key": "work",
+        "title": "Rad i istraživanje",
+        "text": "Digitalni nomad sa detetom na kuku i laptopom pod rukom."
       }
     ]
   },

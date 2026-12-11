@@ -80,7 +80,7 @@
       }
     ]
   },
-  "useCases": {
+  "details": {
     "eyebrow": "Los detalles",
     "title": "Pequeños detalles. Llevarlo es más fácil.",
     "items": [
@@ -107,6 +107,32 @@
         "title": "Comodidad acolchada",
         "text": "Un tirante acolchado en toda su longitud para más comodidad todo el día.",
         "alt": "La bandolera NOMAD verde salvia completa, extendida: tirante acolchado con marcas en centímetros, hebilla deslizante y asiento profundo de tela"
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Dónde va",
+    "title": "Diseñado para cómo te mueves de verdad.",
+    "items": [
+      {
+        "key": "city",
+        "title": "Ciudad",
+        "text": "Mercados, escaleras del metro, paradas en cafés. Dos minutos en brazos, al suelo, y otra vez."
+      },
+      {
+        "key": "trail",
+        "title": "Montaña",
+        "text": "Para el último kilómetro, cuando las piernas pequeñas se rinden. Combina con tu mochila."
+      },
+      {
+        "key": "travel",
+        "title": "Viajes",
+        "text": "Controles, embarque, andenes. Una mano libre para la maleta."
+      },
+      {
+        "key": "work",
+        "title": "Trabajo y aventura",
+        "text": "Vida nómada digital con un peque en la cadera y el portátil bajo el brazo."
       }
     ]
   },

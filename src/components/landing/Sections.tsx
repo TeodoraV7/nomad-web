@@ -1,9 +1,13 @@
 import {
   ArrowDownUp,
   Backpack,
+  Building2,
   Feather,
   Gem,
   Handbag,
+  Laptop,
+  Mountain,
+  Plane,
   ShieldCheck,
   Sun,
   Timer,
@@ -90,24 +94,24 @@ export function Solution() {
   );
 }
 
-/* ---------- Product details (section id and analytics name stay "use_cases") ---------- */
+/* ---------- Product details ---------- */
 /** Detail cards cycle through the soft surface colours. */
-const useCaseCardColors = ["bg-blush", "bg-mint", "bg-sand"] as const;
+const detailCardColors = ["bg-blush", "bg-mint", "bg-sand"] as const;
 
-export function UseCases() {
+export function Details() {
   const { t } = useLanding();
-  const ref = useSectionView<HTMLElement>("use_cases");
+  const ref = useSectionView<HTMLElement>("details");
   return (
-    <section ref={ref} id="use-cases" className="bg-background grain">
+    <section ref={ref} id="details" className="bg-background grain">
       <div className="container-nomad py-20 lg:py-28">
-        <SectionHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
+        <SectionHeading eyebrow={t.details.eyebrow} title={t.details.title} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.useCases.items.map((item, i) => {
+          {t.details.items.map((item, i) => {
             const image = isProductImageKey(item.key) ? item.key : "flat_lay";
             return (
               <li
                 key={item.key}
-                className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${useCaseCardColors[i % useCaseCardColors.length]}`}
+                className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${detailCardColors[i % detailCardColors.length]}`}
               >
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <ProductImage
@@ -121,6 +125,42 @@ export function UseCases() {
                   <h3 className="text-2xl">{item.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
                 </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Use cases (text only, no photos) ---------- */
+const useCaseIcons: Record<string, LucideIcon> = {
+  city: Building2,
+  trail: Mountain,
+  travel: Plane,
+  work: Laptop,
+};
+
+export function UseCases() {
+  const { t } = useLanding();
+  const ref = useSectionView<HTMLElement>("use_cases");
+  return (
+    <section
+      ref={ref}
+      id="use-cases"
+      className="bg-mint text-foreground grain [--eyebrow-color:var(--ink)]"
+    >
+      <div className="container-nomad py-20 lg:py-28">
+        <SectionHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {t.useCases.items.map((item) => {
+            const Icon = useCaseIcons[item.key] ?? Building2;
+            return (
+              <li key={item.key} className="rounded-lg bg-card p-6 shadow-soft">
+                <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
+                <h3 className="text-2xl">{item.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
               </li>
             );
           })}
