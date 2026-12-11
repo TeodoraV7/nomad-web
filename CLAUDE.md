@@ -10,6 +10,8 @@ Documentation map:
 - [`docs/00_data_architecture.md`](docs/00_data_architecture.md): Supabase schema, event contract,
   attribution and A/B, path to BigQuery, privacy. Source of truth for data; imported below.
 - [`README.md`](README.md): project overview and status.
+- [`docs/07_website_inputs.md`](docs/07_website_inputs.md): survey findings behind the copy, benefit
+  order and page structure (Phase 2 website inputs from the analysis repo).
 - [`docs/lovable_build_spec.md`](docs/lovable_build_spec.md): the original Lovable prompt. Outdated
   where its header says so.
 - [`.lovable/plan.md`](.lovable/plan.md): latest Lovable plan (visual and copy refresh).
@@ -69,7 +71,7 @@ src/
     __root.tsx             HTML shell, fonts, Consent Mode bootstrap script
     index.tsx              "/" → language detection → redirect to /en | /es | /sr
     $lang.tsx              layout: Header, Footer, CookieBanner, LandingProvider
-    $lang.index.tsx        landing (Hero, Problem, Solution, Details, UseCases, Pricing, Accessories, Safety, Faq, WaitlistForm)
+    $lang.index.tsx        landing (Hero, Problem, Solution, HowItWorks, Details, UseCases, Pricing, Accessories, Safety, Faq, WaitlistForm, StickyCta)
     $lang.{privacy,cookies,legal}.tsx   placeholder legal pages
   routeTree.gen.ts         AUTO-GENERATED, never edit by hand
   components/landing/      landing page components + LandingContext (locale, t, heroVariant)
