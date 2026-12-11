@@ -12,7 +12,7 @@
     "skipToContent": "Skip to content"
   },
   "images": {
-    "prototypeNote": "Prototype, not the final design"
+    "prototypeNote": "Prototype — not the final design"
   },
   "hero": {
     "eyebrow": "Hip sling carrier · Ages 1–4 · Launching soon",
@@ -32,7 +32,6 @@
     "imageAlt": "Mother walking through a sunny city with a toddler sitting in a sage-green NOMAD hip sling carrier",
     "badges": [
       "Padded shoulder strap",
-      "Packs small",
       "Quick on and off"
     ]
   },
@@ -60,24 +59,24 @@
     "intro": "NOMAD is a soft hip sling worn diagonally over one shoulder. A deep fabric pocket supports your child on your hip, while the strap, padded along its full length, adjusts to spread the load more comfortably.",
     "features": [
       {
-        "title": "Your arm gets a break",
-        "text": "The deep fabric pocket supports your child close to your body, so your arm guides and cuddles instead of carrying the full load."
+        "title": "Quick on, quick off",
+        "text": "Slip it over one shoulder, settle your toddler into the pocket, and go — ideal for all those up-and-down moments."
       },
       {
         "title": "Padded strap, precise fit",
         "text": "The cross-body strap is padded along its full length and adjusts to spread pressure across your shoulder. Centimetre markings show exactly how far to loosen or tighten."
       },
       {
-        "title": "Packs small for travel",
-        "text": "The soft fabric sling folds into a backpack, diaper bag or under a stroller. Cabin-bag friendly."
-      },
-      {
-        "title": "Quick on, quick off",
-        "text": "Slip it over one shoulder, settle your toddler into the pocket, and go — ideal for all those up-and-down moments."
+        "title": "Your arm gets a break",
+        "text": "The deep fabric pocket supports your child close to your body, so your arm guides and cuddles instead of carrying the full load."
       },
       {
         "title": "Premium, durable materials",
         "text": "Textured cotton canvas, reinforced stitching and carefully chosen details made for everyday adventures."
+      },
+      {
+        "title": "Packs small for travel",
+        "text": "The soft fabric sling folds into a backpack, diaper bag or under a stroller. Cabin-bag friendly."
       }
     ]
   },

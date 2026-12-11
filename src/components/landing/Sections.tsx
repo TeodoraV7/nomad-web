@@ -58,7 +58,9 @@ export function Problem() {
 }
 
 /* ---------- Solution / Features ---------- */
-const featureIcons: LucideIcon[] = [Feather, ShieldCheck, Backpack, Timer, Gem];
+/** Same order as solution.features: ease of use → parent comfort → child comfort → materials →
+ * compactness. */
+const featureIcons: LucideIcon[] = [Timer, ShieldCheck, Feather, Gem, Backpack];
 
 export function Solution() {
   const { t } = useLanding();
