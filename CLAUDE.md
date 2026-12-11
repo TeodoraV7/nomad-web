@@ -249,6 +249,8 @@ docs/                      data architecture, original build spec
 - **Product photos show a prototype**, not the final carrier design. Every product photo carries the
   `PrototypeNote` label (`images.prototypeNote` in the i18n files) until final product photos exist.
   Photos live in `public/images/` as WebP plus a PNG fallback with the same name, are listed in
-  `PRODUCT_IMAGES` (`src/config/site.ts`) and are rendered with `ProductImage`.
+  `PRODUCT_IMAGES` (`src/config/site.ts`) and are rendered with `ProductImage`. Link previews use
+  `public/og-image-{en,es,sr}.jpg` (1200×630: the street photo with the label in each language);
+  regenerate them when the hero photo or the label changes.
 - Mobile-first (most traffic comes from Instagram and WhatsApp), accessible (semantic HTML, alt
   text, keyboard support), and SEO per language (hreflang via `buildHead`).
