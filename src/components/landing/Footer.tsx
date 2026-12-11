@@ -1,6 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram } from "lucide-react";
-import { INSTAGRAM_URL } from "@/config/site";
 import { CtaLink } from "./CtaLink";
 import { Wordmark } from "./Header";
 import { useLanding } from "./LandingContext";
@@ -32,15 +30,6 @@ export function Footer() {
             {t.footer.cookieSettings}
           </button>
         </nav>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-foreground underline-offset-4 transition-colors hover:underline"
-        >
-          <Instagram className="h-4 w-4" aria-hidden />
-          {t.footer.instagram}
-        </a>
       </div>
       <div className="container-nomad border-t border-ink/20 py-5 text-xs text-foreground">
         © {new Date().getFullYear()} NOMAD. {t.footer.rights}

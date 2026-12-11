@@ -17,8 +17,6 @@ export const HERO_EXPERIMENT_ENABLED = false;
 export type HeroVariant = "a" | "b";
 export const HERO_VARIANTS: HeroVariant[] = ["a", "b"];
 
-export const INSTAGRAM_URL = "https://instagram.com/";
-
 /** ISO country codes shown in the waitlist dropdown. Priority countries first. */
 export const PRIORITY_COUNTRIES = ["ES", "RS"] as const;
 export const OTHER_COUNTRIES = [
