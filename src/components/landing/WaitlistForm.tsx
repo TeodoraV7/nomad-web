@@ -385,6 +385,7 @@ export function WaitlistForm() {
               >
                 {status === "submitting" ? t.waitlist.submitting : t.waitlist.submit}
               </button>
+              <p className="text-center text-sm text-muted-foreground">{t.waitlist.microcopy}</p>
             </form>
           )}
         </div>
