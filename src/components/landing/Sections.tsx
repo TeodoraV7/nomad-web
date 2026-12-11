@@ -11,11 +11,9 @@ import {
   Waves,
   type LucideIcon,
 } from "lucide-react";
-import trailImg from "@/assets/use-trail.jpg";
-import travelImg from "@/assets/use-travel.jpg";
-import workImg from "@/assets/use-work.jpg";
-import cityImg from "@/assets/hero-city.jpg";
+import { isProductImageKey } from "@/config/site";
 import { CtaLink } from "./CtaLink";
+import { ProductImage } from "./ProductImage";
 import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
@@ -92,15 +90,8 @@ export function Solution() {
   );
 }
 
-/* ---------- Use cases ---------- */
-const useCaseImages: Record<string, { src: string; w: number; h: number }> = {
-  city: { src: cityImg, w: 1536, h: 1152 },
-  trail: { src: trailImg, w: 1024, h: 1280 },
-  travel: { src: travelImg, w: 1024, h: 1280 },
-  work: { src: workImg, w: 1024, h: 1280 },
-};
-
-/** Use-case cards cycle through the soft surface colours. */
+/* ---------- Product details (section id and analytics name stay "use_cases") ---------- */
+/** Detail cards cycle through the soft surface colours. */
 const useCaseCardColors = ["bg-blush", "bg-mint", "bg-sand"] as const;
 
 export function UseCases() {
@@ -112,19 +103,16 @@ export function UseCases() {
         <SectionHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.useCases.items.map((item, i) => {
-            const img = useCaseImages[item.key] ?? { src: cityImg, w: 1536, h: 1152 };
+            const image = isProductImageKey(item.key) ? item.key : "flat_lay";
             return (
               <li
                 key={item.key}
                 className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${useCaseCardColors[i % useCaseCardColors.length]}`}
               >
                 <div className="relative aspect-[4/5] overflow-hidden">
-                  <img
-                    src={img.src}
+                  <ProductImage
+                    image={image}
                     alt={item.alt}
-                    width={img.w}
-                    height={img.h}
-                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <PrototypeNote />

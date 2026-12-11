@@ -69,12 +69,12 @@ src/
     __root.tsx             HTML shell, fonts, Consent Mode bootstrap script
     index.tsx              "/" → language detection → redirect to /en | /es | /sr
     $lang.tsx              layout: Header, Footer, CookieBanner, LandingProvider
-    $lang.index.tsx        landing (Hero, Problem, Solution, UseCases, Pricing, Accessories, Safety, Faq, WaitlistForm)
+    $lang.index.tsx        landing (Hero, Problem, Solution, UseCases = product details, Pricing, Accessories, Safety, Faq, WaitlistForm)
     $lang.{privacy,cookies,legal}.tsx   placeholder legal pages
   routeTree.gen.ts         AUTO-GENERATED, never edit by hand
   components/landing/      landing page components + LandingContext (locale, t, heroVariant)
   components/ui/           shadcn/ui components
-  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES, ACCESSORIES
+  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES, ACCESSORIES, PRODUCT_IMAGES
   i18n/{en,es,sr}.json     ALL site copy; index.ts: LOCALES, detection, localStorage
   lib/
     waitlist.functions.ts  server function joinWaitlist (zod + honeypot + RPC)
@@ -248,5 +248,7 @@ docs/                      data architecture, original build spec
   bootstrap script in `__root.tsx`.
 - **Product photos show a prototype**, not the final carrier design. Every product photo carries the
   `PrototypeNote` label (`images.prototypeNote` in the i18n files) until final product photos exist.
+  Photos live in `public/images/` as WebP plus a PNG fallback with the same name, are listed in
+  `PRODUCT_IMAGES` (`src/config/site.ts`) and are rendered with `ProductImage`.
 - Mobile-first (most traffic comes from Instagram and WhatsApp), accessible (semantic HTML, alt
   text, keyboard support), and SEO per language (hreflang via `buildHead`).

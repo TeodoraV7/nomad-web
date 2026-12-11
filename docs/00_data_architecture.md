@@ -165,6 +165,9 @@ The bootstrap script in `src/routes/__root.tsx` also pushes `gtm_not_configured`
 set. A honeypot submission returns success without storing anything, so `waitlist_signup` can
 slightly overcount real signups. Supabase is the authoritative count.
 
+Since 2026-12-11 the section reported as `use_cases` shows product details (four detail photos)
+instead of use cases. The name was kept so the event stays comparable over time.
+
 ---
 
 ## 6. Attribution and hero A/B test

@@ -29,7 +29,7 @@
     "price": "From €79",
     "cta": "Join the waitlist",
     "secondary": "Learn more",
-    "imageAlt": "Mother walking through a sunny city with a toddler sitting in a sage-green NOMAD hip sling carrier",
+    "imageAlt": "Mother seen from behind walking down a sunny city street, carrying a toddler on her hip in a sage-green NOMAD hip sling with a padded strap",
     "badges": [
       "Padded shoulder strap",
       "Quick on and off"
@@ -81,32 +81,32 @@
     ]
   },
   "useCases": {
-    "eyebrow": "Where it goes",
-    "title": "Built for the way you actually move.",
+    "eyebrow": "The details",
+    "title": "Small details. Easier carrying.",
     "items": [
       {
-        "key": "city",
-        "title": "City",
-        "text": "Markets, metro stairs, café stops. Carry for two minutes, set down, carry again.",
-        "alt": "Mother carrying a toddler in a sage-green hip sling on a sunny city street"
+        "key": "strap_markings",
+        "title": "Gradual fit, every time",
+        "text": "Built-in centimetre markings on the padded strap.",
+        "alt": "Close-up of the padded sage-green NOMAD strap on a shoulder, with printed centimetre markings at 50, 60 and 70"
       },
       {
-        "key": "trail",
-        "title": "Trail",
-        "text": "For the last kilometre when little legs give up. Pairs with your daypack.",
-        "alt": "Father carrying a toddler in a sage-green hip sling on a mountain trail"
+        "key": "seat_detail",
+        "title": "Deep half-moon seat",
+        "text": "A secure, ergonomic hold for your growing child.",
+        "alt": "Close-up of the deep half-moon fabric seat of the sage-green NOMAD hip sling"
       },
       {
-        "key": "travel",
-        "title": "Travel",
-        "text": "Security lines, boarding, train platforms. One hand free for the suitcase.",
-        "alt": "Father carrying a toddler in a sage-green hip sling while walking through a train station"
+        "key": "adjust_in_use",
+        "title": "Quick and easy adjustment",
+        "text": "Loosen or tighten with a simple slide.",
+        "alt": "Parent adjusting the NOMAD strap at the black slider buckle while carrying a toddler in the sling"
       },
       {
-        "key": "work",
-        "title": "Work & explore",
-        "text": "Digital nomad life with a kid on your hip and a laptop under your arm.",
-        "alt": "Mother with a laptop carrying a toddler in a sage-green hip sling at a café"
+        "key": "flat_lay",
+        "title": "Padded comfort",
+        "text": "A fully padded strap for all-day ease.",
+        "alt": "The whole sage-green NOMAD hip sling laid flat: padded strap with centimetre markings, slider buckle and deep fabric seat"
       }
     ]
   },

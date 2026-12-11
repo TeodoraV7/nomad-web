@@ -36,3 +36,21 @@ export const FIRST_ACCESSORIES = [...ACCESSORIES, "other"] as const;
 export type ChildAge = (typeof CHILD_AGES)[number];
 export type MainUse = (typeof MAIN_USES)[number];
 export type FirstAccessory = (typeof FIRST_ACCESSORIES)[number];
+
+/**
+ * Product photos in public/images/: a WebP file plus a PNG fallback with the same name.
+ * w and h are the real pixel sizes (used for width/height, so the layout does not jump).
+ */
+export const PRODUCT_IMAGES = {
+  lifestyle_street: { file: "carrier-lifestyle-street", w: 587, h: 1008 },
+  strap_markings: { file: "carrier-strap-markings", w: 342, h: 511 },
+  seat_detail: { file: "carrier-seat-detail", w: 426, h: 458 },
+  adjust_in_use: { file: "carrier-adjust-in-use", w: 342, h: 458 },
+  flat_lay: { file: "carrier-flat-lay", w: 524, h: 511 },
+} as const;
+
+export type ProductImageKey = keyof typeof PRODUCT_IMAGES;
+
+export function isProductImageKey(key: string): key is ProductImageKey {
+  return key in PRODUCT_IMAGES;
+}

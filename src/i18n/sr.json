@@ -29,7 +29,7 @@
     "price": "Od 79 €",
     "cta": "Prijavi se na listu",
     "secondary": "Saznaj više",
-    "imageAlt": "Majka šeta sunčanim gradom sa mališanom u zelenoj NOMAD nosiljci za kuk tipa hip sling",
+    "imageAlt": "Mama, okrenuta leđima, šeta sunčanom gradskom ulicom i nosi dete na kuku u NOMAD nosiljci boje žalfije sa podstavljenom naramenicom",
     "badges": [
       "Podstavljena naramenica",
       "Brzo stavljanje"
@@ -81,32 +81,32 @@
     ]
   },
   "useCases": {
-    "eyebrow": "Gde ide",
-    "title": "Napravljena za način na koji se zaista krećeš.",
+    "eyebrow": "Detalji",
+    "title": "Mali detalji. Lakše nošenje.",
     "items": [
       {
-        "key": "city",
-        "title": "Grad",
-        "text": "Pijace, stepenice, kafići. Dva minuta nošenja, spusti, pa opet.",
-        "alt": "Majka nosi mališana u zelenoj hip sling nosiljci sunčanom gradskom ulicom"
+        "key": "strap_markings",
+        "title": "Postepeno podešavanje, svaki put",
+        "text": "Ugrađene oznake u centimetrima na podstavljenoj naramenici.",
+        "alt": "Krupni plan podstavljene NOMAD naramenice boje žalfije na ramenu, sa oznakama u centimetrima 50, 60 i 70"
       },
       {
-        "key": "trail",
-        "title": "Planina",
-        "text": "Za poslednji kilometar kada male noge odustanu. Ide uz tvoj ranac.",
-        "alt": "Otac nosi mališana u zelenoj hip sling nosiljci na planinskoj stazi"
+        "key": "seat_detail",
+        "title": "Duboko sedište u obliku polumeseca",
+        "text": "Sigurno i ergonomsko držanje za dete koje raste.",
+        "alt": "Krupni plan dubokog platnenog sedišta u obliku polumeseca na NOMAD nosiljci boje žalfije"
       },
       {
-        "key": "travel",
-        "title": "Putovanja",
-        "text": "Bezbednosne kontrole, ukrcavanje, peroni. Jedna ruka slobodna za kofer.",
-        "alt": "Otac nosi mališana u zelenoj hip sling nosiljci kroz železničku stanicu"
+        "key": "adjust_in_use",
+        "title": "Brzo i lako podešavanje",
+        "text": "Olabavi ili zategni jednim pomeranjem klizača.",
+        "alt": "Roditelj podešava NOMAD naramenicu na crnom klizaču dok nosi dete u nosiljci"
       },
       {
-        "key": "work",
-        "title": "Rad i istraživanje",
-        "text": "Digitalni nomad sa detetom na kuku i laptopom pod rukom.",
-        "alt": "Majka sa laptopom nosi mališana u zelenoj hip sling nosiljci u kafiću"
+        "key": "flat_lay",
+        "title": "Udobnost uz podstavu",
+        "text": "Naramenica podstavljena celom dužinom, za udobnost tokom celog dana.",
+        "alt": "Cela NOMAD nosiljka boje žalfije položena na podlogu: podstavljena naramenica sa oznakama u centimetrima, klizač i duboko platneno sedište"
       }
     ]
   },

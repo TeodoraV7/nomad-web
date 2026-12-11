@@ -29,7 +29,7 @@
     "price": "Desde 79 €",
     "cta": "Únete a la lista",
     "secondary": "Saber más",
-    "imageAlt": "Madre caminando por una ciudad soleada con su peque en un portabebés de cadera tipo bandolera NOMAD verde salvia",
+    "imageAlt": "Madre de espaldas caminando por una calle soleada con su peque en la cadera, en una bandolera NOMAD verde salvia con tirante acolchado",
     "badges": [
       "Tirante acolchado",
       "Rápido de poner"
@@ -81,32 +81,32 @@
     ]
   },
   "useCases": {
-    "eyebrow": "Dónde va",
-    "title": "Diseñado para cómo te mueves de verdad.",
+    "eyebrow": "Los detalles",
+    "title": "Pequeños detalles. Llevarlo es más fácil.",
     "items": [
       {
-        "key": "city",
-        "title": "Ciudad",
-        "text": "Mercados, escaleras del metro, paradas en cafés. Dos minutos en brazos, al suelo, y otra vez.",
-        "alt": "Madre llevando a su peque en un hip sling verde salvia por una calle soleada"
+        "key": "strap_markings",
+        "title": "Ajuste gradual, siempre",
+        "text": "Marcas en centímetros integradas en el tirante acolchado.",
+        "alt": "Primer plano del tirante acolchado verde salvia de NOMAD sobre el hombro, con marcas en centímetros: 50, 60 y 70"
       },
       {
-        "key": "trail",
-        "title": "Montaña",
-        "text": "Para el último kilómetro, cuando las piernas pequeñas se rinden. Combina con tu mochila.",
-        "alt": "Padre llevando a su peque en un hip sling verde salvia por un sendero de montaña"
+        "key": "seat_detail",
+        "title": "Asiento profundo de media luna",
+        "text": "Una sujeción segura y ergonómica para tu peque mientras crece.",
+        "alt": "Primer plano del asiento profundo de tela en forma de media luna de la bandolera NOMAD verde salvia"
       },
       {
-        "key": "travel",
-        "title": "Viajes",
-        "text": "Controles, embarque, andenes. Una mano libre para la maleta.",
-        "alt": "Padre llevando a su peque en un hip sling verde salvia por una estación de tren"
+        "key": "adjust_in_use",
+        "title": "Ajuste rápido y fácil",
+        "text": "Afloja o aprieta con un simple deslizamiento.",
+        "alt": "Madre o padre ajustando el tirante NOMAD en la hebilla deslizante negra mientras lleva a su peque en la bandolera"
       },
       {
-        "key": "work",
-        "title": "Trabajo y aventura",
-        "text": "Vida nómada digital con un peque en la cadera y el portátil bajo el brazo.",
-        "alt": "Madre con un portátil llevando a su peque en un hip sling verde salvia en un café"
+        "key": "flat_lay",
+        "title": "Comodidad acolchada",
+        "text": "Un tirante acolchado en toda su longitud para más comodidad todo el día.",
+        "alt": "La bandolera NOMAD verde salvia completa, extendida: tirante acolchado con marcas en centímetros, hebilla deslizante y asiento profundo de tela"
       }
     ]
   },
