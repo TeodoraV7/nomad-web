@@ -46,7 +46,7 @@ What this means for work here:
 | Data               | Supabase (Postgres) via `@supabase/supabase-js`; writes only through an RPC with the service role key |
 | Analytics          | `window.dataLayer` + GTM (optional, `VITE_GTM_ID`), Google Consent Mode v2                            |
 | Package manager    | **bun** (`bun.lock`, `bunfig.toml`)                                                                   |
-| Hosting            | **Cloudflare Workers** (`hipnomad-web`, Workers Builds from GitHub) at hipnomad.com; Lovable preview  |
+| Hosting            | **Cloudflare Workers** (`nomad-web`, Workers Builds from GitHub) at hipnomad.com; Lovable preview     |
 
 There is no test framework.
 
@@ -194,7 +194,7 @@ wrangler.jsonc             Cloudflare Worker config (see Deployment)
 
 ## Deployment (Cloudflare Workers)
 
-- Production is the Worker `hipnomad-web`, built and deployed by **Workers Builds** from GitHub
+- Production is the Worker `nomad-web`, built and deployed by **Workers Builds** from GitHub
   (`main`), custom domain **hipnomad.com**. Lovable keeps its own preview and hosting.
 - Build command `bun run build:cloudflare`, deploy command `npx wrangler deploy`. Nitro (in the
   Lovable config) builds `.output/server/index.mjs` + `.output/public`, merges `wrangler.jsonc`
@@ -258,10 +258,10 @@ wrangler.jsonc             Cloudflare Worker config (see Deployment)
 ## Product and copy rules
 
 - The brand name is **Hip NOMAD** (renamed from "NOMAD" on 2026-12-14) in all copy, titles,
-  metadata, share images and docs. Technical identifiers keep their names: the repo `nomad-web`,
-  the `nomad_*` browser storage keys (renaming them would reset stored choices), the
-  `container-nomad` class and the Supabase schema. Applied migrations and Lovable's
-  `.lovable/plan.md` are records and still say "NOMAD".
+  metadata, share images and docs. Technical identifiers keep their names: the repo and the
+  Cloudflare Worker `nomad-web`, the `nomad_*` browser storage keys (renaming them would reset
+  stored choices), the `container-nomad` class and the Supabase schema. Applied migrations and
+  Lovable's `.lovable/plan.md` are records and still say "NOMAD".
 - The product is a **"hip sling carrier"** / **"carrier"**, **never a "baby carrier"**.
 - Category (from the analysis repo's taxonomy): **hip sling / carry assist**. Single shoulder
   strap, deep fabric seat, unstructured, packs flat. It is an assisted carry: one arm stays around

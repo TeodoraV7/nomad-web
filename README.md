@@ -39,7 +39,7 @@ The site is a **first version**: every area is still in progress and the design 
 - **Database:** Supabase (Postgres), own project, RLS on every table
 - **Analytics:** `dataLayer` → Google Tag Manager → GA4 (Consent Mode v2)
 - **Editing & preview:** [Lovable](https://lovable.dev/projects/411dd03c-1504-4249-bcdc-9e8da7a16f4f), synced with this repository
-- **Hosting:** Cloudflare Workers (`hipnomad-web`), deployed from GitHub by Workers Builds, at
+- **Hosting:** Cloudflare Workers (`nomad-web`), deployed from GitHub by Workers Builds, at
   [hipnomad.com](https://hipnomad.com)
 - **Package manager:** bun
 
