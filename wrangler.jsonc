@@ -23,8 +23,8 @@
   "observability": {
     "enabled": true,
   },
-  // Until launch the site is only on workers.dev, for peer review, behind Cloudflare Access (set in
-  // the dashboard: only invited emails get in). Per-version preview URLs stay off. At launch,
+  // Until launch the site is only on workers.dev, for peer review: anyone with the link can open it,
+  // but the link is not published anywhere. Per-version preview URLs stay off. At launch,
   // hipnomad.com is attached in the dashboard and workers_dev goes back to false.
   "workers_dev": true,
   "preview_urls": false,

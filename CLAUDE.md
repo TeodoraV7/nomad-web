@@ -197,11 +197,11 @@ wrangler.jsonc             Cloudflare Worker config (see Deployment)
 
 - Production is the Worker `nomad-web`, built and deployed by **Workers Builds** from GitHub
   (`main`), custom domain **hipnomad.com**. Lovable keeps its own preview and hosting.
-- **Not public until launch.** For peer review the site is only on
-  `nomad-web.team-hipnomad.workers.dev` (`workers_dev: true`), protected by Cloudflare Access in
-  the dashboard: only invited emails get in. `preview_urls` is `false`, and hipnomad.com is not
-  attached yet. Never turn off the Access protection while `workers_dev` is `true`. At launch,
-  attach hipnomad.com in the dashboard (Worker, Domains) and set `workers_dev` back to `false`.
+- **Not launched yet.** For peer review the site is only on
+  `nomad-web.team-hipnomad.workers.dev` (`workers_dev: true`): anyone with the link can open it,
+  but the link is shared only with reviewers. `preview_urls` is `false`, and hipnomad.com is not
+  attached yet. At launch, attach hipnomad.com in the dashboard (Worker, Domains) and set
+  `workers_dev` back to `false`.
 - Build command `bun run build:cloudflare`, deploy command `npx wrangler deploy`. Nitro (in the
   Lovable config) builds `.output/server/index.mjs` + `.output/public`, merges `wrangler.jsonc`
   into `.output/server/wrangler.json` and writes `.wrangler/deploy/config.json`, which redirects
