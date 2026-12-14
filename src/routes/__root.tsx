@@ -47,9 +47,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-2xl text-foreground">
-          This page didn't load
-        </h1>
+        <h1 className="text-2xl text-foreground">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
@@ -81,7 +79,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Hip NOMAD — Hip sling carrier for parents on the move" },
-      { name: "description", content: "Premium hip sling carrier for children aged 1–4. From €79." },
+      {
+        name: "description",
+        content: "Premium hip sling carrier for children aged 1–4. From €79.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Hip NOMAD" },
       { name: "twitter:card", content: "summary_large_image" },

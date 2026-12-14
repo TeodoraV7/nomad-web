@@ -1,5 +1,10 @@
 import { useRef } from "react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { track } from "@/lib/analytics";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
@@ -27,7 +32,11 @@ export function Faq() {
           }}
         >
           {t.faq.items.map((item) => (
-            <AccordionItem key={item.id} value={item.id} className="mb-3 rounded-lg border border-tan bg-card px-5">
+            <AccordionItem
+              key={item.id}
+              value={item.id}
+              className="mb-3 rounded-lg border border-tan bg-card px-5"
+            >
               <AccordionTrigger className="py-5 text-left text-lg font-bold hover:no-underline">
                 {item.q}
               </AccordionTrigger>

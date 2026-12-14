@@ -2,7 +2,11 @@ import { SITE_URL } from "@/config/site";
 import { LOCALES, LOCALE_TAGS, getDictionary, type Locale } from "@/i18n";
 
 /** Builds per-language head metadata with hreflang alternates. */
-export function buildHead(locale: Locale, subpath = "", override?: { title?: string; description?: string }) {
+export function buildHead(
+  locale: Locale,
+  subpath = "",
+  override?: { title?: string; description?: string },
+) {
   const t = getDictionary(locale);
   const title = override?.title ?? t.meta.title;
   const description = override?.description ?? t.meta.description;
@@ -34,7 +38,11 @@ export function buildHead(locale: Locale, subpath = "", override?: { title?: str
     ],
     links: [
       { rel: "canonical", href: abs(path) },
-      ...LOCALES.map((l) => ({ rel: "alternate", hrefLang: LOCALE_TAGS[l], href: abs(`/${l}${subpath}`) })),
+      ...LOCALES.map((l) => ({
+        rel: "alternate",
+        hrefLang: LOCALE_TAGS[l],
+        href: abs(`/${l}${subpath}`),
+      })),
       { rel: "alternate", hrefLang: "x-default", href: abs(`/en${subpath}`) },
     ],
   };
