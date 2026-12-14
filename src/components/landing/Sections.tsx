@@ -2,20 +2,21 @@ import {
   ArrowDownUp,
   Backpack,
   Building2,
+  Coffee,
   Feather,
   Gem,
   Handbag,
-  Laptop,
-  Mountain,
   Plane,
   ShieldCheck,
   Sun,
   Timer,
+  Trees,
   WalletMinimal,
   Waves,
   type LucideIcon,
 } from "lucide-react";
 import { DETAIL_IMAGES, USE_CASES, type UseCase } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { CtaLink } from "./CtaLink";
 import { ProductImage } from "./ProductImage";
 import { PrototypeNote } from "./PrototypeNote";
@@ -61,8 +62,16 @@ export function Problem() {
 
 /* ---------- Solution / Features ---------- */
 /** Same order as solution.features: ease of use → parent comfort → child comfort → materials →
- * compactness. */
+ * compactness. The first card is the largest and the last (compactness) the smallest: a slim strip
+ * on phones, a narrow card beside materials from `sm` up (6-column grid: 6 / 3+3 / 4+2). */
 const featureIcons: LucideIcon[] = [Timer, ShieldCheck, Feather, Gem, Backpack];
+const featureSpans = [
+  "sm:col-span-6",
+  "sm:col-span-3",
+  "sm:col-span-3",
+  "sm:col-span-4",
+  "sm:col-span-2",
+];
 
 export function Solution() {
   const { t } = useLanding();
@@ -74,21 +83,75 @@ export function Solution() {
           <SectionHeading eyebrow={t.solution.eyebrow} title={t.solution.title} />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{t.solution.intro}</p>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-6">
           {t.solution.features.map((f, i) => {
             const Icon = featureIcons[i] ?? Gem;
+            const lead = i === 0;
+            const compact = i === t.solution.features.length - 1;
             return (
               <li
                 key={f.title}
-                className="rounded-lg border border-tan bg-card p-6 shadow-soft transition-transform duration-300 hover:-translate-y-1 first:bg-mint first:sm:col-span-2"
+                className={cn(
+                  "rounded-lg border border-tan bg-card shadow-soft transition-transform duration-300 hover:-translate-y-1",
+                  featureSpans[i],
+                  lead && "bg-mint",
+                  compact ? "flex items-center gap-4 px-5 py-4 sm:block sm:p-5" : "p-6",
+                )}
               >
-                <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
-                <h3 className="text-xl">{f.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{f.text}</p>
+                <Icon
+                  className={cn(
+                    "text-olive",
+                    compact ? "h-6 w-6 shrink-0 sm:mb-3" : "mb-4 h-7 w-7",
+                  )}
+                  aria-hidden
+                />
+                <div>
+                  <h3 className={lead ? "text-2xl" : compact ? "text-lg" : "text-xl"}>{f.title}</h3>
+                  <p
+                    className={cn(
+                      "leading-relaxed text-muted-foreground",
+                      compact ? "mt-1 text-sm" : "mt-2",
+                    )}
+                  >
+                    {f.text}
+                  </p>
+                </div>
               </li>
             );
           })}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- How it works ---------- */
+export function HowItWorks() {
+  const { t } = useLanding();
+  const ref = useSectionView<HTMLElement>("how_it_works");
+  return (
+    <section
+      ref={ref}
+      id="how-it-works"
+      className="scroll-mt-20 bg-mint text-foreground grain [--eyebrow-color:var(--ink)]"
+    >
+      <div className="container-nomad py-20 lg:py-28">
+        <SectionHeading eyebrow={t.howItWorks.eyebrow} title={t.howItWorks.title} />
+        <ol className="mt-12 grid gap-4 md:grid-cols-3">
+          {t.howItWorks.steps.map((step, i) => (
+            <li key={step.title} className="rounded-lg bg-card p-6 shadow-soft">
+              <span
+                aria-hidden
+                className="block text-5xl font-extrabold leading-none tracking-[-0.02em] text-foreground"
+              >
+                {i + 1}
+              </span>
+              <h3 className="mt-4 text-2xl">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <CtaLink location="how_it_works" label={t.howItWorks.cta} className="mt-10" />
       </div>
     </section>
   );
@@ -134,12 +197,12 @@ export function Details() {
   );
 }
 
-/* ---------- Use cases (text only, no photos) ---------- */
+/* ---------- Everyday moments (use cases, text only) ---------- */
 const useCaseIcons: Record<UseCase, LucideIcon> = {
   city: Building2,
-  trail: Mountain,
+  outdoors: Trees,
+  errands: Coffee,
   travel: Plane,
-  work: Laptop,
 };
 
 export function UseCases() {

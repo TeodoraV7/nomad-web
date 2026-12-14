@@ -1,6 +1,6 @@
 # Website Data Architecture
 
-What data the NOMAD website produces, where it lives, how it is protected, and how it is meant to
+What data the Hip NOMAD website produces, where it lives, how it is protected, and how it is meant to
 reach the analysis warehouse. The site is one of the sources described in
 [`hip-sling-market-analysis/docs/00_data_architecture.md`](https://github.com/TeodoraV7/hip-sling-market-analysis/blob/main/docs/00_data_architecture.md),
 and follows the same conventions and privacy rules. This document is the source of truth for the
@@ -149,17 +149,17 @@ Every event goes through `track()` and carries `language` (`en` · `es` · `sr`)
 (`a` · `b`). Event names and parameters are `snake_case`. Adding or renaming an event is a contract
 change: update `AnalyticsEvent` in `src/lib/analytics.ts`, this table, and any GTM tags.
 
-| Event                 | Parameters                                                                                                                             | Fired when                                                                                                   |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `cta_click`           | `cta_location` (`header` · `hero` · `pricing` · `accessories` · `footer`), `cta_text`                                                  | A waitlist CTA is clicked                                                                                    |
-| `section_view`        | `section_name` (`hero` · `problem` · `solution` · `details` · `use_cases` · `pricing` · `accessories` · `safety` · `faq` · `waitlist`) | Half of the section is visible (or, if taller than the screen, it fills half the screen), once per page view |
-| `language_switch`     | `from_language`, `to_language`                                                                                                         | The language switcher is used                                                                                |
-| `faq_open`            | `question_id` (`launch` · `age` · `price` · `shipping` · `data`)                                                                       | An FAQ item is opened                                                                                        |
-| `waitlist_form_start` | —                                                                                                                                      | First interaction with the form                                                                              |
-| `waitlist_signup`     | `country`, `child_age`, `main_use`, `first_accessory` (form value or `none`)                                                           | The server confirms the signup                                                                               |
-| `waitlist_error`      | `error_type` (`validation_<field>` · `duplicate` · `invalid` · `server` · `network`)                                                   | Validation or submission fails                                                                               |
-| `share_click`         | `channel` (`whatsapp` · `copy_link`)                                                                                                   | A share button on the success screen is used                                                                 |
-| `consent_update`      | `consent_analytics`, `consent_marketing`                                                                                               | The cookie choice is saved (pushed by `updateConsent()`, not `track()`)                                      |
+| Event                 | Parameters                                                                                                                                              | Fired when                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `cta_click`           | `cta_location` (`header` · `hero` · `how_it_works` · `pricing` · `accessories` · `sticky_mobile` · `footer`), `cta_text`                                | A waitlist CTA is clicked                                                                                    |
+| `section_view`        | `section_name` (`hero` · `problem` · `solution` · `how_it_works` · `details` · `use_cases` · `pricing` · `accessories` · `safety` · `faq` · `waitlist`) | Half of the section is visible (or, if taller than the screen, it fills half the screen), once per page view |
+| `language_switch`     | `from_language`, `to_language`                                                                                                                          | The language switcher is used                                                                                |
+| `faq_open`            | `question_id` (`age` · `put_on` · `price` · `launch` · `shipping` · `data`)                                                                             | An FAQ item is opened                                                                                        |
+| `waitlist_form_start` | —                                                                                                                                                       | First interaction with the form                                                                              |
+| `waitlist_signup`     | `country`, `child_age`, `main_use`, `first_accessory` (form value or `none`)                                                                            | The server confirms the signup                                                                               |
+| `waitlist_error`      | `error_type` (`validation_<field>` · `duplicate` · `invalid` · `server` · `network`)                                                                    | Validation or submission fails                                                                               |
+| `share_click`         | `channel` (`whatsapp` · `copy_link`)                                                                                                                    | A share button on the success screen is used                                                                 |
+| `consent_update`      | `consent_analytics`, `consent_marketing`                                                                                                                | The cookie choice is saved (pushed by `updateConsent()`, not `track()`)                                      |
 
 The bootstrap script in `src/routes/__root.tsx` also pushes `gtm_not_configured` when no GTM ID is
 set. A honeypot submission returns success without storing anything, so `waitlist_signup` can
@@ -169,6 +169,14 @@ slightly overcount real signups. Supabase is the authoritative count.
 `use_cases` is still the use-case section, now as text cards without photos. Since the same day,
 a section taller than the screen counts as viewed once it fills half the screen; before, tall
 sections (`solution`, `details`) never fired on phones.
+
+The survey-based page structure (December 2026, [`07_website_inputs.md`](07_website_inputs.md))
+added these values: `section_view` `how_it_works` (new "How it works" section), `cta_location`
+`how_it_works` (its CTA) and `sticky_mobile` (the CTA bar shown on phones below 768 px after the
+hero), and `faq_open` `put_on` (new question "How fast is it to put on?"). The FAQ order changed
+(age first), and the use-case section is now titled "Everyday moments" but still sends
+`use_cases`. The `cta_text` of the pricing CTA changed from "Reserve my spot" to "Join the
+waitlist".
 
 ---
 

@@ -19,7 +19,7 @@ export function buildHead(locale: Locale, subpath = "", override?: { title?: str
       { property: "og:type", content: "website" },
       { property: "og:url", content: abs(path) },
       { property: "og:locale", content: LOCALE_TAGS[locale].replace("-", "_") },
-      { property: "og:site_name", content: "NOMAD" },
+      { property: "og:site_name", content: "Hip NOMAD" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: override?.title ?? t.meta.ogTitle },
       { name: "twitter:description", content: override?.description ?? t.meta.ogDescription },

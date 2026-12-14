@@ -12,6 +12,9 @@ interface LandingContextValue {
   openCookieSettings: () => void;
   cookieSettingsOpen: boolean;
   setCookieSettingsOpen: (open: boolean) => void;
+  /** True while the cookie banner is on screen (the sticky mobile CTA hides then). */
+  cookieBannerOpen: boolean;
+  setCookieBannerOpen: (open: boolean) => void;
 }
 
 const LandingContext = createContext<LandingContextValue | null>(null);
@@ -20,6 +23,7 @@ export function LandingProvider({ locale, children }: { locale: Locale; children
   const t = getDictionary(locale);
   const [heroVariant, setHeroVariant] = useState<HeroVariant>("a");
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
+  const [cookieBannerOpen, setCookieBannerOpen] = useState(false);
 
   // Client-only bootstrap: remember language, capture attribution, assign experiment.
   useEffect(() => {
@@ -38,8 +42,10 @@ export function LandingProvider({ locale, children }: { locale: Locale; children
       cookieSettingsOpen,
       setCookieSettingsOpen,
       openCookieSettings: () => setCookieSettingsOpen(true),
+      cookieBannerOpen,
+      setCookieBannerOpen,
     }),
-    [locale, t, heroVariant, cookieSettingsOpen],
+    [locale, t, heroVariant, cookieSettingsOpen, cookieBannerOpen],
   );
 
   return <LandingContext.Provider value={value}>{children}</LandingContext.Provider>;

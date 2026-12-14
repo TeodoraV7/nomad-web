@@ -58,5 +58,6 @@ export const DETAIL_IMAGES = [
 ] as const satisfies readonly ProductImageKey[];
 
 /** Use-case cards ("Where it goes"), text only. */
-export const USE_CASES = ["city", "trail", "travel", "work"] as const;
+/** Everyday moments, in page order. Travel is a secondary use, so it comes last. */
+export const USE_CASES = ["city", "outdoors", "errands", "travel"] as const;
 export type UseCase = (typeof USE_CASES)[number];

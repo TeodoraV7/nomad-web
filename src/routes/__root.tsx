@@ -80,10 +80,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NOMAD — Hip sling carrier for parents on the move" },
+      { title: "Hip NOMAD — Hip sling carrier for parents on the move" },
       { name: "description", content: "Premium hip sling carrier for children aged 1–4. From €79." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "NOMAD" },
+      { property: "og:site_name", content: "Hip NOMAD" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#f2e7dd" },
     ],

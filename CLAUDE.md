@@ -1,6 +1,6 @@
-# CLAUDE.md — NOMAD website
+# CLAUDE.md — Hip NOMAD website
 
-Multilingual (EN / ES / SR) pre-launch landing page with a waitlist for **NOMAD**, a premium soft
+Multilingual (EN / ES / SR) pre-launch landing page with a waitlist for **Hip NOMAD**, a premium soft
 hip sling carrier for children aged 1–4. The site is developed in parallel in **Lovable** (visual
 editor, AI edits) and here in Claude Code. Data is stored in the **owner's own Supabase project**,
 not in a Lovable Cloud database.
@@ -10,6 +10,8 @@ Documentation map:
 - [`docs/00_data_architecture.md`](docs/00_data_architecture.md): Supabase schema, event contract,
   attribution and A/B, path to BigQuery, privacy. Source of truth for data; imported below.
 - [`README.md`](README.md): project overview and status.
+- [`docs/07_website_inputs.md`](docs/07_website_inputs.md): survey findings behind the copy, benefit
+  order and page structure (Phase 2 website inputs from the analysis repo).
 - [`docs/lovable_build_spec.md`](docs/lovable_build_spec.md): the original Lovable prompt. Outdated
   where its header says so.
 - [`.lovable/plan.md`](.lovable/plan.md): latest Lovable plan (visual and copy refresh).
@@ -69,7 +71,7 @@ src/
     __root.tsx             HTML shell, fonts, Consent Mode bootstrap script
     index.tsx              "/" → language detection → redirect to /en | /es | /sr
     $lang.tsx              layout: Header, Footer, CookieBanner, LandingProvider
-    $lang.index.tsx        landing (Hero, Problem, Solution, Details, UseCases, Pricing, Accessories, Safety, Faq, WaitlistForm)
+    $lang.index.tsx        landing (Hero, Problem, Solution, HowItWorks, Details, UseCases, Pricing, Accessories, Safety, Faq, WaitlistForm, StickyCta)
     $lang.{privacy,cookies,legal}.tsx   placeholder legal pages
   routeTree.gen.ts         AUTO-GENERATED, never edit by hand
   components/landing/      landing page components + LandingContext (locale, t, heroVariant)
@@ -224,6 +226,11 @@ docs/                      data architecture, original build spec
 
 ## Product and copy rules
 
+- The brand name is **Hip NOMAD** (renamed from "NOMAD" on 2026-12-14) in all copy, titles,
+  metadata, share images and docs. Technical identifiers keep their names: the repo `nomad-web`,
+  the `nomad_*` browser storage keys (renaming them would reset stored choices), the
+  `container-nomad` class and the Supabase schema. Applied migrations and Lovable's
+  `.lovable/plan.md` are records and still say "NOMAD".
 - The product is a **"hip sling carrier"** / **"carrier"**, **never a "baby carrier"**.
 - Category (from the analysis repo's taxonomy): **hip sling / carry assist**. Single shoulder
   strap, deep fabric seat, unstructured, packs flat. It is an assisted carry: one arm stays around
@@ -231,7 +238,7 @@ docs/                      data architecture, original build spec
   structured carrier (two straps + belt, hands-free). No hip-seat, rigid-platform, waist-belt or
   hands-free language. "Carry assist" is an emerging trade term worth using for SEO beside "hip
   sling".
-- **Safety**: NOMAD is **being developed to meet** EN 13209-2 and to use OEKO-TEX® Standard 100
+- **Safety**: Hip NOMAD is **being developed to meet** EN 13209-2 and to use OEKO-TEX® Standard 100
   materials. **Never claim it is certified.** The applicable standard for slings is not confirmed
   yet (EN 13209-2 vs. CEN/TR 16512), so the safety copy may change. If it does, change all three
   i18n files together.

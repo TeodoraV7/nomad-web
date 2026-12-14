@@ -4,11 +4,16 @@ import { readConsent, saveConsent } from "@/lib/consent";
 import { useLanding } from "./LandingContext";
 
 export function CookieBanner() {
-  const { t, cookieSettingsOpen, setCookieSettingsOpen } = useLanding();
+  const { t, cookieSettingsOpen, setCookieSettingsOpen, setCookieBannerOpen } = useLanding();
   const [visible, setVisible] = useState(false);
   const [customize, setCustomize] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+
+  // Let the sticky mobile CTA know when the banner covers the bottom of the screen.
+  useEffect(() => {
+    setCookieBannerOpen(visible);
+  }, [visible, setCookieBannerOpen]);
 
   // Show on first visit (client only) when no stored choice exists.
   useEffect(() => {

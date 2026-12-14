@@ -4,7 +4,8 @@
  */
 import type { HeroVariant } from "@/config/site";
 
-export type CtaLocation = "header" | "hero" | "pricing" | "accessories" | "footer";
+export type CtaLocation =
+  "header" | "hero" | "how_it_works" | "pricing" | "accessories" | "sticky_mobile" | "footer";
 
 export type AnalyticsEvent =
   | { name: "cta_click"; params: { cta_location: CtaLocation; cta_text: string } }

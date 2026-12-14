@@ -7,8 +7,8 @@ import { useLanding } from "./LandingContext";
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("text-xl font-extrabold tracking-[-0.02em] sm:text-2xl", className)}>
-      NOMAD
+    <span className={cn("text-lg font-extrabold tracking-[-0.02em] min-[400px]:text-xl sm:text-2xl", className)}>
+      Hip NOMAD
     </span>
   );
 }
@@ -36,7 +36,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             }
           }}
           className={cn(
-            "rounded-full px-2 py-1 text-sm font-bold transition-colors sm:px-2.5",
+            "rounded-full px-1.5 py-1 text-sm font-bold transition-colors min-[400px]:px-2 sm:px-2.5",
             l === locale
               ? "bg-sunrise text-foreground"
               : "text-muted-foreground hover:bg-sand hover:text-foreground",
@@ -59,17 +59,22 @@ export function Header() {
       >
         {t.nav.skipToContent}
       </a>
-      <div className="container-nomad flex h-16 items-center justify-between gap-4">
-        <Link to="/$lang" params={{ lang: locale }} aria-label="NOMAD home" className="shrink-0">
+      <div className="container-nomad flex h-16 items-center justify-between gap-2 sm:gap-4">
+        <Link
+          to="/$lang"
+          params={{ lang: locale }}
+          aria-label="Hip NOMAD home"
+          className="shrink-0"
+        >
           <Wordmark />
         </Link>
-        <div className="flex items-center gap-1.5 sm:gap-4">
+        <div className="flex items-center gap-1 min-[400px]:gap-1.5 sm:gap-4">
           <LanguageSwitcher />
           <CtaLink location="header" label={t.nav.joinWaitlist} className="hidden sm:inline-flex" />
           <CtaLink
             location="header"
             label={t.nav.joinWaitlist}
-            className="sm:hidden h-9 px-3.5 text-xs"
+            className="sm:hidden h-9 px-3 text-xs min-[400px]:px-3.5"
           />
         </div>
       </div>

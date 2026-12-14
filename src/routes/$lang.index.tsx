@@ -4,12 +4,14 @@ import { Hero } from "@/components/landing/Hero";
 import {
   Accessories,
   Details,
+  HowItWorks,
   Pricing,
   Problem,
   Safety,
   Solution,
   UseCases,
 } from "@/components/landing/Sections";
+import { StickyCta } from "@/components/landing/StickyCta";
 import { WaitlistForm } from "@/components/landing/WaitlistForm";
 import { isLocale } from "@/i18n";
 import { buildHead } from "@/lib/seo";
@@ -25,6 +27,7 @@ function LandingPage() {
       <Hero />
       <Problem />
       <Solution />
+      <HowItWorks />
       <Details />
       <UseCases />
       <Pricing />
@@ -32,6 +35,7 @@ function LandingPage() {
       <Safety />
       <Faq />
       <WaitlistForm />
+      <StickyCta />
     </>
   );
 }

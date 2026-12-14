@@ -8,7 +8,7 @@ export const Route = createFileRoute("/$lang/legal")({
     if (!isLocale(params.lang)) return {};
     const t = getDictionary(params.lang);
     return buildHead(params.lang, "/legal", {
-      title: `${t.legalPages.legal.title} — NOMAD`,
+      title: `${t.legalPages.legal.title} — Hip NOMAD`,
       description: t.legalPages.legal.body.slice(0, 155),
     });
   },

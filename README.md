@@ -1,8 +1,8 @@
-# NOMAD — Pre-Launch Website
+# Hip NOMAD — Pre-Launch Website
 
 ## 📋 Project Description
 
-Multilingual (EN / ES / SR) pre-launch landing page with a waitlist for **NOMAD**, a premium soft
+Multilingual (EN / ES / SR) pre-launch landing page with a waitlist for **Hip NOMAD**, a premium soft
 hip sling carrier for parents of children aged 1–4, sold online in the EU. Spain and Serbia are the
 first markets.
 

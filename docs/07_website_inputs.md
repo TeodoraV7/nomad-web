@@ -1,0 +1,100 @@
+# 07 — Website inputs
+
+Phase 2 of the validation (website + waitlist) is built on the survey results in
+[`04_findings.md`](https://github.com/TeodoraV7/hip-sling-market-analysis/blob/main/docs/04_findings.md)
+(analysis repo). This document records which findings feed the website copy, layout and design.
+
+> Source: survey closed Nov 2026, n = 99 (child age 1–4). Segment results are
+> **exploratory**: segments overlap and were not pre-registered. They are used here
+> as hypotheses for phase 2, not as proof. None of these numbers appear on the site.
+
+---
+
+## 1. Starting point: the kill gate
+
+| Metric                 | Result  | Threshold | Status                       |
+| ---------------------- | ------- | --------- | ---------------------------- |
+| QIR (primary)          | 7%      | ≥ 10%     | **Kill criterion triggered** |
+| Launch opt-in          | 63.6%   | —         | Strong interest              |
+| Willing to pay €50+    | 57.6%   | —         | Majority                     |
+| Willing to pay €80–110 | 8 of 99 | —         | **Binding constraint**       |
+
+The QIR attrition table shows the gate fails on **price**, not on interest: most
+interested respondents sit in the €50–80 band, below the €79 entry price.
+
+**Decision logged:** phase 2 continues as an explicit follow-up test, not as a
+reversal of the kill result. The question for phase 2 is whether positioning and
+entry price can lift qualified intent in real behaviour (waitlist sign-ups,
+later pre-orders). The go threshold for the pre-order campaign is set by the
+break-even point once manufacturer quotes are in.
+
+---
+
+## 2. Findings → design decisions
+
+### Who to target (segment map)
+
+| Finding (exploratory)                                                               | Website implication                                                                                |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Parents spending 2–3 h outdoors daily: 84% opt-in, 73% WTP €50+ (strongest segment) | Core audience. Imagery and copy show **everyday outdoor life**: city walks, errands, outdoor time. |
+| Parents aged 31–35 and parents of two sit in the same high zone                     | Copy tone for experienced, busy parents: short, practical, no fluff.                               |
+| Travelling families: 75% WTP €50+, but not more interested                          | **Premium niche**, not the launch message. Travel moves to the last use case.                      |
+| Urban parents: 74% interested, only 54% WTP €50+                                    | Most interested but price-sensitive → price shown early, with what it includes.                    |
+| Parents of 3–4-year-olds: lowest WTP (41%)                                          | Copy and imagery centre on toddlers **1–2 years**.                                                 |
+
+### What to offer (importance vs satisfaction, carrier users, n = 63)
+
+| Attribute      | Importance | Satisfaction | Gap      | Website implication                                             |
+| -------------- | ---------- | ------------ | -------- | --------------------------------------------------------------- |
+| Ease of use    | 4.67       | 4.11         | **0.56** | **Lead value proposition**: quick on/off, one-handed adjustment |
+| Parent comfort | 4.49       | 4.16         | 0.33     | Second message: padded shoulder strap                           |
+| Child comfort  | 4.70       | 4.33         | 0.37     | Third message: deep, secure seat                                |
+| Material       | 4.51       | 4.43         | 0.08     | Trust detail (OEKO-TEX), not a headline                         |
+| Compactness    | 3.92       | 4.10         | —        | Lowest importance → **demoted** from the hero                   |
+
+**Order of benefits on the page:** ease of use → parent comfort → child comfort →
+materials/safety → compactness.
+
+### Competitive context
+
+Reference list prices: Ergobaby Upsie €59.90, Wildride €79, Tushbaby Liftoff ~USD 92,
+Mabe toddler sling. The shoulder-ergonomics claim is already used by Upsie and
+Tushbaby, so **ease of use** is the clearer gap to own.
+
+---
+
+## 3. Page structure
+
+Goal: the target parent recognises themselves and sees the core benefit in the first
+screen, with a call to action visible at every step of the scroll.
+
+As built in December 2026:
+
+| #   | Section                                | Change                                                                                                                                                                                                                  | Driven by                             |
+| --- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 1   | Hero                                   | Unchanged: it is the control for the hero A/B test. Its photo and chips changed earlier (PR #4, 2026-12-11; "Packs small" removed from the chips); the brand name in its subheadline changed to Hip NOMAD on 2026-12-14 | —                                     |
+| 2   | Problem                                | Title "Toddlers want up and down all day."; three short cards (up and down all day, the arm takes the strain, full carriers take too long)                                                                              | Segment map (busy parents)            |
+| 3   | Hip NOMAD steps in                     | Benefit cards ordered by importance–satisfaction gap; ease of use leads (largest card), compactness last (smallest card)                                                                                                | Importance vs satisfaction            |
+| 4   | How it works (new)                     | Three steps + CTA                                                                                                                                                                                                       | Ease of use, made concrete            |
+| 5   | The details                            | Prototype photo cards: markings and adjustment first, then padding, then the seat                                                                                                                                       | Ease of use, parent comfort           |
+| 6   | Everyday moments (was "Where it goes") | City walks → Outdoor time → Café & errands → Trips last. Text cards; no photos until final product photos exist                                                                                                         | Segment map                           |
+| 7   | Pricing                                | From €79, one line on what sets the final price, no launch-price promise, CTA                                                                                                                                           | Price sensitivity; clean price signal |
+| 8   | Accessories                            | Kept: the vote measures accessory demand                                                                                                                                                                                | Attach-rate model                     |
+| 9   | Safety & standards                     | Unchanged                                                                                                                                                                                                               | Regulatory status                     |
+| 10  | FAQ                                    | Age/weight (10–20 kg) and put-on time first, then price, launch, countries, data                                                                                                                                        | Purchase questions                    |
+| 11  | Waitlist                               | New title and microcopy, no launch-price promise; fields unchanged                                                                                                                                                      | —                                     |
+| —   | Sticky mobile CTA (new)                | Phones (< 768 px): appears after the hero, hides while the waitlist is on screen or has been passed, and while the cookie banner is open                                                                                | Mobile-first traffic                  |
+
+Price is held at **€79** in phase 2 until a price test is run.
+
+The measurement changes that come with this structure (new `section_view`, `cta_location` and
+`faq_open` values) are recorded in [`00_data_architecture.md`](00_data_architecture.md) §5.
+
+---
+
+## 4. A/B testing
+
+The hero A/B test and the later entry-price test are specified in a separate branch,
+after the page structure above is merged. The test design will be added to this
+document there, before any traffic is sent. Until then the test is off
+(`HERO_EXPERIMENT_ENABLED = false`) and every visitor sees hero variant `a`.
