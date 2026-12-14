@@ -23,6 +23,11 @@
   "observability": {
     "enabled": true,
   },
+  // Not public until launch: no workers.dev address and no per-version preview URLs, so a deploy
+  // from main (including Lovable's commits) never opens a public URL. At launch, hipnomad.com is
+  // attached in the dashboard and becomes the only public address.
+  "workers_dev": false,
+  "preview_urls": false,
   // Public values, the same as in .env. With nodejs_compat they are also exposed as process.env.
   // SUPABASE_SERVICE_ROLE_KEY is a secret: set it in the Cloudflare dashboard (Settings >
   // Variables and Secrets) or with `wrangler secret put`, and locally in .dev.vars. Never here.
