@@ -1,6 +1,6 @@
 # Website Data Architecture
 
-What data the NOMAD website produces, where it lives, how it is protected, and how it is meant to
+What data the Hip NOMAD website produces, where it lives, how it is protected, and how it is meant to
 reach the analysis warehouse. The site is one of the sources described in
 [`hip-sling-market-analysis/docs/00_data_architecture.md`](https://github.com/TeodoraV7/hip-sling-market-analysis/blob/main/docs/00_data_architecture.md),
 and follows the same conventions and privacy rules. This document is the source of truth for the
