@@ -7,3 +7,5 @@ package-lock.json
 bun.lock
 routeTree.gen.ts
 src/integrations/supabase
+AGENTS.md
+.lovable
