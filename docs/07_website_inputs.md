@@ -68,7 +68,7 @@ Tushbaby, so **ease of use** is the clearer gap to own.
 Goal: the target parent recognises themselves and sees the core benefit in the first
 screen, with a call to action visible at every step of the scroll.
 
-As built on branch `survey_copy_and_layout` (December 2026):
+As built in December 2026:
 
 | #   | Section                                | Change                                                                                                                                            | Driven by                             |
 | --- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |

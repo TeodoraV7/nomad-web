@@ -166,16 +166,17 @@ set. A honeypot submission returns success without storing anything, so `waitlis
 slightly overcount real signups. Supabase is the authoritative count.
 
 `details` (the product details section with four detail photos) was added on 2026-12-11.
-On branch `survey_copy_and_layout` (page structure from the survey,
-[`07_website_inputs.md`](07_website_inputs.md)) these values are new: `section_view`
-`how_it_works` (new "How it works" section), `cta_location` `how_it_works` (its CTA) and
-`sticky_mobile` (the CTA bar shown on phones below 768 px after the hero), and `faq_open`
-`put_on` (new question "How fast is it to put on?"). The FAQ order changed (age first), and
-the use-case section is now titled "Everyday moments" but still sends `use_cases`. The
-`cta_text` of the pricing CTA changed from "Reserve my spot" to "Join the waitlist".
 `use_cases` is still the use-case section, now as text cards without photos. Since the same day,
 a section taller than the screen counts as viewed once it fills half the screen; before, tall
 sections (`solution`, `details`) never fired on phones.
+
+The survey-based page structure (December 2026, [`07_website_inputs.md`](07_website_inputs.md))
+added these values: `section_view` `how_it_works` (new "How it works" section), `cta_location`
+`how_it_works` (its CTA) and `sticky_mobile` (the CTA bar shown on phones below 768 px after the
+hero), and `faq_open` `put_on` (new question "How fast is it to put on?"). The FAQ order changed
+(age first), and the use-case section is now titled "Everyday moments" but still sends
+`use_cases`. The `cta_text` of the pricing CTA changed from "Reserve my spot" to "Join the
+waitlist".
 
 ---
 
