@@ -7,7 +7,12 @@ import { useLanding } from "./LandingContext";
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("text-lg font-extrabold tracking-[-0.02em] min-[400px]:text-xl sm:text-2xl", className)}>
+    <span
+      className={cn(
+        "text-lg font-extrabold tracking-[-0.02em] min-[400px]:text-xl sm:text-2xl",
+        className,
+      )}
+    >
       Hip NOMAD
     </span>
   );

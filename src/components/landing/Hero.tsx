@@ -10,7 +10,12 @@ export function Hero() {
   const copy = t.hero.variants[heroVariant];
 
   return (
-    <section ref={ref} id="hero" className="relative overflow-hidden bg-background grain" data-variant={heroVariant}>
+    <section
+      ref={ref}
+      id="hero"
+      className="relative overflow-hidden bg-background grain"
+      data-variant={heroVariant}
+    >
       <div className="container-nomad grid gap-10 pb-16 pt-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-12 lg:pb-24 lg:pt-16">
         <div className="animate-fade-up">
           <p className="eyebrow mb-5">{t.hero.eyebrow}</p>
@@ -20,7 +25,13 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <CtaLink location="hero" label={t.hero.cta} size="lg" />
-            <CtaLink location="hero" label={t.hero.secondary} variant="secondary" size="lg" href="#problem" />
+            <CtaLink
+              location="hero"
+              label={t.hero.secondary}
+              variant="secondary"
+              size="lg"
+              href="#problem"
+            />
           </div>
           <p className="mt-6 inline-flex items-center rounded-full bg-sunrise px-5 py-2 text-xl font-extrabold tracking-[-0.01em] text-foreground">
             {t.hero.price}

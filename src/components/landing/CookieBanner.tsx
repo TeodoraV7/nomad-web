@@ -95,18 +95,34 @@ export function CookieBanner() {
         )}
 
         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-          <button type="button" onClick={() => choose(true, true)} className={`${btn} bg-copper text-white hover:bg-terracotta`}>
+          <button
+            type="button"
+            onClick={() => choose(true, true)}
+            className={`${btn} bg-copper text-white hover:bg-terracotta`}
+          >
             {t.cookie.acceptAll}
           </button>
-          <button type="button" onClick={() => choose(false, false)} className={`${btn} border-[1.5px] border-ink hover:bg-vanilla`}>
+          <button
+            type="button"
+            onClick={() => choose(false, false)}
+            className={`${btn} border-[1.5px] border-ink hover:bg-vanilla`}
+          >
             {t.cookie.rejectAll}
           </button>
           {customize ? (
-            <button type="button" onClick={() => choose(analytics, marketing)} className={`${btn} border-[1.5px] border-ink hover:bg-vanilla`}>
+            <button
+              type="button"
+              onClick={() => choose(analytics, marketing)}
+              className={`${btn} border-[1.5px] border-ink hover:bg-vanilla`}
+            >
               {t.cookie.save}
             </button>
           ) : (
-            <button type="button" onClick={() => setCustomize(true)} className={`${btn} text-muted-foreground hover:text-foreground`}>
+            <button
+              type="button"
+              onClick={() => setCustomize(true)}
+              className={`${btn} text-muted-foreground hover:text-foreground`}
+            >
               {t.cookie.customize}
             </button>
           )}

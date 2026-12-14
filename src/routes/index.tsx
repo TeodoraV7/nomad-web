@@ -15,7 +15,12 @@ export const Route = createFileRoute("/")({
     } else {
       locale = await detectLocaleFromRequest();
     }
-    throw redirect({ to: "/$lang", params: { lang: locale }, search: location.search, replace: true });
+    throw redirect({
+      to: "/$lang",
+      params: { lang: locale },
+      search: location.search,
+      replace: true,
+    });
   },
   component: () => null,
 });

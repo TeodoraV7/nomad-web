@@ -27,8 +27,7 @@ export const waitlistInputSchema = z.object({
 export type WaitlistInput = z.input<typeof waitlistInputSchema>;
 
 export type WaitlistResult =
-  | { ok: true }
-  | { ok: false; error: "duplicate" | "invalid" | "server" };
+  { ok: true } | { ok: false; error: "duplicate" | "invalid" | "server" };
 
 export const joinWaitlist = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => waitlistInputSchema.parse(data))

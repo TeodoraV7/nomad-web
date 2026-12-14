@@ -20,7 +20,9 @@ import { joinWaitlist } from "@/lib/waitlist.functions";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
 
-type FieldErrors = Partial<Record<"email" | "country" | "childAge" | "mainUse" | "consent", string>>;
+type FieldErrors = Partial<
+  Record<"email" | "country" | "childAge" | "mainUse" | "consent", string>
+>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -31,9 +33,12 @@ const labelClass = "mb-1.5 block text-sm font-semibold";
 function useCountryNames(locale: string) {
   return useMemo(() => {
     try {
-      const dn = new Intl.DisplayNames([LOCALE_TAGS[locale as keyof typeof LOCALE_TAGS] ?? locale], {
-        type: "region",
-      });
+      const dn = new Intl.DisplayNames(
+        [LOCALE_TAGS[locale as keyof typeof LOCALE_TAGS] ?? locale],
+        {
+          type: "region",
+        },
+      );
       return (code: string) => dn.of(code) ?? code;
     } catch {
       return (code: string) => code;
@@ -115,7 +120,9 @@ export function WaitlistForm() {
         setStatus("success");
       } else {
         track("waitlist_error", { error_type: result.error });
-        setFormError(result.error === "duplicate" ? t.waitlist.errors.duplicate : t.waitlist.errors.generic);
+        setFormError(
+          result.error === "duplicate" ? t.waitlist.errors.duplicate : t.waitlist.errors.generic,
+        );
         setStatus("idle");
       }
     } catch {
@@ -125,7 +132,8 @@ export function WaitlistForm() {
     }
   };
 
-  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/${locale}` : `/${locale}`;
+  const shareUrl =
+    typeof window !== "undefined" ? `${window.location.origin}/${locale}` : `/${locale}`;
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${t.waitlist.success.shareText} ${shareUrl}`)}`;
 
   const copyLink = async () => {
@@ -140,25 +148,31 @@ export function WaitlistForm() {
   };
 
   return (
-    <section ref={ref} id="waitlist" className="bg-blush text-foreground grain scroll-mt-20 [--eyebrow-color:var(--ink)]">
+    <section
+      ref={ref}
+      id="waitlist"
+      className="bg-blush text-foreground grain scroll-mt-20 [--eyebrow-color:var(--ink)]"
+    >
       <div className="container-nomad grid gap-10 py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:py-28">
         <div>
           <p className="eyebrow mb-4">{t.waitlist.eyebrow}</p>
           <h2 className="display-lg text-foreground">{t.waitlist.title}</h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{t.waitlist.text}</p>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+            {t.waitlist.text}
+          </p>
         </div>
 
         <div className="rounded-lg bg-card p-6 text-card-foreground shadow-lift sm:p-8">
           {status === "success" ? (
             <div role="status" aria-live="polite" className="animate-fade-up">
-               <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sage-deep text-white">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sage-deep text-white">
                 <Check className="h-6 w-6" aria-hidden />
               </span>
-               <h3 className="mt-5 text-4xl">
-                {t.waitlist.success.title}
-              </h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{t.waitlist.success.text}</p>
-               <p className="mt-8 text-sm font-semibold text-muted-foreground">
+              <h3 className="mt-5 text-4xl">{t.waitlist.success.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                {t.waitlist.success.text}
+              </p>
+              <p className="mt-8 text-sm font-semibold text-muted-foreground">
                 {t.waitlist.success.share}
               </p>
               <div className="mt-3 flex flex-col gap-3 sm:flex-row">
@@ -167,7 +181,7 @@ export function WaitlistForm() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => track("share_click", { channel: "whatsapp" })}
-                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-copper px-6 font-bold text-white transition hover:bg-terracotta"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-copper px-6 font-bold text-white transition hover:bg-terracotta"
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden />
                   {t.waitlist.success.whatsapp}
@@ -175,9 +189,13 @@ export function WaitlistForm() {
                 <button
                   type="button"
                   onClick={copyLink}
-                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-6 font-bold transition hover:bg-sand"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-6 font-bold transition hover:bg-sand"
                 >
-                  {copied ? <Check className="h-5 w-5" aria-hidden /> : <Copy className="h-5 w-5" aria-hidden />}
+                  {copied ? (
+                    <Check className="h-5 w-5" aria-hidden />
+                  ) : (
+                    <Copy className="h-5 w-5" aria-hidden />
+                  )}
                   {copied ? t.waitlist.success.copied : t.waitlist.success.copy}
                 </button>
               </div>
@@ -327,7 +345,10 @@ export function WaitlistForm() {
               </div>
 
               {/* Honeypot — hidden from humans, tempting for bots */}
-              <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+              <div
+                className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+                aria-hidden="true"
+              >
                 <label htmlFor="wl-website">{t.waitlist.fields.website}</label>
                 <input
                   id="wl-website"

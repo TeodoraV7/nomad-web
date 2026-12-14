@@ -23,7 +23,15 @@ import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
 
-function SectionHeading({ eyebrow, title, className }: { eyebrow: string; title: string; className?: string }) {
+function SectionHeading({
+  eyebrow,
+  title,
+  className,
+}: {
+  eyebrow: string;
+  title: string;
+  className?: string;
+}) {
   return (
     <div className={className}>
       <p className="eyebrow mb-4">{eyebrow}</p>
@@ -39,7 +47,11 @@ export function Problem() {
   const { t } = useLanding();
   const ref = useSectionView<HTMLElement>("problem");
   return (
-    <section ref={ref} id="problem" className="bg-blush text-foreground grain [--eyebrow-color:var(--ink)]">
+    <section
+      ref={ref}
+      id="problem"
+      className="bg-blush text-foreground grain [--eyebrow-color:var(--ink)]"
+    >
       <div className="container-nomad py-20 lg:py-28">
         <p className="eyebrow mb-4">{t.problem.eyebrow}</p>
         <h2 className="display-lg max-w-4xl text-balance text-foreground">{t.problem.title}</h2>
@@ -81,7 +93,9 @@ export function Solution() {
       <div className="container-nomad grid gap-12 py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-20 lg:py-28">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow={t.solution.eyebrow} title={t.solution.title} />
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{t.solution.intro}</p>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+            {t.solution.intro}
+          </p>
         </div>
         <ul className="grid gap-4 sm:grid-cols-6">
           {t.solution.features.map((f, i) => {
@@ -306,7 +320,11 @@ export function Safety() {
   const { t } = useLanding();
   const ref = useSectionView<HTMLElement>("safety");
   return (
-    <section ref={ref} id="safety" className="bg-mint text-foreground grain [--eyebrow-color:var(--ink)]">
+    <section
+      ref={ref}
+      id="safety"
+      className="bg-mint text-foreground grain [--eyebrow-color:var(--ink)]"
+    >
       <div className="container-nomad py-20 lg:py-28">
         <p className="eyebrow mb-4">{t.safety.eyebrow}</p>
         <h2 className="display-lg text-foreground">{t.safety.title}</h2>
@@ -319,7 +337,9 @@ export function Safety() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t.safety.disclaimer}</p>
+        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {t.safety.disclaimer}
+        </p>
       </div>
     </section>
   );
