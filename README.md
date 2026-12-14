@@ -20,15 +20,15 @@ The site is a **first version**: every area is still in progress and the design 
 | Area                  | Description                                                                                 | Status         |
 | --------------------- | ------------------------------------------------------------------------------------------- | -------------- |
 | Landing page          | Single page in EN / ES / SR, language detection, SEO with hreflang                          | 🟡 In Progress |
-| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | 🟡 In Progress |
-| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | 🟡 In Progress |
-| Hero A/B test         | Variants `a` / `b`, 50/50 split, sent with every event and signup; currently off (all `a`)  | 🟡 In Progress |
-| Consent               | Consent Mode v2 (default denied), cookie banner; waitlist consent recorded in `consent_log` | 🟡 In Progress |
-| Analytics             | `dataLayer` events are live; GTM / GA4 container not configured yet                         | 🟡 In Progress |
-| Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | 🟡 In Progress |
-| Double opt-in & email | Confirmation flow and email tool sync (Brevo)                                               | 🟡 In Progress |
-| Pre-order             | A pre-order or deposit signal; the site collects waitlist intent only                       | 🟡 In Progress |
-| Warehouse export      | Website data into BigQuery (built in the analysis repo)                                     | 🟡 In Progress |
+| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | ⚪ Not Started |
+| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | ⚪ Not Started |
+| Hero A/B test         | Variants `a` / `b`, 50/50 split, sent with every event and signup; currently off (all `a`)  | ⚪ Not Started |
+| Consent               | Consent Mode v2 (default denied), cookie banner; waitlist consent recorded in `consent_log` | ⚪ Not Started |
+| Analytics             | `dataLayer` events are live; GTM / GA4 container not configured yet                         | ⚪ Not Started |
+| Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | ⚪ Not Started |
+| Double opt-in & email | Confirmation flow and email tool sync (Brevo)                                               | ⚪ Not Started |
+| Pre-order             | A pre-order or deposit signal; the site collects waitlist intent only                       | ⚪ Not Started |
+| Warehouse export      | Website data into BigQuery (built in the analysis repo)                                     | ⚪ Not Started |
 
 **Legend:** 🟢 Done · 🟡 In Progress · ⚪ Not Started
 
