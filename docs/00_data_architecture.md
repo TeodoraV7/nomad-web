@@ -253,3 +253,4 @@ only the operational schema and the event contract.
 | Hero test readiness                                | Fix the `a` flash, check consent and use a new storage key (§6)                 |
 | Pre-order signal                                   | Not built; the site measures waitlist intent only                               |
 | Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                       |
+| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written |
