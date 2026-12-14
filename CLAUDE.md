@@ -46,6 +46,7 @@ What this means for work here:
 | Data               | Supabase (Postgres) via `@supabase/supabase-js`; writes only through an RPC with the service role key |
 | Analytics          | `window.dataLayer` + GTM (optional, `VITE_GTM_ID`), Google Consent Mode v2                            |
 | Package manager    | **bun** (`bun.lock`, `bunfig.toml`)                                                                   |
+| Hosting            | **Cloudflare Workers** (`nomad-web`, Workers Builds from GitHub) at hipnomad.com; Lovable preview     |
 
 There is no test framework.
 
@@ -58,6 +59,9 @@ bun run lint         # ESLint + Prettier (via eslint-plugin-prettier)
 bunx tsc --noEmit    # typecheck (the Vite build does NOT check types)
 bun run build        # production build
 bun run format       # prettier --write .
+bun run build:cloudflare  # production build for hipnomad.com (sets VITE_SITE_URL)
+bunx wrangler dev    # run the built Worker locally (after a build; secrets from .dev.vars)
+bun run deploy       # build:cloudflare + wrangler deploy (normally Workers Builds does this)
 ```
 
 Before anything is merged into `main`: `bun run lint`, `bunx tsc --noEmit` and `bun run build`
@@ -93,6 +97,8 @@ supabase/
   config.toml              project_id
   migrations/              SQL migrations (see Supabase workflow)
 docs/                      data architecture, original build spec
+wrangler.jsonc             Cloudflare Worker config (see Deployment)
+.dev.vars.example          template for the gitignored .dev.vars (local Worker secrets)
 ```
 
 ## Code conventions
@@ -181,9 +187,31 @@ docs/                      data architecture, original build spec
   - `.env` (committed): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` and their
     `VITE_` variants. The publishable key is public by design.
   - `SUPABASE_SERVICE_ROLE_KEY`: **server only, never in the repo.** `joinWaitlist` fails without
-    it. Set it as a secret in Lovable / the host, and locally in `.env.local` (ignored via `*.local`).
+    it. Set it as a secret in Lovable and in Cloudflare (Worker settings, Variables and Secrets).
+    Locally: `.env.local` for `bun run dev`, `.dev.vars` for `wrangler dev` (both gitignored).
   - Optional: `VITE_GTM_ID` (empty = GTM not loaded, `dataLayer` still works) and `VITE_SITE_URL`
-    (absolute canonical / OG URLs).
+    (absolute canonical / OG URLs). Both are inlined at build time. `build:cloudflare` sets
+    `VITE_SITE_URL=https://hipnomad.com`; the plain `build` leaves it empty.
+
+## Deployment (Cloudflare Workers)
+
+- Production is the Worker `nomad-web`, built and deployed by **Workers Builds** from GitHub
+  (`main`), custom domain **hipnomad.com**. Lovable keeps its own preview and hosting.
+- Build command `bun run build:cloudflare`, deploy command `npx wrangler deploy`. Nitro (in the
+  Lovable config) builds `.output/server/index.mjs` + `.output/public`, merges `wrangler.jsonc`
+  into `.output/server/wrangler.json` and writes `.wrangler/deploy/config.json`, which redirects
+  Wrangler to that generated file. Nitro always sets `main` and `assets` itself, so its "overridden"
+  warnings for those two keys are expected.
+- Do **not** add `@cloudflare/vite-plugin` or any plugin the Lovable config already includes.
+- `wrangler.jsonc` holds only public values (`vars`: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`).
+  With `nodejs_compat`, vars and secrets are also available as `process.env`, which is what
+  `client.server.ts` reads. The service role key is a dashboard secret.
+- Lovable's build reads `wrangler.jsonc` too, so keep routes, custom domains and secrets out of it.
+  The custom domain is attached in the Cloudflare dashboard; `wrangler deploy` leaves domains it
+  is not told about alone.
+- Local check of the production Worker: `bun run build:cloudflare`, put the key in `.dev.vars`
+  (copy `.dev.vars.example`), then `bunx wrangler dev` (http://localhost:8787). With `.dev.vars`
+  present, Wrangler does not read `.env`. Remove the test signup from Supabase afterwards.
 
 ### Schema and event contract
 
@@ -221,17 +249,20 @@ docs/                      data architecture, original build spec
 7. **Never commit secrets**: service role key, `.env.local`, tokens. `.env` may hold only public
    (publishable) values.
 8. **Lockfile**: `package.json` and `bun.lock` change together. Never create `package-lock.json`.
-   Do not add entries to `minimumReleaseAgeExcludes` (`bunfig.toml`) without asking.
+   Do not add entries to `minimumReleaseAgeExcludes` (`bunfig.toml`) without asking. Every entry
+   must resolve from `registry.npmjs.org`: Lovable sometimes writes tarball URLs from its private
+   cache (`europe-west4-npm.pkg.dev/lovable-core-prod/...`), which builds outside Lovable
+   (Cloudflare) cannot rely on. Point them back to npmjs; the integrity hash stays the same.
 9. **Do not commit hand edits to generated files** (`routeTree.gen.ts`,
    `src/integrations/supabase/*` except a regenerated `types.ts`).
 
 ## Product and copy rules
 
 - The brand name is **Hip NOMAD** (renamed from "NOMAD" on 2026-12-14) in all copy, titles,
-  metadata, share images and docs. Technical identifiers keep their names: the repo `nomad-web`,
-  the `nomad_*` browser storage keys (renaming them would reset stored choices), the
-  `container-nomad` class and the Supabase schema. Applied migrations and Lovable's
-  `.lovable/plan.md` are records and still say "NOMAD".
+  metadata, share images and docs. Technical identifiers keep their names: the repo and the
+  Cloudflare Worker `nomad-web`, the `nomad_*` browser storage keys (renaming them would reset
+  stored choices), the `container-nomad` class and the Supabase schema. Applied migrations and
+  Lovable's `.lovable/plan.md` are records and still say "NOMAD".
 - The product is a **"hip sling carrier"** / **"carrier"**, **never a "baby carrier"**.
 - Category (from the analysis repo's taxonomy): **hip sling / carry assist**. Single shoulder
   strap, deep fabric seat, unstructured, packs flat. It is an assisted carry: one arm stays around

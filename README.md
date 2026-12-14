@@ -38,7 +38,9 @@ The site is a **first version**: every area is still in progress and the design 
 - **UI:** Tailwind CSS v4, shadcn/ui, lucide icons
 - **Database:** Supabase (Postgres), own project, RLS on every table
 - **Analytics:** `dataLayer` → Google Tag Manager → GA4 (Consent Mode v2)
-- **Editing & hosting:** [Lovable](https://lovable.dev/projects/411dd03c-1504-4249-bcdc-9e8da7a16f4f), synced with this repository
+- **Editing & preview:** [Lovable](https://lovable.dev/projects/411dd03c-1504-4249-bcdc-9e8da7a16f4f), synced with this repository
+- **Hosting:** Cloudflare Workers (`nomad-web`), deployed from GitHub by Workers Builds, at
+  [hipnomad.com](https://hipnomad.com)
 - **Package manager:** bun
 
 ## 🚀 Development
@@ -63,6 +65,15 @@ bun run build
 Environment: `.env` holds the public Supabase URL and publishable key. The server also needs
 `SUPABASE_SERVICE_ROLE_KEY`, which is a secret and is never committed. Optional: `VITE_GTM_ID`,
 `VITE_SITE_URL`.
+
+Deployment: Cloudflare Workers Builds runs `bun run build:cloudflare` and `npx wrangler deploy`
+(config in [`wrangler.jsonc`](wrangler.jsonc)). To run the production Worker locally, copy
+`.dev.vars.example` to `.dev.vars`, add the service role key, then:
+
+```bash
+bun run build:cloudflare
+bunx wrangler dev
+```
 
 Branch, commit and database workflow rules are in [`CLAUDE.md`](CLAUDE.md).
 

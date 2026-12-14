@@ -1,0 +1,33 @@
+// Cloudflare Workers config for the production site (hipnomad.com), deployed by Workers Builds.
+//
+// `bun run build:cloudflare` (Nitro, cloudflare-module preset) reads this file and writes the
+// config Wrangler actually deploys: .output/server/wrangler.json, plus the redirect
+// .wrangler/deploy/config.json. Nitro always sets `main` and `assets` to its own output, so the
+// values below match it and are kept for reference.
+//
+// Lovable's build reads this file too. Keep it to settings that are safe there: no routes or
+// custom domains (hipnomad.com is attached in the Cloudflare dashboard) and no secrets.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nomad-web",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS",
+  },
+  // Nitro already bundles and splits the server into ES modules; upload them as they are.
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.mjs", "**/*.js"] }],
+  "observability": {
+    "enabled": true,
+  },
+  // Public values, the same as in .env. With nodejs_compat they are also exposed as process.env.
+  // SUPABASE_SERVICE_ROLE_KEY is a secret: set it in the Cloudflare dashboard (Settings >
+  // Variables and Secrets) or with `wrangler secret put`, and locally in .dev.vars. Never here.
+  "vars": {
+    "SUPABASE_URL": "https://wyftrjinrgkpmdlmyjay.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5ZnRyamlucmdrcG1kbG15amF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2MTg4MjksImV4cCI6MjEwNjE5NDgyOX0.HIXSCijWzRl2reOo2W2up-2UvrSCTTpNDh_3jjQStWI",
+  },
+}
