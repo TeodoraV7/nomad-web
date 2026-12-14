@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* NOMAD design system — warm vanilla and sand, sage brand colour, copper calls to action. */
+/* Hip NOMAD design system — warm vanilla and sand, sage brand colour, copper calls to action. */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);

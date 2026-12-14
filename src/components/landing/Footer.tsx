@@ -32,7 +32,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="container-nomad border-t border-ink/20 py-5 text-xs text-foreground">
-        © {new Date().getFullYear()} NOMAD. {t.footer.rights}
+        © {new Date().getFullYear()} Hip NOMAD. {t.footer.rights}
       </div>
     </footer>
   );

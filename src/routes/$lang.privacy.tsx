@@ -8,7 +8,7 @@ export const Route = createFileRoute("/$lang/privacy")({
     if (!isLocale(params.lang)) return {};
     const t = getDictionary(params.lang);
     return buildHead(params.lang, "/privacy", {
-      title: `${t.legalPages.privacy.title} — NOMAD`,
+      title: `${t.legalPages.privacy.title} — Hip NOMAD`,
       description: t.legalPages.privacy.body.slice(0, 155),
     });
   },

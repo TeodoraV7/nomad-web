@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "NOMAD — Nosiljka za kuk (hip sling) za roditelje u pokretu",
+    "title": "Hip NOMAD — Nosiljka za kuk (hip sling) za roditelje u pokretu",
     "description": "Premium nosiljka za kuk (hip sling) za decu od 1 do 4 godine. Bolja podrška ramenu, kompaktna i brza za stavljanje. Od 79 €.",
-    "ogTitle": "NOMAD hip sling — sloboda kretanja sa mališanom",
+    "ogTitle": "Hip NOMAD nosiljka za kuk: sloboda kretanja sa mališanom",
     "ogDescription": "Grad, planina, putovanja. Meka nosiljka za kuk za roditelje u pokretu. Lista čekanja je otvorena — od 79 €."
   },
   "nav": {
@@ -22,7 +22,7 @@
     "variants": {
       "a": {
         "headline": "Ponesi ih. Nastavi dalje.",
-        "subheadline": "NOMAD je meka nosiljka za kuk (hip sling) za mališane koji hoće gore, dole, pa opet gore. Široka podstavljena naramenica prijatnije raspoređuje težinu, dok duboki džep od tkanine drži dete blizu tvog kuka."
+        "subheadline": "Hip NOMAD je meka nosiljka za kuk (hip sling) za mališane koji hoće gore, dole, pa opet gore. Široka podstavljena naramenica prijatnije raspoređuje težinu, dok duboki džep od tkanine drži dete blizu tvog kuka."
       },
       "b": {
         "headline": "Napravljena za godine „uzmi me“.",
@@ -32,7 +32,7 @@
     "price": "Od 79 €",
     "cta": "Prijavi se na listu",
     "secondary": "Saznaj više",
-    "imageAlt": "Mama, okrenuta leđima, šeta sunčanom gradskom ulicom i nosi dete na kuku u NOMAD nosiljci boje žalfije sa podstavljenom naramenicom",
+    "imageAlt": "Mama, okrenuta leđima, šeta sunčanom gradskom ulicom i nosi dete na kuku u Hip NOMAD nosiljci boje žalfije sa podstavljenom naramenicom",
     "badges": [
       "Podstavljena naramenica",
       "Brzo stavljanje"
@@ -57,9 +57,9 @@
     ]
   },
   "solution": {
-    "eyebrow": "Tu uskače NOMAD",
+    "eyebrow": "Tu uskače Hip NOMAD",
     "title": "Meka podrška za dete. Bolja ravnoteža za tebe.",
-    "intro": "NOMAD je meka nosiljka za kuk (hip sling) koja se nosi dijagonalno preko jednog ramena. Duboki džep od tkanine pridržava dete na tvom kuku, a naramenica, podstavljena celom dužinom i podesiva, udobnije raspoređuje težinu.",
+    "intro": "Hip NOMAD je meka nosiljka za kuk (hip sling) koja se nosi dijagonalno preko jednog ramena. Duboki džep od tkanine pridržava dete na tvom kuku, a naramenica, podstavljena celom dužinom i podesiva, udobnije raspoređuje težinu.",
     "features": [
       {
         "title": "Stavljaš je za par sekundi",
@@ -109,22 +109,22 @@
       "strap_markings": {
         "title": "Postepeno podešavanje, svaki put",
         "text": "Ugrađene oznake u centimetrima na podstavljenoj naramenici.",
-        "alt": "Krupni plan podstavljene NOMAD naramenice boje žalfije na ramenu, sa oznakama u centimetrima 50, 60 i 70"
+        "alt": "Krupni plan podstavljene Hip NOMAD naramenice boje žalfije na ramenu, sa oznakama u centimetrima 50, 60 i 70"
       },
       "adjust_in_use": {
         "title": "Brzo i lako podešavanje",
         "text": "Olabavi ili zategni jednim pomeranjem klizača.",
-        "alt": "Roditelj podešava NOMAD naramenicu na crnom klizaču dok nosi dete u nosiljci"
+        "alt": "Roditelj podešava Hip NOMAD naramenicu na crnom klizaču dok nosi dete u nosiljci"
       },
       "flat_lay": {
         "title": "Udobnost uz podstavu",
         "text": "Naramenica podstavljena celom dužinom, za udobnost tokom celog dana.",
-        "alt": "Cela NOMAD nosiljka boje žalfije položena na podlogu: podstavljena naramenica sa oznakama u centimetrima, klizač i duboko platneno sedište"
+        "alt": "Cela Hip NOMAD nosiljka boje žalfije položena na podlogu: podstavljena naramenica sa oznakama u centimetrima, klizač i duboko platneno sedište"
       },
       "seat_detail": {
         "title": "Duboko sedište u obliku polumeseca",
         "text": "Sigurno i ergonomsko držanje za dete koje raste.",
-        "alt": "Krupni plan dubokog platnenog sedišta u obliku polumeseca na NOMAD nosiljci boje žalfije"
+        "alt": "Krupni plan dubokog platnenog sedišta u obliku polumeseca na Hip NOMAD nosiljci boje žalfije"
       }
     }
   },
@@ -161,7 +161,7 @@
     "eyebrow": "Dodaci",
     "badge": "Uskoro",
     "title": "Ti biraš šta stiže sledeće.",
-    "text": "Dizajniramo malu liniju dodataka uz NOMAD. Tvoje mišljenje odlučuje koji pravimo prvi — izaberi ga kad se prijaviš na listu čekanja.",
+    "text": "Dizajniramo malu liniju dodataka uz Hip NOMAD. Tvoje mišljenje odlučuje koji pravimo prvi — izaberi ga kad se prijaviš na listu čekanja.",
     "items": [
       {
         "key": "backpack",
@@ -176,12 +176,12 @@
       {
         "key": "strap_pouch",
         "title": "Torbica za naramenicu",
-        "text": "Mala torbica koja se navlači na NOMAD naramenicu, da telefon, ključevi i maramice budu uvek pri ruci."
+        "text": "Mala torbica koja se navlači na Hip NOMAD naramenicu, da telefon, ključevi i maramice budu uvek pri ruci."
       },
       {
         "key": "toddler_hat",
         "title": "Kapa za mališane",
-        "text": "Mekana kapa za sunčane dane i prohladne šetnje, u NOMAD bojama."
+        "text": "Mekana kapa za sunčane dane i prohladne šetnje, u Hip NOMAD bojama."
       }
     ],
     "cta": "Prijavi se i glasaj"
@@ -192,14 +192,14 @@
     "items": [
       {
         "title": "EN 13209-2",
-        "text": "NOMAD se razvija tako da ispuni evropski bezbednosni standard EN 13209-2 za meke nosiljke za decu."
+        "text": "Hip NOMAD se razvija tako da ispuni evropski bezbednosni standard EN 13209-2 za meke nosiljke za decu."
       },
       {
         "title": "OEKO-TEX® Standard 100",
-        "text": "NOMAD se razvija sa namerom da koristi tkanine i komponente koje ispunjavaju zahteve OEKO-TEX® Standard 100 za štetne supstance."
+        "text": "Hip NOMAD se razvija sa namerom da koristi tkanine i komponente koje ispunjavaju zahteve OEKO-TEX® Standard 100 za štetne supstance."
       }
     ],
-    "disclaimer": "NOMAD je u razvoju. Sertifikaciona testiranja biće završena pre lansiranja; ne tvrdimo da smo sertifikovani dok sertifikat ne bude izdat."
+    "disclaimer": "Hip NOMAD je u razvoju. Sertifikaciona testiranja biće završena pre lansiranja; ne tvrdimo da smo sertifikovani dok sertifikat ne bude izdat."
   },
   "faq": {
     "eyebrow": "Česta pitanja",
@@ -222,7 +222,7 @@
       },
       {
         "id": "launch",
-        "q": "Kada NOMAD izlazi?",
+        "q": "Kada Hip NOMAD izlazi?",
         "a": "Cilj nam je prvo izdanje u 2027. Članovi liste čekanja saznaju prvi i dobijaju rani pristup."
       },
       {
@@ -233,13 +233,13 @@
       {
         "id": "data",
         "q": "Kako se koriste moji podaci?",
-        "a": "Tvoj imejl koristimo samo da te obavestimo o lansiranju NOMAD-a. Odgovore čuvamo radi planiranja proizvodnje i isporuke. Možeš se odjaviti ili zatražiti brisanje podataka u bilo kom trenutku — pogledaj Politiku privatnosti."
+        "a": "Tvoj imejl koristimo samo da te obavestimo o lansiranju Hip NOMAD-a. Odgovore čuvamo radi planiranja proizvodnje i isporuke. Možeš se odjaviti ili zatražiti brisanje podataka u bilo kom trenutku — pogledaj Politiku privatnosti."
       }
     ]
   },
   "waitlist": {
     "eyebrow": "Lista čekanja",
-    "title": "Budi među prvima sa NOMAD-om.",
+    "title": "Budi među prvima sa Hip NOMAD-om.",
     "text": "Rani pristup i glas o tome koji dodatak prvo pravimo.",
     "fields": {
       "email": "Imejl",
@@ -250,7 +250,7 @@
       "mainUse": "Glavna namena",
       "firstAccessory": "Koji dodatak da napravimo prvi?",
       "firstAccessoryPlaceholder": "Izaberi jedan (opciono)",
-      "consentBefore": "Slažem se da primam obaveštenja o lansiranju NOMAD-a i prihvatam ",
+      "consentBefore": "Slažem se da primam obaveštenja o lansiranju Hip NOMAD-a i prihvatam ",
       "consentLink": "Politiku privatnosti",
       "consentAfter": ".",
       "website": "Ostavi ovo polje prazno"
@@ -280,7 +280,7 @@
     },
     "submit": "Prijavi se na listu",
     "submitting": "Prijava…",
-    "microcopy": "Pisaćemo ti samo o lansiranju NOMAD-a.",
+    "microcopy": "Pisaćemo ti samo o lansiranju Hip NOMAD-a.",
     "errors": {
       "email": "Unesi ispravnu imejl adresu.",
       "country": "Izaberi zemlju.",
@@ -292,12 +292,12 @@
     },
     "success": {
       "title": "Upisan/a si.",
-      "text": "Hvala na prijavi. Pišemo ti čim NOMAD bude spreman.",
+      "text": "Hvala na prijavi. Pišemo ti čim Hip NOMAD bude spreman.",
       "share": "Podeli sa prijateljem",
       "whatsapp": "Podeli na WhatsApp-u",
       "copy": "Kopiraj link",
       "copied": "Link kopiran",
-      "shareText": "Pogledaj NOMAD — mekanu nosiljku za kuk (hip sling) za mališane i roditelje u pokretu. Prijavi se na listu:"
+      "shareText": "Pogledaj Hip NOMAD — mekanu nosiljku za kuk (hip sling) za mališane i roditelje u pokretu. Prijavi se na listu:"
     }
   },
   "footer": {
@@ -323,11 +323,11 @@
     "marketingDesc": "Omogućava nam da merimo da li naši oglasi na Instagramu i pretraživačima stižu do pravih roditelja."
   },
   "legalPages": {
-    "back": "Nazad na NOMAD",
+    "back": "Nazad na Hip NOMAD",
     "placeholder": "Ova stranica je privremena. Pun tekst biće objavljen pre lansiranja.",
     "privacy": {
       "title": "Politika privatnosti",
-      "body": "Prikupljamo imejl adresu i odgovore koje daš u formularu za listu čekanja, kao i osnovne tehničke podatke o tome kako si stigao/la na ovu stranicu (parametri kampanje i sajt sa kog dolaziš). Te podatke koristimo da te obavestimo o lansiranju NOMAD-a i da planiramo proizvodnju i isporuku. Podaci se bezbedno čuvaju u EU. U svakom trenutku možeš zatražiti pristup, ispravku ili brisanje tako što ćeš nas kontaktirati."
+      "body": "Prikupljamo imejl adresu i odgovore koje daš u formularu za listu čekanja, kao i osnovne tehničke podatke o tome kako si stigao/la na ovu stranicu (parametri kampanje i sajt sa kog dolaziš). Te podatke koristimo da te obavestimo o lansiranju Hip NOMAD-a i da planiramo proizvodnju i isporuku. Podaci se bezbedno čuvaju u EU. U svakom trenutku možeš zatražiti pristup, ispravku ili brisanje tako što ćeš nas kontaktirati."
     },
     "cookies": {
       "title": "Politika kolačića",
@@ -335,7 +335,7 @@
     },
     "legal": {
       "title": "Pravno obaveštenje",
-      "body": "NOMAD je proizvod u razvoju. Podaci o kompaniji, matični broj i adresa za kontakt biće objavljeni ovde pre lansiranja."
+      "body": "Hip NOMAD je proizvod u razvoju. Podaci o kompaniji, matični broj i adresa za kontakt biće objavljeni ovde pre lansiranja."
     }
   }
 }

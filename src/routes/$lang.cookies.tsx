@@ -8,7 +8,7 @@ export const Route = createFileRoute("/$lang/cookies")({
     if (!isLocale(params.lang)) return {};
     const t = getDictionary(params.lang);
     return buildHead(params.lang, "/cookies", {
-      title: `${t.legalPages.cookies.title} — NOMAD`,
+      title: `${t.legalPages.cookies.title} — Hip NOMAD`,
       description: t.legalPages.cookies.body.slice(0, 155),
     });
   },

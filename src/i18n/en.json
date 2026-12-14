@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "NOMAD — The hip sling carrier for parents on the move",
+    "title": "Hip NOMAD — The hip sling carrier for parents on the move",
     "description": "A premium hip sling carrier for children aged 1–4. Better shoulder support, packs small, goes on in seconds. From €79. Join the waitlist.",
-    "ogTitle": "NOMAD hip sling carrier — freedom of movement with your toddler",
+    "ogTitle": "Hip NOMAD: a hip sling carrier for freedom of movement with your toddler",
     "ogDescription": "City, trail, travel. The soft hip sling carrier built for parents who keep moving. Join the waitlist — from €79."
   },
   "nav": {
@@ -22,7 +22,7 @@
     "variants": {
       "a": {
         "headline": "Carry them. Keep moving.",
-        "subheadline": "NOMAD is a soft hip sling carrier for toddlers who want up, down and up again. A wide padded shoulder strap distributes the load more comfortably, while the deep fabric pocket keeps them close on your hip."
+        "subheadline": "Hip NOMAD is a soft hip sling carrier for toddlers who want up, down and up again. A wide padded shoulder strap distributes the load more comfortably, while the deep fabric pocket keeps them close on your hip."
       },
       "b": {
         "headline": "Made for the up-and-down years.",
@@ -32,7 +32,7 @@
     "price": "From €79",
     "cta": "Join the waitlist",
     "secondary": "Learn more",
-    "imageAlt": "Mother seen from behind walking down a sunny city street, carrying a toddler on her hip in a sage-green NOMAD hip sling with a padded strap",
+    "imageAlt": "Mother seen from behind walking down a sunny city street, carrying a toddler on her hip in a sage-green Hip NOMAD sling with a padded strap",
     "badges": [
       "Padded shoulder strap",
       "Quick on and off"
@@ -57,9 +57,9 @@
     ]
   },
   "solution": {
-    "eyebrow": "NOMAD steps in",
+    "eyebrow": "Hip NOMAD steps in",
     "title": "Soft support for their seat. Better balance for you.",
-    "intro": "NOMAD is a soft hip sling worn diagonally over one shoulder. A deep fabric pocket supports your child on your hip, while the strap, padded along its full length, adjusts to spread the load more comfortably.",
+    "intro": "Hip NOMAD is a soft hip sling worn diagonally over one shoulder. A deep fabric pocket supports your child on your hip, while the strap, padded along its full length, adjusts to spread the load more comfortably.",
     "features": [
       {
         "title": "On and off in seconds",
@@ -109,22 +109,22 @@
       "strap_markings": {
         "title": "Gradual fit, every time",
         "text": "Built-in centimetre markings on the padded strap.",
-        "alt": "Close-up of the padded sage-green NOMAD strap on a shoulder, with printed centimetre markings at 50, 60 and 70"
+        "alt": "Close-up of the padded sage-green Hip NOMAD strap on a shoulder, with printed centimetre markings at 50, 60 and 70"
       },
       "adjust_in_use": {
         "title": "Quick and easy adjustment",
         "text": "Loosen or tighten with a simple slide.",
-        "alt": "Parent adjusting the NOMAD strap at the black slider buckle while carrying a toddler in the sling"
+        "alt": "Parent adjusting the Hip NOMAD strap at the black slider buckle while carrying a toddler in the sling"
       },
       "flat_lay": {
         "title": "Padded comfort",
         "text": "A fully padded strap for all-day ease.",
-        "alt": "The whole sage-green NOMAD hip sling laid flat: padded strap with centimetre markings, slider buckle and deep fabric seat"
+        "alt": "The whole sage-green Hip NOMAD sling laid flat: padded strap with centimetre markings, slider buckle and deep fabric seat"
       },
       "seat_detail": {
         "title": "Deep half-moon seat",
         "text": "A secure, ergonomic hold for your growing child.",
-        "alt": "Close-up of the deep half-moon fabric seat of the sage-green NOMAD hip sling"
+        "alt": "Close-up of the deep half-moon fabric seat of the sage-green Hip NOMAD sling"
       }
     }
   },
@@ -161,7 +161,7 @@
     "eyebrow": "Accessories",
     "badge": "Coming soon",
     "title": "You decide what comes next.",
-    "text": "We're designing a small line of accessories to go with NOMAD. Your feedback decides which one we make first — choose it when you join the waitlist.",
+    "text": "We're designing a small line of accessories to go with Hip NOMAD. Your feedback decides which one we make first — choose it when you join the waitlist.",
     "items": [
       {
         "key": "backpack",
@@ -176,12 +176,12 @@
       {
         "key": "strap_pouch",
         "title": "Strap pouch",
-        "text": "A small pouch that slides onto the NOMAD strap, with your phone, keys and wipes within reach."
+        "text": "A small pouch that slides onto the Hip NOMAD strap, with your phone, keys and wipes within reach."
       },
       {
         "key": "toddler_hat",
         "title": "Toddler hat",
-        "text": "A soft hat for sunny days and chilly walks, in NOMAD colours."
+        "text": "A soft hat for sunny days and chilly walks, in Hip NOMAD colours."
       }
     ],
     "cta": "Join the waitlist and vote"
@@ -192,14 +192,14 @@
     "items": [
       {
         "title": "EN 13209-2",
-        "text": "NOMAD is being developed to meet the EU safety standard EN 13209-2 for soft child carriers."
+        "text": "Hip NOMAD is being developed to meet the EU safety standard EN 13209-2 for soft child carriers."
       },
       {
         "title": "OEKO-TEX® Standard 100",
-        "text": "NOMAD is being developed to use fabrics and components that meet OEKO-TEX® Standard 100 requirements for harmful substances."
+        "text": "Hip NOMAD is being developed to use fabrics and components that meet OEKO-TEX® Standard 100 requirements for harmful substances."
       }
     ],
-    "disclaimer": "NOMAD is in development. Certification testing will be completed before launch; we do not claim certification until it is issued."
+    "disclaimer": "Hip NOMAD is in development. Certification testing will be completed before launch; we do not claim certification until it is issued."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -222,7 +222,7 @@
       },
       {
         "id": "launch",
-        "q": "When does NOMAD launch?",
+        "q": "When does Hip NOMAD launch?",
         "a": "We're targeting a first release in 2027. Waitlist members hear first and get early access."
       },
       {
@@ -233,13 +233,13 @@
       {
         "id": "data",
         "q": "How is my data used?",
-        "a": "We use your email only to update you about NOMAD's launch. We store the answers you give us to plan production and shipping. You can unsubscribe or ask us to delete your data at any time — see our Privacy Policy."
+        "a": "We use your email only to update you about Hip NOMAD's launch. We store the answers you give us to plan production and shipping. You can unsubscribe or ask us to delete your data at any time — see our Privacy Policy."
       }
     ]
   },
   "waitlist": {
     "eyebrow": "Waitlist",
-    "title": "Be first to carry NOMAD.",
+    "title": "Be first to carry Hip NOMAD.",
     "text": "Early access and a say in which accessory we make first.",
     "fields": {
       "email": "Email",
@@ -250,7 +250,7 @@
       "mainUse": "Main use",
       "firstAccessory": "Which accessory should we make first?",
       "firstAccessoryPlaceholder": "Choose one (optional)",
-      "consentBefore": "I agree to receive launch updates from NOMAD and accept the ",
+      "consentBefore": "I agree to receive launch updates from Hip NOMAD and accept the ",
       "consentLink": "Privacy Policy",
       "consentAfter": ".",
       "website": "Leave this field empty"
@@ -280,7 +280,7 @@
     },
     "submit": "Join the waitlist",
     "submitting": "Joining…",
-    "microcopy": "We'll only email you about the NOMAD launch.",
+    "microcopy": "We'll only email you about the Hip NOMAD launch.",
     "errors": {
       "email": "Please enter a valid email address.",
       "country": "Please select your country.",
@@ -292,12 +292,12 @@
     },
     "success": {
       "title": "You're in.",
-      "text": "Thanks for joining. We'll email you as soon as NOMAD is ready.",
+      "text": "Thanks for joining. We'll email you as soon as Hip NOMAD is ready.",
       "share": "Share with a friend",
       "whatsapp": "Share on WhatsApp",
       "copy": "Copy link",
       "copied": "Link copied",
-      "shareText": "Check out NOMAD — a soft hip sling carrier for toddlers, made for parents on the move. Join the waitlist:"
+      "shareText": "Check out Hip NOMAD — a soft hip sling carrier for toddlers, made for parents on the move. Join the waitlist:"
     }
   },
   "footer": {
@@ -323,11 +323,11 @@
     "marketingDesc": "Lets us measure whether our Instagram and search ads reach the right parents."
   },
   "legalPages": {
-    "back": "Back to NOMAD",
+    "back": "Back to Hip NOMAD",
     "placeholder": "This page is a placeholder. The full text will be published before launch.",
     "privacy": {
       "title": "Privacy Policy",
-      "body": "We collect the email address and the answers you provide in the waitlist form, plus basic technical information about how you arrived at this page (campaign parameters and referring site). We use this data to inform you about NOMAD's launch and to plan production and shipping. Your data is stored securely within the EU. You can request access, correction or deletion at any time by contacting us."
+      "body": "We collect the email address and the answers you provide in the waitlist form, plus basic technical information about how you arrived at this page (campaign parameters and referring site). We use this data to inform you about Hip NOMAD's launch and to plan production and shipping. Your data is stored securely within the EU. You can request access, correction or deletion at any time by contacting us."
     },
     "cookies": {
       "title": "Cookie Policy",
@@ -335,7 +335,7 @@
     },
     "legal": {
       "title": "Legal notice",
-      "body": "NOMAD is a product in development. Company details, registration number and contact address will be listed here before launch."
+      "body": "Hip NOMAD is a product in development. Company details, registration number and contact address will be listed here before launch."
     }
   }
 }
