@@ -1,136 +1,136 @@
 {
   "meta": {
-    "title": "Hip NOMAD — La bandolera de cadera para familias en movimiento",
-    "description": "Una bandolera de cadera para niños de 1 a 4 años. Mejor apoyo para el hombro, compacta y rápida de poner. Desde 79 €.",
-    "ogTitle": "Hip NOMAD, la bandolera de cadera: libertad de movimiento con tu peque",
-    "ogDescription": "Ciudad, montaña, viajes. El hip sling suave para familias que no paran. Lista de espera abierta — desde 79 €."
+    "title": "Hip NOMAD — Portabebé toddler tipo bandolera para familias que no paran",
+    "description": "Portabebé toddler para peques de 1 a 4 años: cansa menos el hombro, ocupa poco y se pone en segundos. Desde 79 €. Apúntate a la lista.",
+    "ogTitle": "Hip NOMAD: portabebé toddler tipo bandolera para ir a todas partes con tu peque",
+    "ogDescription": "Ciudad, monte, viajes. Un portabebé toddler suave para familias que no paran. Desde 79 €. Apúntate a la lista."
   },
   "nav": {
-    "joinWaitlist": "Únete a la lista",
+    "joinWaitlist": "Apúntate",
     "learnMore": "Saber más",
     "languageLabel": "Idioma",
     "skipToContent": "Ir al contenido"
   },
   "stickyCta": {
-    "label": "Únete a la lista · Desde 79 €"
+    "label": "Apúntate a la lista · Desde 79 €"
   },
   "images": {
     "prototypeNote": "Prototipo — no es el diseño final"
   },
   "hero": {
-    "eyebrow": "Hip sling · 1–4 años · Muy pronto",
+    "eyebrow": "Portabebé toddler · 1–4 años · Muy pronto",
     "variants": {
       "a": {
-        "headline": "Llévalo en brazos. Sigue tu camino.",
-        "subheadline": "Hip NOMAD es una bandolera de cadera para peques que quieren aúpa, suelo y aúpa otra vez. El tirante ancho y acolchado reparte mejor el peso y el bolsillo profundo de tela los mantiene cerca de tu cadera."
+        "headline": "Upa, y a seguir camino.",
+        "subheadline": "Hip NOMAD es un portabebé toddler tipo bandolera, de tela suave, para cuando tu peque quiere upa, suelo y upa otra vez. El tirante es ancho y acolchado, así que el hombro se cansa menos, y el asiento hondo de tela lo mantiene bien cerca de tu cadera."
       },
       "b": {
-        "headline": "Hecho para los años del \"aúpa\".",
-        "subheadline": "Un hip sling suave con tirante acolchado y ajustable para repartir mejor el peso. Ocupa muy poco y se pone en segundos: para familias que no paran."
+        "headline": "Para la edad del «upa» y el «bájame».",
+        "subheadline": "Un portabebé toddler tipo bandolera, de tela suave, con tirante acolchado y regulable: el peso se reparte y lo notas menos. Ocupa muy poco y te lo pones en segundos. Para familias que no paran."
       }
     },
     "price": "Desde 79 €",
-    "cta": "Únete a la lista",
+    "cta": "Apúntate a la lista",
     "secondary": "Saber más",
     "imageAlt": "Madre de espaldas caminando por una calle soleada con su peque en la cadera, en una bandolera Hip NOMAD verde salvia con tirante acolchado",
     "badges": [
       "Tirante acolchado",
-      "Rápido de poner"
+      "Rápido de poner y quitar"
     ]
   },
   "problem": {
     "eyebrow": "La vida con un peque",
-    "title": "Quieren aúpa y suelo todo el día.",
+    "title": "Brazos, suelo, brazos… todo el día.",
     "items": [
       {
-        "title": "Aúpa. Abajo. Aúpa otra vez.",
-        "text": "Caminan, se paran, corren y vuelven a pedir brazos, todo el día."
+        "title": "Upa. Abajo. Y upa.",
+        "text": "Andan, se paran, echan a correr y vuelven a pedir brazos."
       },
       {
-        "title": "Tu brazo se lleva la carga.",
-        "text": "Llevar hasta 20 kg en una cadera cansa el brazo, el hombro y la espalda."
+        "title": "El brazo acaba molido.",
+        "text": "Hasta 20 kg en una cadera: lo pagan el brazo, el hombro y la espalda."
       },
       {
-        "title": "Las mochilas tardan demasiado.",
-        "text": "¿Hebillas y correas para cinco minutos en brazos? Casi nadie se molesta."
+        "title": "Ponerte la mochila lleva un rato.",
+        "text": "¿Hebillas y correas para cinco minutos en brazos? Al final, ni te la pones."
       }
     ]
   },
   "solution": {
-    "eyebrow": "Aquí entra Hip NOMAD",
-    "title": "Apoyo suave para su asiento. Mejor equilibrio para ti.",
-    "intro": "Hip NOMAD es una bandolera de cadera suave que se lleva en diagonal sobre un hombro. Un bolsillo profundo de tela sostiene a tu peque en la cadera y el tirante, acolchado en toda su longitud y ajustable, reparte mejor el peso.",
+    "eyebrow": "Para eso está Hip NOMAD",
+    "title": "Asiento blandito para tu peque. Más equilibrio para ti.",
+    "intro": "Hip NOMAD es un portabebé toddler suave, tipo bandolera, que se lleva cruzado sobre un hombro. Tu peque va sentado en un asiento hondo de tela, apoyado en tu cadera, y el tirante, acolchado de punta a punta, se regula para que el peso se reparta y lo notes menos.",
     "features": [
       {
         "title": "Se pone y se quita en segundos",
-        "text": "Pásala sobre un hombro y ajusta el tirante con una mano."
+        "text": "Pásatelo por un hombro y ajusta el tirante con una mano."
       },
       {
-        "title": "Cómoda para tu hombro",
-        "text": "El tirante ancho va acolchado en toda su longitud para repartir el peso."
+        "title": "Tu hombro lo agradece",
+        "text": "El tirante es ancho y va acolchado entero, así que no se te clava."
       },
       {
-        "title": "Cerca y segura",
-        "text": "Un asiento profundo de tela mantiene a tu peque cerca de tu cadera."
+        "title": "Pegadito y seguro",
+        "text": "El asiento hondo de tela lo mantiene bien pegado a tu cadera."
       },
       {
-        "title": "Materiales cuidados",
-        "text": "Lona de algodón con textura, en desarrollo para usar materiales OEKO-TEX® Standard 100."
+        "title": "Materiales con mimo",
+        "text": "Lona de algodón con textura. Lo estamos desarrollando para usar materiales OEKO-TEX® Standard 100."
       },
       {
         "title": "Cabe en tu bolso",
-        "text": "Suave y plana, cabe en una mochila o en la bolsa de pañales."
+        "text": "Blandito y plano: cabe en la mochila o en el bolso del carrito."
       }
     ]
   },
   "howItWorks": {
     "eyebrow": "Cómo funciona",
-    "title": "Lista en tres pasos.",
+    "title": "Tres pasos y listo.",
     "steps": [
       {
-        "title": "Pásala sobre un hombro",
-        "text": "Lleva el tirante cruzado, con el asiento a la altura de la cadera."
+        "title": "Pásatelo por un hombro",
+        "text": "El tirante va cruzado y el asiento queda en tu cadera."
       },
       {
-        "title": "Sienta a tu peque en el bolsillo",
-        "text": "Bien al fondo del asiento, pegado a tu cuerpo."
+        "title": "Sienta a tu peque en el asiento",
+        "text": "Que quede bien al fondo, pegadito a ti."
       },
       {
         "title": "¡En marcha!",
-        "text": "Mantén un brazo a su alrededor y adelante."
+        "text": "Con un brazo siempre a su alrededor, ¡a andar!"
       }
     ],
-    "cta": "Únete a la lista"
+    "cta": "Apúntate a la lista"
   },
   "details": {
     "eyebrow": "Los detalles",
-    "title": "Pequeños detalles. Llevarlo es más fácil.",
+    "title": "Pequeños detalles. Porteo más fácil.",
     "items": {
       "strap_markings": {
-        "title": "Ajuste gradual, siempre",
-        "text": "Marcas en centímetros integradas en el tirante acolchado.",
+        "title": "Siempre a tu medida",
+        "text": "El tirante acolchado lleva marcas en centímetros.",
         "alt": "Primer plano del tirante acolchado verde salvia de Hip NOMAD sobre el hombro, con marcas en centímetros: 50, 60 y 70"
       },
       "adjust_in_use": {
-        "title": "Ajuste rápido y fácil",
-        "text": "Afloja o aprieta con un simple deslizamiento.",
+        "title": "Se ajusta en un momento",
+        "text": "Desliza la hebilla para aflojar o apretar.",
         "alt": "Madre o padre ajustando el tirante Hip NOMAD en la hebilla deslizante negra mientras lleva a su peque en la bandolera"
       },
       "flat_lay": {
-        "title": "Comodidad acolchada",
-        "text": "Un tirante acolchado en toda su longitud para más comodidad todo el día.",
+        "title": "Mullido y cómodo",
+        "text": "Tirante acolchado entero, cómodo todo el día.",
         "alt": "La bandolera Hip NOMAD verde salvia completa, extendida: tirante acolchado con marcas en centímetros, hebilla deslizante y asiento profundo de tela"
       },
       "seat_detail": {
-        "title": "Asiento profundo de media luna",
-        "text": "Una sujeción segura y ergonómica para tu peque mientras crece.",
+        "title": "Asiento hondo de media luna",
+        "text": "Sujeción segura y ergonómica mientras tu peque crece.",
         "alt": "Primer plano del asiento profundo de tela en forma de media luna de la bandolera Hip NOMAD verde salvia"
       }
     }
   },
   "useCases": {
     "eyebrow": "Momentos de cada día",
-    "title": "Diseñado para cómo te mueves de verdad.",
+    "title": "Pensado para tu día a día, tal cual es.",
     "items": {
       "city": {
         "title": "Paseos por la ciudad",
@@ -138,7 +138,7 @@
       },
       "outdoors": {
         "title": "Al aire libre",
-        "text": "Parques, columpios y el último kilómetro cuando las piernas pequeñas se rinden."
+        "text": "Parque, columpios y el último kilómetro, cuando sus piernecitas dicen basta."
       },
       "errands": {
         "title": "Café y recados",
@@ -146,7 +146,7 @@
       },
       "travel": {
         "title": "Viajes",
-        "text": "Estaciones, aeropuertos y escapadas. Se pliega plana en tu bolso."
+        "text": "Estaciones, aeropuertos, escapadas de finde. Se dobla plano y al bolso."
       }
     }
   },
@@ -154,41 +154,41 @@
     "eyebrow": "Precio",
     "title": "Desde 79 €",
     "text": "El precio final depende del modelo y los materiales.",
-    "note": "Sin pagar nada ahora. Apuntarse a la lista es gratis.",
-    "cta": "Únete a la lista"
+    "note": "Ahora no pagas nada. Apuntarte a la lista es gratis.",
+    "cta": "Apúntate a la lista"
   },
   "accessories": {
     "eyebrow": "Accesorios",
     "badge": "Muy pronto",
     "title": "Tú decides qué llega después.",
-    "text": "Estamos diseñando una pequeña línea de accesorios para Hip NOMAD. Tu opinión decide cuál fabricamos primero: elígelo al apuntarte a la lista de espera.",
+    "text": "Estamos diseñando unos pocos accesorios para acompañar a Hip NOMAD. Con tu voto decidimos cuál hacemos primero: elígelo al apuntarte a la lista.",
     "items": [
       {
         "key": "backpack",
         "title": "Mochila",
-        "text": "Una mochila ligera para el día a día, con sitio para la merienda, una muda y la bandolera plegada."
+        "text": "Una mochila ligera para el día a día, con sitio para la merienda, una muda y el portabebé plegado."
       },
       {
         "key": "bag",
-        "title": "Bolso para el día a día",
+        "title": "Bolso de diario",
         "text": "Un bolso amplio para el parque, el mercado o una escapada de fin de semana."
       },
       {
         "key": "strap_pouch",
         "title": "Bolsita para el tirante",
-        "text": "Una bolsita que se desliza en el tirante de Hip NOMAD, con el móvil, las llaves y las toallitas siempre a mano."
+        "text": "Una bolsita que se pasa por el tirante de Hip NOMAD: móvil, llaves y toallitas, siempre a mano."
       },
       {
         "key": "toddler_hat",
-        "title": "Gorro infantil",
-        "text": "Un gorro suave para días de sol y paseos con fresco, en los colores de Hip NOMAD."
+        "title": "Gorro para peques",
+        "text": "Gorrito suave para días de sol y paseos con fresco, en los colores de Hip NOMAD."
       }
     ],
-    "cta": "Únete y vota"
+    "cta": "Apúntate y vota"
   },
   "safety": {
     "eyebrow": "Seguridad y normativa",
-    "title": "Diseñado según la normativa europea.",
+    "title": "Diseñado para cumplir la normativa europea.",
     "items": [
       {
         "title": "EN 13209-2",
@@ -199,21 +199,21 @@
         "text": "Hip NOMAD se está desarrollando para utilizar tejidos y componentes que cumplan los requisitos de OEKO-TEX® Standard 100 sobre sustancias nocivas."
       }
     ],
-    "disclaimer": "Hip NOMAD está en desarrollo. Las pruebas de certificación se completarán antes del lanzamiento; no afirmamos estar certificados hasta que se emita la certificación."
+    "disclaimer": "Hip NOMAD está en desarrollo. Las pruebas de certificación estarán terminadas antes del lanzamiento, y no diremos que está certificado hasta que lo esté."
   },
   "faq": {
     "eyebrow": "Preguntas frecuentes",
-    "title": "Preguntas, respondidas.",
+    "title": "Tus dudas, resueltas.",
     "items": [
       {
         "id": "age",
         "q": "¿Para qué edad y peso es?",
-        "a": "Desde que tu peque se sienta solo (hacia el año) hasta unos 4 años, aproximadamente 10–20 kg. Los límites definitivos se confirmarán tras las pruebas de seguridad."
+        "a": "Desde que tu peque se sienta sin ayuda (hacia el año) hasta los 4 años más o menos: unos 10–20 kg. Los límites definitivos los confirmaremos tras las pruebas de seguridad."
       },
       {
         "id": "put_on",
-        "q": "¿Cuánto se tarda en ponerla?",
-        "a": "Unos segundos: pasa el tirante sobre un hombro, sienta a tu peque en el asiento y ajusta la hebilla si hace falta. Mantén un brazo a su alrededor mientras lo llevas."
+        "q": "¿Cuánto se tarda en ponerlo?",
+        "a": "Unos segundos: pásate el tirante por un hombro, sienta a tu peque en el asiento y, si hace falta, ajusta la hebilla. Mientras lo llevas, rodéalo siempre con un brazo."
       },
       {
         "id": "price",
@@ -223,34 +223,34 @@
       {
         "id": "launch",
         "q": "¿Cuándo sale Hip NOMAD?",
-        "a": "Nuestro objetivo es un primer lanzamiento en 2027. Quienes estén en la lista se enteran primero y tienen acceso anticipado."
+        "a": "Queremos sacar la primera versión en 2027. Si estás en la lista, te enteras antes que nadie y tienes acceso anticipado."
       },
       {
         "id": "shipping",
         "q": "¿A qué países se envía primero?",
-        "a": "Primero a España y Serbia, después al resto de la UE. Otras regiones llegarán según la demanda: cuéntanos dónde estás en el formulario."
+        "a": "Primero a España y Serbia, luego al resto de la UE. A otros países llegaremos según la demanda: dinos en el formulario dónde vives."
       },
       {
         "id": "data",
-        "q": "¿Cómo se usan mis datos?",
-        "a": "Usamos tu email solo para informarte del lanzamiento de Hip NOMAD. Guardamos tus respuestas para planificar producción y envíos. Puedes darte de baja o pedir que borremos tus datos cuando quieras; consulta la Política de privacidad."
+        "q": "¿Qué hacéis con mis datos?",
+        "a": "Tu correo solo lo usamos para avisarte del lanzamiento de Hip NOMAD. Tus respuestas las guardamos para planificar la producción y los envíos. Puedes darte de baja o pedirnos que borremos tus datos cuando quieras; lo tienes todo en la Política de privacidad."
       }
     ]
   },
   "waitlist": {
     "eyebrow": "Lista de espera",
     "title": "Sé de los primeros en llevar Hip NOMAD.",
-    "text": "Acceso anticipado y voz sobre qué accesorio fabricamos primero.",
+    "text": "Acceso anticipado y tu voto para elegir el primer accesorio.",
     "fields": {
-      "email": "Email",
+      "email": "Correo electrónico",
       "emailPlaceholder": "tu@email.com",
       "country": "País",
       "countryPlaceholder": "Elige tu país",
       "childAge": "Edad de tu peque",
-      "mainUse": "Uso principal",
+      "mainUse": "¿Dónde lo usarías más?",
       "firstAccessory": "¿Qué accesorio fabricamos primero?",
       "firstAccessoryPlaceholder": "Elige uno (opcional)",
-      "consentBefore": "Acepto recibir novedades sobre el lanzamiento de Hip NOMAD y la ",
+      "consentBefore": "Quiero recibir novedades sobre el lanzamiento de Hip NOMAD y acepto la ",
       "consentLink": "Política de privacidad",
       "consentAfter": ".",
       "website": "Deja este campo vacío"
@@ -266,42 +266,42 @@
       "city": "Ciudad",
       "nature": "Naturaleza y senderismo",
       "travel": "Viajes",
-      "all": "Todo lo anterior"
+      "all": "De todo un poco"
     },
     "firstAccessories": {
       "backpack": "Mochila",
-      "bag": "Bolso para el día a día",
+      "bag": "Bolso de diario",
       "strap_pouch": "Bolsita para el tirante",
-      "toddler_hat": "Gorro infantil",
+      "toddler_hat": "Gorro para peques",
       "other": "Otra cosa"
     },
     "countries": {
-      "OTHER": "Otro"
+      "OTHER": "Otro país"
     },
-    "submit": "Unirme a la lista",
-    "submitting": "Enviando…",
+    "submit": "Me apunto",
+    "submitting": "Apuntándote…",
     "microcopy": "Solo te escribiremos sobre el lanzamiento de Hip NOMAD.",
     "errors": {
-      "email": "Introduce un email válido.",
-      "country": "Selecciona tu país.",
-      "childAge": "Selecciona la edad de tu peque.",
-      "mainUse": "Dinos para qué lo usarías principalmente.",
+      "email": "Escribe un correo válido.",
+      "country": "Elige tu país.",
+      "childAge": "Elige la edad de tu peque.",
+      "mainUse": "Dinos dónde lo usarías más.",
       "consent": "Acepta la Política de privacidad para continuar.",
       "duplicate": "Ya estás en la lista. Te avisaremos pronto.",
       "generic": "Algo ha fallado. Inténtalo de nuevo en un momento."
     },
     "success": {
-      "title": "¡Dentro!",
+      "title": "¡Ya estás dentro!",
       "text": "Gracias por apuntarte. Te escribiremos en cuanto Hip NOMAD esté listo.",
       "share": "Compártelo con alguien",
       "whatsapp": "Compartir por WhatsApp",
       "copy": "Copiar enlace",
       "copied": "Enlace copiado",
-      "shareText": "Mira Hip NOMAD, una bandolera de cadera para peques y familias en movimiento. Apúntate a la lista:"
+      "shareText": "Mira esto: Hip NOMAD, un portabebé toddler tipo bandolera, de tela suave, para familias que no paran. Apúntate a la lista:"
     }
   },
   "footer": {
-    "tagline": "La bandolera de cadera rápida para las aventuras de cada día.",
+    "tagline": "El portabebé toddler de quita y pon para el día a día.",
     "privacy": "Política de privacidad",
     "cookies": "Política de cookies",
     "legal": "Aviso legal",
@@ -309,7 +309,7 @@
     "rights": "Todos los derechos reservados."
   },
   "cookie": {
-    "title": "Cookies, en breve.",
+    "title": "Cookies, en resumen.",
     "text": "Usamos cookies para entender cómo se usa esta página y, si nos lo permites, para medir nuestros anuncios. No se activa nada hasta que elijas.",
     "acceptAll": "Aceptar todas",
     "rejectAll": "Rechazar todas",
@@ -318,7 +318,7 @@
     "necessary": "Necesarias",
     "necessaryDesc": "Imprescindibles para que la web funcione. Siempre activas.",
     "analytics": "Analítica",
-    "analyticsDesc": "Nos ayuda a saber qué secciones se leen y dónde se abandona.",
+    "analyticsDesc": "Nos ayuda a ver qué secciones se leen y dónde la gente se va.",
     "marketing": "Marketing",
     "marketingDesc": "Nos permite medir si nuestros anuncios en Instagram y buscadores llegan a las familias adecuadas."
   },
@@ -327,7 +327,7 @@
     "placeholder": "Esta página es provisional. El texto completo se publicará antes del lanzamiento.",
     "privacy": {
       "title": "Política de privacidad",
-      "body": "Recogemos el email y las respuestas que nos das en el formulario de la lista de espera, además de información técnica básica sobre cómo has llegado a esta página (parámetros de campaña y sitio de origen). Usamos estos datos para informarte del lanzamiento de Hip NOMAD y para planificar producción y envíos. Tus datos se almacenan de forma segura en la UE. Puedes solicitar acceso, rectificación o supresión en cualquier momento contactando con nosotros."
+      "body": "Recogemos el correo electrónico y las respuestas que nos das en el formulario de la lista de espera, además de información técnica básica sobre cómo has llegado a esta página (parámetros de campaña y sitio de origen). Usamos estos datos para informarte del lanzamiento de Hip NOMAD y para planificar producción y envíos. Tus datos se almacenan de forma segura en la UE. Puedes solicitar acceso, rectificación o supresión en cualquier momento contactando con nosotros."
     },
     "cookies": {
       "title": "Política de cookies",
