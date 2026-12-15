@@ -184,8 +184,8 @@ wrangler.jsonc             Cloudflare Worker config (see Deployment)
   (`eslint.config.js`, `.prettierignore`), so lint and `bun run format` never touch it.
 - `types.ts` is generated from the database
   (`supabase gen types typescript --project-id <id> > src/integrations/supabase/types.ts`, or via
-  Lovable). **Known issue:** it is currently empty because it was not regenerated after the manual
-  migration, so `rpc("join_waitlist")` is untyped. Regenerate after every schema change.
+  Lovable). Last regenerated on 2026-12-15 from the live database, after both migrations.
+  Regenerate after every schema change, or `rpc("join_waitlist")` and table types go stale.
 - Environment variables:
   - `.env` (committed): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` and their
     `VITE_` variants. The publishable key is public by design.

@@ -257,7 +257,6 @@ only the operational schema and the event contract.
 
 | Item                                               | Notes                                                                           |
 | -------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Regenerate `src/integrations/supabase/types.ts`    | Empty since the manual migration; `rpc("join_waitlist")` is untyped             |
 | Configure GTM/GA4                                  | Set `VITE_GTM_ID`; fill `ga_client_id` / `ga_session_id` at signup with consent |
 | Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                    |
 | Hero test readiness                                | Fix the `a` flash, check consent and use a new storage key (§6)                 |
