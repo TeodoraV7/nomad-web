@@ -38,50 +38,51 @@
       "Rápido de poner y quitar"
     ]
   },
-  "problem": {
-    "eyebrow": "La vida con un peque",
-    "title": "Brazos, suelo, brazos… todo el día.",
-    "items": [
-      {
-        "title": "Upa. Abajo. Y upa.",
-        "text": "Andan, se paran, echan a correr y vuelven a pedir brazos."
+  "everyday": {
+    "eyebrow": "El día a día con un peque",
+    "title": "Pensado para tu día a día, tal cual es.",
+    "subtitle": "Upa, abajo. Y otra vez upa.",
+    "text": "Dan cuatro pasos, se paran, echan a correr y vuelven a pedir brazos. Hip NOMAD se queda puesto, cruzado sobre tu cuerpo, listo para la próxima vez: lo sientas en el asiento hondo, sobre tu cadera, con un brazo a su alrededor, y el tirante acolchado reparte el peso con tu hombro. Nada que abrochar para cinco minutos en brazos: sigues a lo tuyo.",
+    "imageAlt": "Madre de rodillas en la hierba de un parque soleado, sonriendo a su peque mientras lo sube a la bandolera Hip NOMAD verde salvia que lleva cruzada",
+    "moments": {
+      "city": {
+        "title": "Paseos por la ciudad",
+        "text": "Mercados, escaleras del metro, cafés. En brazos, al suelo, y otra vez."
       },
-      {
-        "title": "El brazo acaba molido.",
-        "text": "Hasta 20 kg en una cadera: lo pagan el brazo, el hombro y la espalda."
+      "outdoors": {
+        "title": "Al aire libre",
+        "text": "Parque, columpios y el último kilómetro, cuando sus piernecitas dicen basta."
       },
-      {
-        "title": "Ponerte la mochila lleva un rato.",
-        "text": "¿Hebillas y correas para cinco minutos en brazos? Al final, ni te la pones."
+      "errands": {
+        "title": "Café y recados",
+        "text": "Entrar y salir de tiendas, con una mano libre para las bolsas."
+      },
+      "travel": {
+        "title": "Viajes",
+        "text": "Estaciones, aeropuertos, escapadas de finde. Se dobla plano y al bolso."
       }
-    ]
+    }
   },
   "solution": {
     "eyebrow": "Para eso está Hip NOMAD",
     "title": "Asiento blandito para tu peque. Más equilibrio para ti.",
     "intro": "Hip NOMAD es un portabebé toddler suave, tipo bandolera, que se lleva cruzado sobre un hombro. Tu peque va sentado en un asiento hondo de tela, apoyado en tu cadera, y el tirante, acolchado de punta a punta, se regula para que el peso se reparta y lo notes menos.",
-    "features": [
-      {
-        "title": "Se pone y se quita en segundos",
-        "text": "Pásatelo por un hombro y ajusta el tirante con una mano."
-      },
-      {
-        "title": "Tu hombro lo agradece",
-        "text": "El tirante es ancho y va acolchado entero, así que no se te clava."
-      },
-      {
-        "title": "Pegadito y seguro",
-        "text": "El asiento hondo de tela lo mantiene bien pegado a tu cadera."
-      },
-      {
-        "title": "Materiales con mimo",
-        "text": "Lona de algodón con textura. Lo estamos desarrollando para usar materiales OEKO-TEX® Standard 100."
-      },
-      {
-        "title": "Cabe en tu bolso",
-        "text": "Blandito y plano: cabe en la mochila o en el bolso del carrito."
-      }
-    ]
+    "callouts": {
+      "quick": "Se pone y se quita en segundos",
+      "slider": "Se ajusta con una mano",
+      "close": "Pegadito a tu cadera",
+      "padded": "Acolchado de punta a punta",
+      "seat": "Asiento hondo de media luna",
+      "markings": "Marcas en centímetros, a tu medida",
+      "canvas": "Lona de algodón con textura",
+      "folds": "Se dobla plano y cabe en el bolso"
+    },
+    "imageAlts": {
+      "adjust_in_use": "Madre o padre ajustando el tirante Hip NOMAD en la hebilla deslizante negra mientras lleva a su peque en la bandolera",
+      "strap_markings": "Primer plano del tirante acolchado verde salvia de Hip NOMAD sobre el hombro, con marcas en centímetros: 50, 60 y 70",
+      "seat_detail": "Primer plano del asiento profundo de tela en forma de media luna de la bandolera Hip NOMAD verde salvia",
+      "flat_lay": "La bandolera Hip NOMAD verde salvia completa, extendida: tirante acolchado con marcas en centímetros, hebilla deslizante y asiento profundo de tela"
+    }
   },
   "howItWorks": {
     "eyebrow": "Cómo funciona",
@@ -101,54 +102,6 @@
       }
     ],
     "cta": "Apúntate a la lista"
-  },
-  "details": {
-    "eyebrow": "Los detalles",
-    "title": "Pequeños detalles. Porteo más fácil.",
-    "items": {
-      "strap_markings": {
-        "title": "Siempre a tu medida",
-        "text": "El tirante acolchado lleva marcas en centímetros.",
-        "alt": "Primer plano del tirante acolchado verde salvia de Hip NOMAD sobre el hombro, con marcas en centímetros: 50, 60 y 70"
-      },
-      "adjust_in_use": {
-        "title": "Se ajusta en un momento",
-        "text": "Desliza la hebilla para aflojar o apretar.",
-        "alt": "Madre o padre ajustando el tirante Hip NOMAD en la hebilla deslizante negra mientras lleva a su peque en la bandolera"
-      },
-      "flat_lay": {
-        "title": "Mullido y cómodo",
-        "text": "Tirante acolchado entero, cómodo todo el día.",
-        "alt": "La bandolera Hip NOMAD verde salvia completa, extendida: tirante acolchado con marcas en centímetros, hebilla deslizante y asiento profundo de tela"
-      },
-      "seat_detail": {
-        "title": "Asiento hondo de media luna",
-        "text": "Sujeción segura y ergonómica mientras tu peque crece.",
-        "alt": "Primer plano del asiento profundo de tela en forma de media luna de la bandolera Hip NOMAD verde salvia"
-      }
-    }
-  },
-  "useCases": {
-    "eyebrow": "Momentos de cada día",
-    "title": "Pensado para tu día a día, tal cual es.",
-    "items": {
-      "city": {
-        "title": "Paseos por la ciudad",
-        "text": "Mercados, escaleras del metro, cafés. En brazos, al suelo, y otra vez."
-      },
-      "outdoors": {
-        "title": "Al aire libre",
-        "text": "Parque, columpios y el último kilómetro, cuando sus piernecitas dicen basta."
-      },
-      "errands": {
-        "title": "Café y recados",
-        "text": "Entrar y salir de tiendas, con una mano libre para las bolsas."
-      },
-      "travel": {
-        "title": "Viajes",
-        "text": "Estaciones, aeropuertos, escapadas de finde. Se dobla plano y al bolso."
-      }
-    }
   },
   "pricing": {
     "eyebrow": "Precio",

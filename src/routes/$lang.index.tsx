@@ -3,13 +3,10 @@ import { Faq } from "@/components/landing/Faq";
 import { Hero } from "@/components/landing/Hero";
 import {
   Accessories,
-  Details,
-  HowItWorks,
+  EverydayLife,
   Pricing,
-  Problem,
   Safety,
   Solution,
-  UseCases,
 } from "@/components/landing/Sections";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { WaitlistForm } from "@/components/landing/WaitlistForm";
@@ -25,11 +22,8 @@ function LandingPage() {
   return (
     <>
       <Hero />
-      <Problem />
+      <EverydayLife />
       <Solution />
-      <HowItWorks />
-      <Details />
-      <UseCases />
       <Pricing />
       <Accessories />
       <Safety />

@@ -38,50 +38,51 @@
       "Quick on and off"
     ]
   },
-  "problem": {
-    "eyebrow": "Life with a toddler",
-    "title": "Toddlers want up and down all day.",
-    "items": [
-      {
-        "title": "Up. Down. Up again.",
-        "text": "They walk, stop, run and want up again, all day long."
+  "everyday": {
+    "eyebrow": "Everyday life with a toddler",
+    "title": "Built for the way you actually move.",
+    "subtitle": "Toddlers want up and down. And up again.",
+    "text": "They walk a few steps, stop, run off and reach for your arms again. Hip NOMAD stays on across your body, ready for the next carry: sit them in the deep seat on your hip, keep one arm around them, and the padded strap shares the weight with your shoulder. Nothing to buckle or clip for a five-minute carry, so you just keep going.",
+    "imageAlt": "Mother kneeling on the grass in a sunny park, smiling at her toddler as she lifts the child into the sage-green Hip NOMAD sling worn across her body",
+    "moments": {
+      "city": {
+        "title": "City walks",
+        "text": "Markets, metro stairs, café stops. Carry, set down, carry again."
       },
-      {
-        "title": "Your arm takes the strain.",
-        "text": "Carrying up to 20 kg on one hip strains your arm, shoulder and back."
+      "outdoors": {
+        "title": "Outdoor time",
+        "text": "Parks, playgrounds and the last kilometre when little legs give up."
       },
-      {
-        "title": "Full carriers take too long.",
-        "text": "Buckles and straps for a five-minute carry? Most parents skip it."
+      "errands": {
+        "title": "Café & errands",
+        "text": "Quick stops in and out of shops, one hand free for the bags."
+      },
+      "travel": {
+        "title": "Trips",
+        "text": "Stations, airports and weekends away. Folds flat in your bag."
       }
-    ]
+    }
   },
   "solution": {
     "eyebrow": "Hip NOMAD steps in",
     "title": "Soft support for their seat. Better balance for you.",
     "intro": "Hip NOMAD is a soft hip sling worn diagonally over one shoulder. A deep fabric pocket supports your child on your hip, while the strap, padded along its full length, adjusts to spread the load more comfortably.",
-    "features": [
-      {
-        "title": "On and off in seconds",
-        "text": "Slip it over one shoulder and adjust the strap with one hand."
-      },
-      {
-        "title": "Easy on your shoulder",
-        "text": "The wide strap is padded along its full length to spread the load."
-      },
-      {
-        "title": "Close and secure",
-        "text": "A deep fabric seat holds your toddler close on your hip."
-      },
-      {
-        "title": "Thoughtful materials",
-        "text": "Textured cotton canvas, being developed to use OEKO-TEX® Standard 100 materials."
-      },
-      {
-        "title": "Folds into your bag",
-        "text": "Soft and flat, it fits in a backpack or diaper bag."
-      }
-    ]
+    "callouts": {
+      "quick": "On and off in seconds",
+      "slider": "Adjusts with one hand",
+      "close": "Holds them close on your hip",
+      "padded": "Padded along its full length",
+      "seat": "Deep half-moon seat",
+      "markings": "Centimetre markings for your fit",
+      "canvas": "Textured cotton canvas",
+      "folds": "Folds flat into your bag"
+    },
+    "imageAlts": {
+      "adjust_in_use": "Parent adjusting the Hip NOMAD strap at the black slider buckle while carrying a toddler in the sling",
+      "strap_markings": "Close-up of the padded sage-green Hip NOMAD strap on a shoulder, with printed centimetre markings at 50, 60 and 70",
+      "seat_detail": "Close-up of the deep half-moon fabric seat of the sage-green Hip NOMAD sling",
+      "flat_lay": "The whole sage-green Hip NOMAD sling laid flat: padded strap with centimetre markings, slider buckle and deep fabric seat"
+    }
   },
   "howItWorks": {
     "eyebrow": "How it works",
@@ -101,54 +102,6 @@
       }
     ],
     "cta": "Join the waitlist"
-  },
-  "details": {
-    "eyebrow": "The details",
-    "title": "Small details. Easier carrying.",
-    "items": {
-      "strap_markings": {
-        "title": "Gradual fit, every time",
-        "text": "Built-in centimetre markings on the padded strap.",
-        "alt": "Close-up of the padded sage-green Hip NOMAD strap on a shoulder, with printed centimetre markings at 50, 60 and 70"
-      },
-      "adjust_in_use": {
-        "title": "Quick and easy adjustment",
-        "text": "Loosen or tighten with a simple slide.",
-        "alt": "Parent adjusting the Hip NOMAD strap at the black slider buckle while carrying a toddler in the sling"
-      },
-      "flat_lay": {
-        "title": "Padded comfort",
-        "text": "A fully padded strap for all-day ease.",
-        "alt": "The whole sage-green Hip NOMAD sling laid flat: padded strap with centimetre markings, slider buckle and deep fabric seat"
-      },
-      "seat_detail": {
-        "title": "Deep half-moon seat",
-        "text": "A secure, ergonomic hold for your growing child.",
-        "alt": "Close-up of the deep half-moon fabric seat of the sage-green Hip NOMAD sling"
-      }
-    }
-  },
-  "useCases": {
-    "eyebrow": "Everyday moments",
-    "title": "Built for the way you actually move.",
-    "items": {
-      "city": {
-        "title": "City walks",
-        "text": "Markets, metro stairs, café stops. Carry, set down, carry again."
-      },
-      "outdoors": {
-        "title": "Outdoor time",
-        "text": "Parks, playgrounds and the last kilometre when little legs give up."
-      },
-      "errands": {
-        "title": "Café & errands",
-        "text": "Quick stops in and out of shops, one hand free for the bags."
-      },
-      "travel": {
-        "title": "Trips",
-        "text": "Stations, airports and weekends away. Folds flat in your bag."
-      }
-    }
   },
   "pricing": {
     "eyebrow": "Pricing",

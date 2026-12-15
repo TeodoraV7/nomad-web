@@ -10,17 +10,149 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
-      [_ in never]: never
+      consent_log: {
+        Row: {
+          consent_type: string
+          created_at: string
+          granted: boolean
+          id: string
+          policy_version: string
+          signup_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_type: string
+          created_at?: string
+          granted: boolean
+          id?: string
+          policy_version: string
+          signup_id: string
+        }
+        Update: {
+          consent_type?: string
+          created_at?: string
+          granted?: boolean
+          id?: string
+          policy_version?: string
+          signup_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consent_log_signup_id_fkey"
+            columns: ["signup_id"]
+            isOneToOne: false
+            referencedRelation: "waitlist_signups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      signup_attribution: {
+        Row: {
+          created_at: string
+          ga_client_id: string | null
+          ga_session_id: string | null
+          hero_variant: string | null
+          landing_path: string | null
+          referrer: string | null
+          signup_id: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ga_client_id?: string | null
+          ga_session_id?: string | null
+          hero_variant?: string | null
+          landing_path?: string | null
+          referrer?: string | null
+          signup_id: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Update: {
+          created_at?: string
+          ga_client_id?: string | null
+          ga_session_id?: string | null
+          hero_variant?: string | null
+          landing_path?: string | null
+          referrer?: string | null
+          signup_id?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signup_attribution_signup_id_fkey"
+            columns: ["signup_id"]
+            isOneToOne: true
+            referencedRelation: "waitlist_signups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      waitlist_signups: {
+        Row: {
+          child_age: string | null
+          confirmed_at: string | null
+          country: string
+          created_at: string
+          email: string
+          first_accessory: string | null
+          id: string
+          language: string
+          main_use: string | null
+          status: string
+          unsubscribed_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          child_age?: string | null
+          confirmed_at?: string | null
+          country: string
+          created_at?: string
+          email: string
+          first_accessory?: string | null
+          id?: string
+          language: string
+          main_use?: string | null
+          status?: string
+          unsubscribed_at?: string | null
+        }
+        Update: {
+          child_age?: string | null
+          confirmed_at?: string | null
+          country?: string
+          created_at?: string
+          email?: string
+          first_accessory?: string | null
+          id?: string
+          language?: string
+          main_use?: string | null
+          status?: string
+          unsubscribed_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      join_waitlist: { Args: { p: Json }; Returns: string }
     }
     Enums: {
       [_ in never]: never

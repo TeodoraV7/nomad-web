@@ -74,6 +74,7 @@ export type FirstAccessory = (typeof FIRST_ACCESSORIES)[number];
  */
 export const PRODUCT_IMAGES = {
   lifestyle_street: { file: "carrier-lifestyle-street", w: 587, h: 1008 },
+  lifestyle_park: { file: "carrier-lifestyle-park", w: 1536, h: 1024 },
   strap_markings: { file: "carrier-strap-markings", w: 342, h: 511 },
   seat_detail: { file: "carrier-seat-detail", w: 426, h: 458 },
   adjust_in_use: { file: "carrier-adjust-in-use", w: 342, h: 458 },
@@ -82,15 +83,55 @@ export const PRODUCT_IMAGES = {
 
 export type ProductImageKey = keyof typeof PRODUCT_IMAGES;
 
-/** Detail cards, in benefit order: ease of use → parent comfort → child comfort. */
-export const DETAIL_IMAGES = [
-  "strap_markings",
-  "adjust_in_use",
-  "flat_lay",
-  "seat_detail",
-] as const satisfies readonly ProductImageKey[];
+/** Feature labels on the product photos; the copy is `solution.callouts` in the i18n files. */
+export type FeatureCallout =
+  "quick" | "slider" | "close" | "padded" | "seat" | "markings" | "canvas" | "folds";
 
-/** Use-case cards ("Where it goes"), text only. */
-/** Everyday moments, in page order. Travel is a secondary use, so it comes last. */
+export interface ImageCallout {
+  label: FeatureCallout;
+  /**
+   * The spot the label points to, in percent of the full photo (the component corrects for any
+   * crop), and the edge of the photo the label sits on. Without it, the label is a tag in the
+   * top-left corner.
+   */
+  at?: { x: number; y: number; side: "left" | "right" };
+}
+
+/**
+ * Annotated photos in "Hip NOMAD steps in", in benefit order: ease of use → parent comfort →
+ * child comfort → materials and compactness. Keep labels away from the bottom-left corner, where
+ * the prototype note sits, and from the child's face.
+ */
+export const FEATURE_IMAGES = [
+  {
+    image: "adjust_in_use",
+    callouts: [
+      { label: "quick" },
+      { label: "slider", at: { x: 62, y: 50, side: "left" } },
+      { label: "close", at: { x: 82, y: 72, side: "left" } },
+    ],
+  },
+  {
+    image: "strap_markings",
+    callouts: [{ label: "padded", at: { x: 12, y: 42, side: "right" } }],
+  },
+  {
+    image: "seat_detail",
+    callouts: [{ label: "seat", at: { x: 20, y: 56, side: "right" } }],
+  },
+  {
+    image: "flat_lay",
+    callouts: [
+      { label: "folds" },
+      { label: "markings", at: { x: 78, y: 31, side: "left" } },
+      { label: "canvas", at: { x: 30, y: 72, side: "right" } },
+    ],
+  },
+] as const satisfies readonly { image: ProductImageKey; callouts: readonly ImageCallout[] }[];
+
+export type FeatureImageKey = (typeof FEATURE_IMAGES)[number]["image"];
+
+/** Everyday situations listed in "Everyday life with a toddler", in page order. Travel is a
+ * secondary use, so it comes last. */
 export const USE_CASES = ["city", "outdoors", "errands", "travel"] as const;
 export type UseCase = (typeof USE_CASES)[number];
