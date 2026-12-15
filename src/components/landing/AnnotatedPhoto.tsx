@@ -13,9 +13,10 @@ interface AnnotatedPhotoProps {
 
 /**
  * A product photo with its features written on it: a dot on the feature, a thin line and a label
- * at the edge of the photo (a pill on one line, a rounded box when it wraps). The tile's aspect ratio is the `--ta` custom property, set per
- * breakpoint by the parent (e.g. `[--ta:0.8] sm:[--ta:1]`). The photo is cropped to it
- * (object-cover, centred) and the dots move with the crop, so they stay on the feature.
+ * at the edge of the photo (a pill on one line, a rounded box when it wraps). The tile's aspect
+ * ratio is the `--ta` custom property, set per breakpoint by the parent (e.g.
+ * `[--ta:0.8] sm:[--ta:1]`). The photo is cropped to it (object-cover, centred) and the dots move
+ * with the crop, so they stay on the feature.
  */
 export function AnnotatedPhoto({ image, callouts, className }: AnnotatedPhotoProps) {
   const { t } = useLanding();
