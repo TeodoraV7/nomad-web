@@ -38,23 +38,30 @@
       "Brzo se stavlja i skida"
     ]
   },
-  "problem": {
-    "eyebrow": "Život sa toddlerom",
-    "title": "Kod mališana je ceo dan gore-dole.",
-    "items": [
-      {
-        "title": "Ruke. Dole. Opet ruke.",
-        "text": "Hodaju, stanu, potrče i opet traže na ruke."
+  "everyday": {
+    "eyebrow": "Svaki dan sa mališanom",
+    "title": "Za tvoje dane, onakve kakvi stvarno jesu.",
+    "subtitle": "Na ruke, pa dole. Pa opet na ruke.",
+    "text": "Naprave par koraka, stanu, potrče, pa opet traže na ruke. Hip NOMAD ostaje na tebi, ukoso preko ramena, spreman za sledeće nošenje: smestiš mališana u duboko sedište na kuku, jednu ruku držiš oko njega, a podstavljena naramenica deli težinu sa tvojim ramenom. Bez kopči i kaiševa zbog pet minuta nošenja, samo nastaviš dalje.",
+    "imageAlt": "Majka kleči na travi u sunčanom parku i smeje se mališanu dok ga podiže u Hip NOMAD nosiljku boje žalfije koju nosi ukoso preko tela",
+    "moments": {
+      "city": {
+        "title": "Gradska šetnja",
+        "text": "Pijace, stepenice, kafići. Nosiš, spustiš, pa opet nosiš."
       },
-      {
-        "title": "Jedno rame preuzima težinu.",
-        "text": "Nosiš do 20 kg na jednom kuku, a to osete i ruka, i rame, i leđa."
+      "outdoors": {
+        "title": "Napolju",
+        "text": "Park, igralište i onaj poslednji kilometar kad nožice više neće."
       },
-      {
-        "title": "Klasična nosiljka se dugo namešta.",
-        "text": "Kopče i kaiševi zbog pet minuta nošenja? Na kraju je i ne staviš."
+      "errands": {
+        "title": "Kafa i obaveze",
+        "text": "Uđeš, izađeš iz radnje, a jedna ruka ti je slobodna za kese."
+      },
+      "travel": {
+        "title": "Putovanja",
+        "text": "Stanice, aerodromi, vikend izleti. Složi se ravno i stane u torbu."
       }
-    ]
+    }
   },
   "solution": {
     "eyebrow": "Tu uskače Hip NOMAD",
@@ -95,28 +102,6 @@
       }
     ],
     "cta": "Budi među prvima"
-  },
-  "useCases": {
-    "eyebrow": "Svakodnevni trenuci",
-    "title": "Za tvoje dane, onakve kakvi stvarno jesu.",
-    "items": {
-      "city": {
-        "title": "Gradska šetnja",
-        "text": "Pijace, stepenice, kafići. Nosiš, spustiš, pa opet nosiš."
-      },
-      "outdoors": {
-        "title": "Napolju",
-        "text": "Park, igralište i onaj poslednji kilometar kad nožice više neće."
-      },
-      "errands": {
-        "title": "Kafa i obaveze",
-        "text": "Uđeš, izađeš iz radnje, a jedna ruka ti je slobodna za kese."
-      },
-      "travel": {
-        "title": "Putovanja",
-        "text": "Stanice, aerodromi, vikend izleti. Složi se ravno i stane u torbu."
-      }
-    }
   },
   "pricing": {
     "eyebrow": "Cena",

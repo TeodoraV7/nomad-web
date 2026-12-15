@@ -1,5 +1,4 @@
 import {
-  ArrowDownUp,
   Backpack,
   Building2,
   Coffee,
@@ -9,12 +8,13 @@ import {
   Sun,
   Trees,
   WalletMinimal,
-  Waves,
   type LucideIcon,
 } from "lucide-react";
 import { FEATURE_IMAGES, USE_CASES, type FeatureImageKey, type UseCase } from "@/config/site";
 import { AnnotatedPhoto } from "./AnnotatedPhoto";
 import { CtaLink } from "./CtaLink";
+import { ProductImage } from "./ProductImage";
+import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
 
@@ -45,59 +45,65 @@ function SubHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   );
 }
 
-/* ---------- Life with a toddler: the problem, everyday moments, how it works ---------- */
-/** One section in three parts. Each part keeps its own `section_view` name (`problem`,
- * `use_cases`, `how_it_works`) and anchor id. On phones each row of cards swipes sideways. */
-const problemIcons: LucideIcon[] = [ArrowDownUp, Waves, Backpack];
-const useCaseIcons: Record<UseCase, LucideIcon> = {
+/* ---------- Everyday life with a toddler: lifestyle pitch, then how it works ---------- */
+/** One section in two parts, each with its own `section_view` name and anchor id: the lifestyle
+ * pitch (`everyday`: title, subtitle, photo, text and the everyday situations) and the steps
+ * (`how_it_works`). Phones: heading, photo, text, situations, as in the hero; the steps swipe
+ * sideways. From `lg` up the photo sits in the left column with the heading and text centred
+ * beside it (the 1fr rows above and below take up the free height equally), and the situations
+ * run in one row of four underneath. */
+const momentIcons: Record<UseCase, LucideIcon> = {
   city: Building2,
   outdoors: Trees,
   errands: Coffee,
   travel: Plane,
 };
 
-export function ToddlerLife() {
+export function EverydayLife() {
   const { t } = useLanding();
-  const problemRef = useSectionView<HTMLDivElement>("problem");
-  const useCasesRef = useSectionView<HTMLDivElement>("use_cases");
+  const pitchRef = useSectionView<HTMLDivElement>("everyday");
   const howRef = useSectionView<HTMLDivElement>("how_it_works");
   return (
     <section
-      id="problem"
+      id="everyday"
       className="scroll-mt-20 bg-blush text-foreground grain [--eyebrow-color:var(--ink)]"
     >
       <div className="container-nomad py-20 lg:py-28">
-        <div ref={problemRef}>
-          <SectionHeading eyebrow={t.problem.eyebrow} title={t.problem.title} />
-          <ul className="swipe-row mt-10 gap-4 md:mt-14 md:grid md:grid-cols-3 md:gap-6">
-            {t.problem.items.map((item, i) => {
-              const Icon = problemIcons[i] ?? Waves;
-              return (
-                <li key={item.title} className="rounded-lg bg-card p-6 shadow-soft">
-                  <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
-                  <h3 className="text-2xl">{item.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
         <div
-          ref={useCasesRef}
-          id="use-cases"
-          className="mt-16 scroll-mt-20 border-t border-tan pt-12 lg:mt-20 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12 lg:pt-16"
+          ref={pitchRef}
+          className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-16 lg:gap-y-0"
         >
-          <SubHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
-          <ul className="swipe-row mt-8 gap-4 md:grid md:grid-cols-2 lg:mt-0">
-            {USE_CASES.map((useCase) => {
-              const item = t.useCases.items[useCase];
-              const Icon = useCaseIcons[useCase];
+          <div className="lg:col-start-2 lg:row-start-2">
+            <SectionHeading eyebrow={t.everyday.eyebrow} title={t.everyday.title} />
+            <p className="mt-4 text-xl font-bold leading-snug text-balance md:text-2xl">
+              {t.everyday.subtitle}
+            </p>
+          </div>
+
+          <figure className="relative overflow-hidden rounded-lg shadow-lift lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:self-center">
+            <ProductImage
+              image="lifestyle_park"
+              alt={t.everyday.imageAlt}
+              className="aspect-[4/3] w-full object-cover object-[55%_center] lg:aspect-square"
+            />
+            <PrototypeNote />
+          </figure>
+
+          <p className="text-lg leading-relaxed text-muted-foreground lg:col-start-2 lg:row-start-3 lg:mt-6">
+            {t.everyday.text}
+          </p>
+
+          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-2 lg:row-start-5 lg:mt-14 lg:grid-cols-4">
+            {USE_CASES.map((moment) => {
+              const item = t.everyday.moments[moment];
+              const Icon = momentIcons[moment];
               return (
-                <li key={useCase} className="rounded-lg bg-card p-6 shadow-soft">
-                  <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
-                  <h4 className="text-xl">{item.title}</h4>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
+                <li key={moment} className="flex gap-3">
+                  <Icon className="mt-0.5 h-6 w-6 shrink-0 text-olive" aria-hidden />
+                  <div>
+                    <h3 className="text-lg">{item.title}</h3>
+                    <p className="mt-1 leading-relaxed text-muted-foreground">{item.text}</p>
+                  </div>
                 </li>
               );
             })}

@@ -38,23 +38,30 @@
       "Quick on and off"
     ]
   },
-  "problem": {
-    "eyebrow": "Life with a toddler",
-    "title": "Toddlers want up and down all day.",
-    "items": [
-      {
-        "title": "Up. Down. Up again.",
-        "text": "They walk, stop, run and want up again, all day long."
+  "everyday": {
+    "eyebrow": "Everyday life with a toddler",
+    "title": "Built for the way you actually move.",
+    "subtitle": "Toddlers want up and down. And up again.",
+    "text": "They walk a few steps, stop, run off and reach for your arms again. Hip NOMAD stays on across your body, ready for the next carry: sit them in the deep seat on your hip, keep one arm around them, and the padded strap shares the weight with your shoulder. No buckles or belts to sort out for a five-minute carry, so you just keep going.",
+    "imageAlt": "Mother kneeling on the grass in a sunny park, smiling at her toddler as she lifts the child into the sage-green Hip NOMAD sling worn across her body",
+    "moments": {
+      "city": {
+        "title": "City walks",
+        "text": "Markets, metro stairs, café stops. Carry, set down, carry again."
       },
-      {
-        "title": "Your arm takes the strain.",
-        "text": "Carrying up to 20 kg on one hip strains your arm, shoulder and back."
+      "outdoors": {
+        "title": "Outdoor time",
+        "text": "Parks, playgrounds and the last kilometre when little legs give up."
       },
-      {
-        "title": "Full carriers take too long.",
-        "text": "Buckles and straps for a five-minute carry? Most parents skip it."
+      "errands": {
+        "title": "Café & errands",
+        "text": "Quick stops in and out of shops, one hand free for the bags."
+      },
+      "travel": {
+        "title": "Trips",
+        "text": "Stations, airports and weekends away. Folds flat in your bag."
       }
-    ]
+    }
   },
   "solution": {
     "eyebrow": "Hip NOMAD steps in",
@@ -95,28 +102,6 @@
       }
     ],
     "cta": "Join the waitlist"
-  },
-  "useCases": {
-    "eyebrow": "Everyday moments",
-    "title": "Built for the way you actually move.",
-    "items": {
-      "city": {
-        "title": "City walks",
-        "text": "Markets, metro stairs, café stops. Carry, set down, carry again."
-      },
-      "outdoors": {
-        "title": "Outdoor time",
-        "text": "Parks, playgrounds and the last kilometre when little legs give up."
-      },
-      "errands": {
-        "title": "Café & errands",
-        "text": "Quick stops in and out of shops, one hand free for the bags."
-      },
-      "travel": {
-        "title": "Trips",
-        "text": "Stations, airports and weekends away. Folds flat in your bag."
-      }
-    }
   },
   "pricing": {
     "eyebrow": "Pricing",

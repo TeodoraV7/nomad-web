@@ -74,6 +74,7 @@ export type FirstAccessory = (typeof FIRST_ACCESSORIES)[number];
  */
 export const PRODUCT_IMAGES = {
   lifestyle_street: { file: "carrier-lifestyle-street", w: 587, h: 1008 },
+  lifestyle_park: { file: "carrier-lifestyle-park", w: 1536, h: 1024 },
   strap_markings: { file: "carrier-strap-markings", w: 342, h: 511 },
   seat_detail: { file: "carrier-seat-detail", w: 426, h: 458 },
   adjust_in_use: { file: "carrier-adjust-in-use", w: 342, h: 458 },
@@ -130,6 +131,7 @@ export const FEATURE_IMAGES = [
 
 export type FeatureImageKey = (typeof FEATURE_IMAGES)[number]["image"];
 
-/** Everyday moments, in page order. Travel is a secondary use, so it comes last. */
+/** Everyday situations listed in "Everyday life with a toddler", in page order. Travel is a
+ * secondary use, so it comes last. */
 export const USE_CASES = ["city", "outdoors", "errands", "travel"] as const;
 export type UseCase = (typeof USE_CASES)[number];

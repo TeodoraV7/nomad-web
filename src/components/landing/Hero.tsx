@@ -50,7 +50,7 @@ export function Hero() {
               label={t.hero.secondary}
               variant="secondary"
               size="lg"
-              href="#problem"
+              href="#everyday"
             />
           </div>
           <p className="mt-6 inline-flex items-center rounded-full bg-sunrise px-5 py-2 text-xl font-extrabold tracking-[-0.01em] text-foreground">
