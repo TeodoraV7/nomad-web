@@ -149,17 +149,17 @@ Every event goes through `track()` and carries `language` (`en` · `es` · `sr`)
 (`a` · `b`). Event names and parameters are `snake_case`. Adding or renaming an event is a contract
 change: update `AnalyticsEvent` in `src/lib/analytics.ts`, this table, and any GTM tags.
 
-| Event                 | Parameters                                                                                                                                              | Fired when                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `cta_click`           | `cta_location` (`header` · `hero` · `how_it_works` · `pricing` · `accessories` · `sticky_mobile` · `footer`), `cta_text`                                | A waitlist CTA is clicked                                                                                    |
-| `section_view`        | `section_name` (`hero` · `problem` · `solution` · `how_it_works` · `details` · `use_cases` · `pricing` · `accessories` · `safety` · `faq` · `waitlist`) | Half of the section is visible (or, if taller than the screen, it fills half the screen), once per page view |
-| `language_switch`     | `from_language`, `to_language`                                                                                                                          | The language switcher is used                                                                                |
-| `faq_open`            | `question_id` (`age` · `put_on` · `price` · `launch` · `shipping` · `data`)                                                                             | An FAQ item is opened                                                                                        |
-| `waitlist_form_start` | —                                                                                                                                                       | First interaction with the form                                                                              |
-| `waitlist_signup`     | `country`, `child_age`, `main_use`, `first_accessory` (form value or `none`)                                                                            | The server confirms the signup                                                                               |
-| `waitlist_error`      | `error_type` (`validation_<field>` · `duplicate` · `invalid` · `server` · `network`)                                                                    | Validation or submission fails                                                                               |
-| `share_click`         | `channel` (`whatsapp` · `copy_link`)                                                                                                                    | A share button on the success screen is used                                                                 |
-| `consent_update`      | `consent_analytics`, `consent_marketing`                                                                                                                | The cookie choice is saved (pushed by `updateConsent()`, not `track()`)                                      |
+| Event                 | Parameters                                                                                                                                  | Fired when                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `cta_click`           | `cta_location` (`header` · `hero` · `how_it_works` · `pricing` · `accessories` · `sticky_mobile` · `footer`), `cta_text`                    | A waitlist CTA is clicked                                                                                    |
+| `section_view`        | `section_name` (`hero` · `problem` · `use_cases` · `how_it_works` · `solution` · `pricing` · `accessories` · `safety` · `faq` · `waitlist`) | Half of the section is visible (or, if taller than the screen, it fills half the screen), once per page view |
+| `language_switch`     | `from_language`, `to_language`                                                                                                              | The language switcher is used                                                                                |
+| `faq_open`            | `question_id` (`age` · `put_on` · `price` · `launch` · `shipping` · `data`)                                                                 | An FAQ item is opened                                                                                        |
+| `waitlist_form_start` | —                                                                                                                                           | First interaction with the form                                                                              |
+| `waitlist_signup`     | `country`, `child_age`, `main_use`, `first_accessory` (form value or `none`)                                                                | The server confirms the signup                                                                               |
+| `waitlist_error`      | `error_type` (`validation_<field>` · `duplicate` · `invalid` · `server` · `network`)                                                        | Validation or submission fails                                                                               |
+| `share_click`         | `channel` (`whatsapp` · `copy_link`)                                                                                                        | A share button on the success screen is used                                                                 |
+| `consent_update`      | `consent_analytics`, `consent_marketing`                                                                                                    | The cookie choice is saved (pushed by `updateConsent()`, not `track()`)                                      |
 
 The bootstrap script in `src/routes/__root.tsx` also pushes `gtm_not_configured` when no GTM ID is
 set. A honeypot submission returns success without storing anything, so `waitlist_signup` can
@@ -177,6 +177,15 @@ hero), and `faq_open` `put_on` (new question "How fast is it to put on?"). The F
 (age first), and the use-case section is now titled "Everyday moments" but still sends
 `use_cases`. The `cta_text` of the pricing CTA changed from "Reserve my spot" to "Join the
 waitlist".
+
+On 2026-12-15 the five product sections were merged into two
+([`07_website_inputs.md`](07_website_inputs.md) §3). `problem`, `use_cases` and `how_it_works` are
+now the three parts of one section ("Life with a toddler"), in that order, and each part still
+fires its own `section_view`; the `how_it_works` CTA keeps `cta_location` `how_it_works`. `details`
+no longer fires: its photos are part of `solution` ("Hip NOMAD steps in"), which carries the
+features as labels on the photos. On phones, rows of cards became horizontal swipe rows, so the
+sections are much shorter and later sections are reached sooner in the scroll. Compare section
+reach across this date with care.
 
 ---
 

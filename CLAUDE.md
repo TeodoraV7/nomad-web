@@ -75,12 +75,12 @@ src/
     __root.tsx             HTML shell, fonts, Consent Mode bootstrap script
     index.tsx              "/" → language detection → redirect to /en | /es | /sr
     $lang.tsx              layout: Header, Footer, CookieBanner, LandingProvider
-    $lang.index.tsx        landing (Hero, Problem, Solution, HowItWorks, Details, UseCases, Pricing, Accessories, Safety, Faq, WaitlistForm, StickyCta)
+    $lang.index.tsx        landing (Hero, ToddlerLife, Solution, Pricing, Accessories, Safety, Faq, WaitlistForm, StickyCta)
     $lang.{privacy,cookies,legal}.tsx   placeholder legal pages
   routeTree.gen.ts         AUTO-GENERATED, never edit by hand
   components/landing/      landing page components + LandingContext (locale, t, heroVariant)
   components/ui/           shadcn/ui components
-  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES, ACCESSORIES, PRODUCT_IMAGES, DETAIL_IMAGES, USE_CASES
+  config/site.ts           GTM_ID, SITE_URL, A/B switch, country lists, CHILD_AGES, MAIN_USES, ACCESSORIES, PRODUCT_IMAGES, FEATURE_IMAGES, USE_CASES
   i18n/{en,es,sr}.json     ALL site copy; index.ts: LOCALES, detection, localStorage
   lib/
     waitlist.functions.ts  server function joinWaitlist (zod + honeypot + RPC)
@@ -122,7 +122,7 @@ wrangler.jsonc             Cloudflare Worker config (see Deployment)
   `AnalyticsEvent` union first, and to the event contract in `docs/00_data_architecture.md`. Names
   are `snake_case`; `language` and `hero_variant` are added automatically.
 - **Styling**: use the tokens and utility classes from `src/styles.css` (`container-nomad`,
-  `display-xl`, `display-lg`, `eyebrow`, `grain`), never hex values. Design system:
+  `display-xl`, `display-lg`, `eyebrow`, `grain`, `swipe-row`), never hex values. Design system:
   - Font: **Open Sans** only (400, 600, 700, 800 loaded in `__root.tsx`; other weights fall back).
     Headings 800 with -0.02em tracking, body 400 at 17–18px / 1.6, eyebrows 700 uppercase,
     buttons 700 without uppercase.
@@ -134,6 +134,9 @@ wrangler.jsonc             Cloudflare Worker config (see Deployment)
   - Primary CTAs are copper pills with white text; secondary buttons are transparent with a 1.5px
     `ink` border. Cards and images use `rounded-lg` (1.25rem). Inputs are white with a `tan`
     border and a 2px `sage-deep` focus ring. No pure black and no pure white page background.
+  - Phones (< 768 px): a row of cards is one horizontal swipe row (`swipe-row`), not a vertical
+    stack; a set of photos is a grid. Hero, FAQ and the waitlist form stay vertical. The hero
+    order on phones is headline, photo, text, CTAs.
   - Every text must pass WCAG AA. Never white or light text on sage, mint, blush, sunrise or tan;
     on `sage` use `ink` only. Sections with a blush, mint or sage background set
     `[--eyebrow-color:var(--ink)]` so eyebrows stay readable.
@@ -293,7 +296,9 @@ wrangler.jsonc             Cloudflare Worker config (see Deployment)
 - **Product photos show a prototype**, not the final carrier design. Every product photo carries the
   `PrototypeNote` label (`images.prototypeNote` in the i18n files) until final product photos exist.
   Photos live in `public/images/` as WebP plus a PNG fallback with the same name, are listed in
-  `PRODUCT_IMAGES` (`src/config/site.ts`) and are rendered with `ProductImage`. Link previews use
+  `PRODUCT_IMAGES` (`src/config/site.ts`) and are rendered with `ProductImage`. The feature photos in
+  "Hip NOMAD steps in" carry their features as labels on the photo (`AnnotatedPhoto`; labels and
+  the spots they point to in `FEATURE_IMAGES`, copy in `solution.callouts`). Link previews use
   `public/og-image-{en,es,sr}.jpg` (1200×630: the street photo with the label in each language);
   regenerate them when the hero photo or the label changes.
 - Mobile-first (most traffic comes from Instagram and WhatsApp), accessible (semantic HTML, alt
