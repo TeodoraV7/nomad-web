@@ -60,28 +60,22 @@
     "eyebrow": "Para eso está Hip NOMAD",
     "title": "Asiento blandito para tu peque. Más equilibrio para ti.",
     "intro": "Hip NOMAD es un portabebé toddler suave, tipo bandolera, que se lleva cruzado sobre un hombro. Tu peque va sentado en un asiento hondo de tela, apoyado en tu cadera, y el tirante, acolchado de punta a punta, se regula para que el peso se reparta y lo notes menos.",
-    "features": [
-      {
-        "title": "Se pone y se quita en segundos",
-        "text": "Pásatelo por un hombro y ajusta el tirante con una mano."
-      },
-      {
-        "title": "Tu hombro lo agradece",
-        "text": "El tirante es ancho y va acolchado entero, así que no se te clava."
-      },
-      {
-        "title": "Pegadito y seguro",
-        "text": "El asiento hondo de tela lo mantiene bien pegado a tu cadera."
-      },
-      {
-        "title": "Materiales con mimo",
-        "text": "Lona de algodón con textura. Lo estamos desarrollando para usar materiales OEKO-TEX® Standard 100."
-      },
-      {
-        "title": "Cabe en tu bolso",
-        "text": "Blandito y plano: cabe en la mochila o en el bolso del carrito."
-      }
-    ]
+    "callouts": {
+      "quick": "Se pone y se quita en segundos",
+      "slider": "Se ajusta con una mano",
+      "close": "Pegadito a tu cadera",
+      "padded": "Acolchado de punta a punta",
+      "seat": "Asiento hondo de media luna",
+      "markings": "Marcas en centímetros, a tu medida",
+      "canvas": "Lona de algodón con textura",
+      "folds": "Se dobla plano y cabe en el bolso"
+    },
+    "imageAlts": {
+      "adjust_in_use": "Madre o padre ajustando el tirante Hip NOMAD en la hebilla deslizante negra mientras lleva a su peque en la bandolera",
+      "strap_markings": "Primer plano del tirante acolchado verde salvia de Hip NOMAD sobre el hombro, con marcas en centímetros: 50, 60 y 70",
+      "seat_detail": "Primer plano del asiento profundo de tela en forma de media luna de la bandolera Hip NOMAD verde salvia",
+      "flat_lay": "La bandolera Hip NOMAD verde salvia completa, extendida: tirante acolchado con marcas en centímetros, hebilla deslizante y asiento profundo de tela"
+    }
   },
   "howItWorks": {
     "eyebrow": "Cómo funciona",
@@ -101,32 +95,6 @@
       }
     ],
     "cta": "Apúntate a la lista"
-  },
-  "details": {
-    "eyebrow": "Los detalles",
-    "title": "Pequeños detalles. Porteo más fácil.",
-    "items": {
-      "strap_markings": {
-        "title": "Siempre a tu medida",
-        "text": "El tirante acolchado lleva marcas en centímetros.",
-        "alt": "Primer plano del tirante acolchado verde salvia de Hip NOMAD sobre el hombro, con marcas en centímetros: 50, 60 y 70"
-      },
-      "adjust_in_use": {
-        "title": "Se ajusta en un momento",
-        "text": "Desliza la hebilla para aflojar o apretar.",
-        "alt": "Madre o padre ajustando el tirante Hip NOMAD en la hebilla deslizante negra mientras lleva a su peque en la bandolera"
-      },
-      "flat_lay": {
-        "title": "Mullido y cómodo",
-        "text": "Tirante acolchado entero, cómodo todo el día.",
-        "alt": "La bandolera Hip NOMAD verde salvia completa, extendida: tirante acolchado con marcas en centímetros, hebilla deslizante y asiento profundo de tela"
-      },
-      "seat_detail": {
-        "title": "Asiento hondo de media luna",
-        "text": "Sujeción segura y ergonómica mientras tu peque crece.",
-        "alt": "Primer plano del asiento profundo de tela en forma de media luna de la bandolera Hip NOMAD verde salvia"
-      }
-    }
   },
   "useCases": {
     "eyebrow": "Momentos de cada día",

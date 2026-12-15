@@ -3,23 +3,18 @@ import {
   Backpack,
   Building2,
   Coffee,
-  Feather,
-  Gem,
   Handbag,
   Plane,
   ShieldCheck,
   Sun,
-  Timer,
   Trees,
   WalletMinimal,
   Waves,
   type LucideIcon,
 } from "lucide-react";
-import { DETAIL_IMAGES, USE_CASES, type UseCase } from "@/config/site";
-import { cn } from "@/lib/utils";
+import { FEATURE_IMAGES, USE_CASES, type FeatureImageKey, type UseCase } from "@/config/site";
+import { AnnotatedPhoto } from "./AnnotatedPhoto";
 import { CtaLink } from "./CtaLink";
-import { ProductImage } from "./ProductImage";
-import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 import { useSectionView } from "./useSectionView";
 
@@ -40,178 +35,20 @@ function SectionHeading({
   );
 }
 
-/* ---------- Problem ---------- */
+/** Smaller heading for a part of a section (eyebrow + h3). */
+function SubHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div>
+      <p className="eyebrow mb-3">{eyebrow}</p>
+      <h3 className="max-w-xl text-3xl text-balance md:text-4xl">{title}</h3>
+    </div>
+  );
+}
+
+/* ---------- Life with a toddler: the problem, everyday moments, how it works ---------- */
+/** One section in three parts. Each part keeps its own `section_view` name (`problem`,
+ * `use_cases`, `how_it_works`) and anchor id. */
 const problemIcons: LucideIcon[] = [ArrowDownUp, Waves, Backpack];
-
-export function Problem() {
-  const { t } = useLanding();
-  const ref = useSectionView<HTMLElement>("problem");
-  return (
-    <section
-      ref={ref}
-      id="problem"
-      className="bg-blush text-foreground grain [--eyebrow-color:var(--ink)]"
-    >
-      <div className="container-nomad py-20 lg:py-28">
-        <p className="eyebrow mb-4">{t.problem.eyebrow}</p>
-        <h2 className="display-lg max-w-4xl text-balance text-foreground">{t.problem.title}</h2>
-        <ul className="mt-14 grid gap-8 md:grid-cols-3">
-          {t.problem.items.map((item, i) => {
-            const Icon = problemIcons[i] ?? Waves;
-            return (
-              <li key={item.title} className="rounded-lg bg-card p-6 shadow-soft">
-                <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
-                <h3 className="text-2xl">{item.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Solution / Features ---------- */
-/** Same order as solution.features: ease of use → parent comfort → child comfort → materials →
- * compactness. The first card is the largest and the last (compactness) the smallest: a slim strip
- * on phones, a narrow card beside materials from `sm` up (6-column grid: 6 / 3+3 / 4+2). */
-const featureIcons: LucideIcon[] = [Timer, ShieldCheck, Feather, Gem, Backpack];
-const featureSpans = [
-  "sm:col-span-6",
-  "sm:col-span-3",
-  "sm:col-span-3",
-  "sm:col-span-4",
-  "sm:col-span-2",
-];
-
-export function Solution() {
-  const { t } = useLanding();
-  const ref = useSectionView<HTMLElement>("solution");
-  return (
-    <section ref={ref} id="solution" className="bg-sand">
-      <div className="container-nomad grid gap-12 py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-20 lg:py-28">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading eyebrow={t.solution.eyebrow} title={t.solution.title} />
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            {t.solution.intro}
-          </p>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-6">
-          {t.solution.features.map((f, i) => {
-            const Icon = featureIcons[i] ?? Gem;
-            const lead = i === 0;
-            const compact = i === t.solution.features.length - 1;
-            return (
-              <li
-                key={f.title}
-                className={cn(
-                  "rounded-lg border border-tan bg-card shadow-soft transition-transform duration-300 hover:-translate-y-1",
-                  featureSpans[i],
-                  lead && "bg-mint",
-                  compact ? "flex items-center gap-4 px-5 py-4 sm:block sm:p-5" : "p-6",
-                )}
-              >
-                <Icon
-                  className={cn(
-                    "text-olive",
-                    compact ? "h-6 w-6 shrink-0 sm:mb-3" : "mb-4 h-7 w-7",
-                  )}
-                  aria-hidden
-                />
-                <div>
-                  <h3 className={lead ? "text-2xl" : compact ? "text-lg" : "text-xl"}>{f.title}</h3>
-                  <p
-                    className={cn(
-                      "leading-relaxed text-muted-foreground",
-                      compact ? "mt-1 text-sm" : "mt-2",
-                    )}
-                  >
-                    {f.text}
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- How it works ---------- */
-export function HowItWorks() {
-  const { t } = useLanding();
-  const ref = useSectionView<HTMLElement>("how_it_works");
-  return (
-    <section
-      ref={ref}
-      id="how-it-works"
-      className="scroll-mt-20 bg-mint text-foreground grain [--eyebrow-color:var(--ink)]"
-    >
-      <div className="container-nomad py-20 lg:py-28">
-        <SectionHeading eyebrow={t.howItWorks.eyebrow} title={t.howItWorks.title} />
-        <ol className="mt-12 grid gap-4 md:grid-cols-3">
-          {t.howItWorks.steps.map((step, i) => (
-            <li key={step.title} className="rounded-lg bg-card p-6 shadow-soft">
-              <span
-                aria-hidden
-                className="block text-5xl font-extrabold leading-none tracking-[-0.02em] text-foreground"
-              >
-                {i + 1}
-              </span>
-              <h3 className="mt-4 text-2xl">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-        <CtaLink location="how_it_works" label={t.howItWorks.cta} className="mt-10" />
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Product details ---------- */
-/** Detail cards cycle through the soft surface colours. */
-const detailCardColors = ["bg-blush", "bg-mint", "bg-sand"] as const;
-
-export function Details() {
-  const { t } = useLanding();
-  const ref = useSectionView<HTMLElement>("details");
-  return (
-    <section ref={ref} id="details" className="bg-background grain">
-      <div className="container-nomad py-20 lg:py-28">
-        <SectionHeading eyebrow={t.details.eyebrow} title={t.details.title} />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {DETAIL_IMAGES.map((image, i) => {
-            const item = t.details.items[image];
-            return (
-              <li
-                key={image}
-                className={`group flex flex-col overflow-hidden rounded-lg shadow-soft ${detailCardColors[i % detailCardColors.length]}`}
-              >
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <ProductImage
-                    image={image}
-                    alt={item.alt}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <PrototypeNote />
-                </div>
-                <div className="p-5">
-                  <h3 className="text-2xl">{item.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Everyday moments (use cases, text only) ---------- */
 const useCaseIcons: Record<UseCase, LucideIcon> = {
   city: Building2,
   outdoors: Trees,
@@ -219,29 +56,118 @@ const useCaseIcons: Record<UseCase, LucideIcon> = {
   travel: Plane,
 };
 
-export function UseCases() {
+export function ToddlerLife() {
   const { t } = useLanding();
-  const ref = useSectionView<HTMLElement>("use_cases");
+  const problemRef = useSectionView<HTMLDivElement>("problem");
+  const useCasesRef = useSectionView<HTMLDivElement>("use_cases");
+  const howRef = useSectionView<HTMLDivElement>("how_it_works");
   return (
     <section
-      ref={ref}
-      id="use-cases"
-      className="bg-mint text-foreground grain [--eyebrow-color:var(--ink)]"
+      id="problem"
+      className="scroll-mt-20 bg-blush text-foreground grain [--eyebrow-color:var(--ink)]"
     >
       <div className="container-nomad py-20 lg:py-28">
-        <SectionHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {USE_CASES.map((useCase) => {
-            const item = t.useCases.items[useCase];
-            const Icon = useCaseIcons[useCase];
-            return (
-              <li key={useCase} className="rounded-lg bg-card p-6 shadow-soft">
-                <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
-                <h3 className="text-2xl">{item.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
+        <div ref={problemRef}>
+          <SectionHeading eyebrow={t.problem.eyebrow} title={t.problem.title} />
+          <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6">
+            {t.problem.items.map((item, i) => {
+              const Icon = problemIcons[i] ?? Waves;
+              return (
+                <li key={item.title} className="rounded-lg bg-card p-6 shadow-soft">
+                  <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
+                  <h3 className="text-2xl">{item.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div
+          ref={useCasesRef}
+          id="use-cases"
+          className="mt-16 scroll-mt-20 border-t border-tan pt-12 lg:mt-20 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12 lg:pt-16"
+        >
+          <SubHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-0">
+            {USE_CASES.map((useCase) => {
+              const item = t.useCases.items[useCase];
+              const Icon = useCaseIcons[useCase];
+              return (
+                <li key={useCase} className="rounded-lg bg-card p-6 shadow-soft">
+                  <Icon className="mb-4 h-7 w-7 text-olive" aria-hidden />
+                  <h4 className="text-xl">{item.title}</h4>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div
+          ref={howRef}
+          id="how-it-works"
+          className="mt-16 scroll-mt-20 border-t border-tan pt-12 lg:mt-20 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12 lg:pt-16"
+        >
+          <div>
+            <SubHeading eyebrow={t.howItWorks.eyebrow} title={t.howItWorks.title} />
+            <CtaLink
+              location="how_it_works"
+              label={t.howItWorks.cta}
+              className="mt-8 hidden lg:inline-flex"
+            />
+          </div>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-0">
+            {t.howItWorks.steps.map((step, i) => (
+              <li key={step.title} className="rounded-lg bg-card p-6 shadow-soft">
+                <span
+                  aria-hidden
+                  className="block text-5xl font-extrabold leading-none tracking-[-0.02em] text-foreground"
+                >
+                  {i + 1}
+                </span>
+                <h4 className="mt-4 text-xl">{step.title}</h4>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
               </li>
-            );
-          })}
+            ))}
+          </ol>
+          <CtaLink location="how_it_works" label={t.howItWorks.cta} className="mt-10 lg:hidden" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Hip NOMAD steps in: features written on the product photos ---------- */
+/** Tile layout per photo. Phones: a two-column grid, wide / small, small / wide. From `sm` up:
+ * 2 × 2, the top row portrait (4:5), the bottom row square; beside the heading from `xl` up.
+ * `--ta` is the tile's aspect ratio. The photos are small (~340–520 px wide), so the grid is
+ * capped at 48rem: tiles stay near their real size. */
+const featureTiles: Record<FeatureImageKey, string> = {
+  adjust_in_use: "col-span-2 sm:col-span-1 [--ta:0.8]",
+  strap_markings: "[--ta:0.75] sm:[--ta:0.8]",
+  seat_detail: "[--ta:0.75] sm:[--ta:1]",
+  flat_lay: "col-span-2 sm:col-span-1 [--ta:1]",
+};
+
+export function Solution() {
+  const { t } = useLanding();
+  const ref = useSectionView<HTMLElement>("solution");
+  return (
+    <section ref={ref} id="solution" className="bg-background grain">
+      <div className="container-nomad grid gap-10 py-20 lg:py-28 xl:grid-cols-[1fr_1.3fr] xl:gap-16">
+        <div className="xl:sticky xl:top-28 xl:self-start">
+          <SectionHeading eyebrow={t.solution.eyebrow} title={t.solution.title} />
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground xl:max-w-md">
+            {t.solution.intro}
+          </p>
+        </div>
+        <ul className="grid grid-cols-2 gap-3 sm:max-w-3xl sm:gap-4 xl:max-w-none">
+          {FEATURE_IMAGES.map(({ image, callouts }) => (
+            <li key={image} className={featureTiles[image]}>
+              <AnnotatedPhoto image={image} callouts={callouts} />
+            </li>
+          ))}
         </ul>
       </div>
     </section>

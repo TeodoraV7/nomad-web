@@ -60,28 +60,22 @@
     "eyebrow": "Tu uskače Hip NOMAD",
     "title": "Mališanu mekano sedište. Tebi bolja ravnoteža.",
     "intro": "Hip NOMAD je meka kuk nosiljka koja se nosi ukoso, preko jednog ramena. Mališan sedi u dubokom sedištu od tkanine, oslonjen na tvoj kuk, a naramenica je podstavljena celom dužinom i podešava se, pa se težina manje oseća.",
-    "features": [
-      {
-        "title": "Staviš i skineš za tren",
-        "text": "Prebaci je preko ramena i jednom rukom podesi naramenicu."
-      },
-      {
-        "title": "Lakše za tvoje rame",
-        "text": "Široka naramenica je podstavljena celom dužinom, pa se ne useca u rame."
-      },
-      {
-        "title": "Blizu i sigurno",
-        "text": "Duboko sedište od tkanine drži mališana tik uz tvoj kuk."
-      },
-      {
-        "title": "Pažljivo birani materijali",
-        "text": "Pamučno platno sa teksturom; razvija se tako da koristi materijale po OEKO-TEX® Standard 100."
-      },
-      {
-        "title": "Stane u torbu",
-        "text": "Meka je i ravna, pa stane u ranac ili torbu za kolica."
-      }
-    ]
+    "callouts": {
+      "quick": "Staviš i skineš za tren",
+      "slider": "Podešava se jednom rukom",
+      "close": "Drži mališana tik uz kuk",
+      "padded": "Podstavljena celom dužinom",
+      "seat": "Duboko sedište u obliku polumeseca",
+      "markings": "Oznake u centimetrima, po tvojoj meri",
+      "canvas": "Pamučno platno sa teksturom",
+      "folds": "Složi se ravno i stane u torbu"
+    },
+    "imageAlts": {
+      "adjust_in_use": "Roditelj podešava Hip NOMAD naramenicu na crnom klizaču dok nosi dete u nosiljci",
+      "strap_markings": "Krupni plan podstavljene Hip NOMAD naramenice boje žalfije na ramenu, sa oznakama u centimetrima 50, 60 i 70",
+      "seat_detail": "Krupni plan dubokog platnenog sedišta u obliku polumeseca na Hip NOMAD nosiljci boje žalfije",
+      "flat_lay": "Cela Hip NOMAD nosiljka boje žalfije položena na podlogu: podstavljena naramenica sa oznakama u centimetrima, klizač i duboko platneno sedište"
+    }
   },
   "howItWorks": {
     "eyebrow": "Kako se nosi",
@@ -101,32 +95,6 @@
       }
     ],
     "cta": "Budi među prvima"
-  },
-  "details": {
-    "eyebrow": "Detalji",
-    "title": "Mali detalji. Lakše nošenje.",
-    "items": {
-      "strap_markings": {
-        "title": "Svaki put po tvojoj meri",
-        "text": "Na podstavljenoj naramenici su ucrtani centimetri.",
-        "alt": "Krupni plan podstavljene Hip NOMAD naramenice boje žalfije na ramenu, sa oznakama u centimetrima 50, 60 i 70"
-      },
-      "adjust_in_use": {
-        "title": "Podešava se brzo i lako",
-        "text": "Samo pomeriš klizač — olabaviš ili zategneš.",
-        "alt": "Roditelj podešava Hip NOMAD naramenicu na crnom klizaču dok nosi dete u nosiljci"
-      },
-      "flat_lay": {
-        "title": "Mekano i udobno",
-        "text": "Cela naramenica podstavljena, udobna ceo dan.",
-        "alt": "Cela Hip NOMAD nosiljka boje žalfije položena na podlogu: podstavljena naramenica sa oznakama u centimetrima, klizač i duboko platneno sedište"
-      },
-      "seat_detail": {
-        "title": "Duboko sedište u obliku polumeseca",
-        "text": "Drži mališana sigurno i ergonomski, i kad poraste.",
-        "alt": "Krupni plan dubokog platnenog sedišta u obliku polumeseca na Hip NOMAD nosiljci boje žalfije"
-      }
-    }
   },
   "useCases": {
     "eyebrow": "Svakodnevni trenuci",
