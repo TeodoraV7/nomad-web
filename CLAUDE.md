@@ -75,7 +75,7 @@ src/
     __root.tsx             HTML shell, fonts, Consent Mode bootstrap script
     index.tsx              "/" → language detection → redirect to /en | /es | /sr
     $lang.tsx              layout: Header, Footer, CookieBanner, LandingProvider
-    $lang.index.tsx        landing (Hero, ToddlerLife, Solution, Pricing, Accessories, Safety, Faq, WaitlistForm, StickyCta)
+    $lang.index.tsx        landing (Hero, EverydayLife, Solution, Pricing, Accessories, Safety, Faq, WaitlistForm, StickyCta)
     $lang.{privacy,cookies,legal}.tsx   placeholder legal pages
   routeTree.gen.ts         AUTO-GENERATED, never edit by hand
   components/landing/      landing page components + LandingContext (locale, t, heroVariant)
