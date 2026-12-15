@@ -192,6 +192,41 @@
   color: var(--eyebrow-color, var(--sage-deep));
 }
 
+/*
+ * Row of cards on phones (< 768px, the `md` breakpoint): one horizontal, swipeable row that runs to
+ * the screen edges, with the next card peeking in. From `md` up it has no effect, so the element's
+ * own `md:grid …` classes lay the cards out. Use with a gap class, e.g.
+ * `swipe-row gap-4 md:grid md:grid-cols-3`.
+ */
+@utility swipe-row {
+  @media (width < 48rem) {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Bleed to the screen edges (container-nomad padding). */
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    /* Room for the card shadows, which the scroller would otherwise clip. */
+    padding-block: 0.25rem 2rem;
+    margin-block: -0.25rem -2rem;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    & > * {
+      flex: 0 0 min(80%, 20rem);
+      scroll-snap-align: start;
+    }
+    @media (width >= 40rem) {
+      margin-inline: -2rem;
+      padding-inline: 2rem;
+      scroll-padding-inline: 2rem;
+    }
+  }
+}
+
 @utility display-xl {
   font-weight: 800;
   line-height: 1.05;

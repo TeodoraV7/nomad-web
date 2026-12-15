@@ -47,7 +47,7 @@ function SubHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
 
 /* ---------- Life with a toddler: the problem, everyday moments, how it works ---------- */
 /** One section in three parts. Each part keeps its own `section_view` name (`problem`,
- * `use_cases`, `how_it_works`) and anchor id. */
+ * `use_cases`, `how_it_works`) and anchor id. On phones each row of cards swipes sideways. */
 const problemIcons: LucideIcon[] = [ArrowDownUp, Waves, Backpack];
 const useCaseIcons: Record<UseCase, LucideIcon> = {
   city: Building2,
@@ -69,7 +69,7 @@ export function ToddlerLife() {
       <div className="container-nomad py-20 lg:py-28">
         <div ref={problemRef}>
           <SectionHeading eyebrow={t.problem.eyebrow} title={t.problem.title} />
-          <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6">
+          <ul className="swipe-row mt-10 gap-4 md:mt-14 md:grid md:grid-cols-3 md:gap-6">
             {t.problem.items.map((item, i) => {
               const Icon = problemIcons[i] ?? Waves;
               return (
@@ -89,7 +89,7 @@ export function ToddlerLife() {
           className="mt-16 scroll-mt-20 border-t border-tan pt-12 lg:mt-20 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12 lg:pt-16"
         >
           <SubHeading eyebrow={t.useCases.eyebrow} title={t.useCases.title} />
-          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-0">
+          <ul className="swipe-row mt-8 gap-4 md:grid md:grid-cols-2 lg:mt-0">
             {USE_CASES.map((useCase) => {
               const item = t.useCases.items[useCase];
               const Icon = useCaseIcons[useCase];
@@ -117,7 +117,7 @@ export function ToddlerLife() {
               className="mt-8 hidden lg:inline-flex"
             />
           </div>
-          <ol className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-0">
+          <ol className="swipe-row mt-8 gap-4 md:grid md:grid-cols-3 lg:mt-0">
             {t.howItWorks.steps.map((step, i) => (
               <li key={step.title} className="rounded-lg bg-card p-6 shadow-soft">
                 <span
@@ -223,7 +223,7 @@ export function Accessories() {
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           {t.accessories.text}
         </p>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="swipe-row mt-12 gap-4 md:grid md:grid-cols-2 lg:grid-cols-4">
           {t.accessories.items.map((item) => {
             const Icon = accessoryIcons[item.key] ?? Backpack;
             return (
@@ -254,7 +254,7 @@ export function Safety() {
       <div className="container-nomad py-20 lg:py-28">
         <p className="eyebrow mb-4">{t.safety.eyebrow}</p>
         <h2 className="display-lg text-foreground">{t.safety.title}</h2>
-        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+        <ul className="swipe-row mt-12 gap-4 md:grid md:grid-cols-2 md:gap-6">
           {t.safety.items.map((item) => (
             <li key={item.title} className="rounded-lg border border-tan bg-card p-6">
               <ShieldCheck className="mb-4 h-7 w-7 text-olive" aria-hidden />
