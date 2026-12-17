@@ -7,6 +7,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { ACTIVE_EXPERIMENT } from "@/experiments/config";
 import { activeVariantFor } from "./experiment";
+import { retryOnJwtClockSkew } from "./supabase-retry";
 
 const lang = z.enum(["en", "es", "sr"]);
 const path = z.string().max(2000).nullable();
@@ -29,7 +30,10 @@ export const logCookieConsent = createServerFn({ method: "POST" })
       .parse(data),
   )
   .handler(async ({ data }): Promise<{ ok: boolean }> => {
-    const { error } = await (await db()).from("cookie_consent_log").insert(data);
+    const client = await db();
+    const { error } = await retryOnJwtClockSkew("cookie_consent_log", () =>
+      client.from("cookie_consent_log").insert(data),
+    );
     if (error) console.error("cookie_consent_log insert failed", error.code, error.message);
     return { ok: !error };
   });
@@ -55,11 +59,12 @@ export const logExposure = createServerFn({ method: "POST" })
       .parse(data),
   )
   .handler(async ({ data }): Promise<{ ok: boolean }> => {
-    const { error } = await (
-      await db()
-    )
-      .from("ab_exposures")
-      .upsert(data, { onConflict: "visitor_id,experiment_id", ignoreDuplicates: true });
+    const client = await db();
+    const { error } = await retryOnJwtClockSkew("ab_exposures", () =>
+      client
+        .from("ab_exposures")
+        .upsert(data, { onConflict: "visitor_id,experiment_id", ignoreDuplicates: true }),
+    );
     if (error) console.error("ab_exposures insert failed", error.code, error.message);
     return { ok: !error };
   });

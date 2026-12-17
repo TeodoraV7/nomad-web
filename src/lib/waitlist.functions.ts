@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { CHILD_AGES, FIRST_ACCESSORIES, MAIN_USES } from "@/config/site";
 import { REQUIRE_CONSENT_FOR_EXPERIMENT } from "@/experiments/config";
+import { retryOnJwtClockSkew } from "./supabase-retry";
 
 const optionalText = z.string().max(300).nullable().optional();
 
@@ -49,32 +50,34 @@ export const joinWaitlist = createServerFn({ method: "POST" })
     const enrolled = data.consent_analytics || !REQUIRE_CONSENT_FOR_EXPERIMENT;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.rpc("join_waitlist", {
-      p: {
-        email: data.email,
-        country: data.country,
-        child_age: data.child_age,
-        main_use: data.main_use,
-        first_accessory: data.first_accessory ?? null,
-        language: data.language,
-        hero_variant: data.hero_variant,
-        utm_source: data.utm_source ?? null,
-        utm_medium: data.utm_medium ?? null,
-        utm_campaign: data.utm_campaign ?? null,
-        utm_content: data.utm_content ?? null,
-        utm_term: data.utm_term ?? null,
-        referrer: data.referrer ?? null,
-        landing_path: data.landing_path ?? null,
-        ga_client_id: null, // filled once GTM is added
-        ga_session_id: null,
-        visitor_id: enrolled ? (data.visitor_id ?? null) : null,
-        experiment_id: enrolled ? (data.experiment_id ?? null) : null,
-        variant: enrolled ? (data.variant ?? null) : null,
-        consent_analytics: data.consent_analytics,
-        is_internal: data.is_internal,
-        policy_version: "2026-09-v0",
-      },
-    });
+    const { error } = await retryOnJwtClockSkew("join_waitlist", () =>
+      supabaseAdmin.rpc("join_waitlist", {
+        p: {
+          email: data.email,
+          country: data.country,
+          child_age: data.child_age,
+          main_use: data.main_use,
+          first_accessory: data.first_accessory ?? null,
+          language: data.language,
+          hero_variant: data.hero_variant,
+          utm_source: data.utm_source ?? null,
+          utm_medium: data.utm_medium ?? null,
+          utm_campaign: data.utm_campaign ?? null,
+          utm_content: data.utm_content ?? null,
+          utm_term: data.utm_term ?? null,
+          referrer: data.referrer ?? null,
+          landing_path: data.landing_path ?? null,
+          ga_client_id: null, // filled once GTM is added
+          ga_session_id: null,
+          visitor_id: enrolled ? (data.visitor_id ?? null) : null,
+          experiment_id: enrolled ? (data.experiment_id ?? null) : null,
+          variant: enrolled ? (data.variant ?? null) : null,
+          consent_analytics: data.consent_analytics,
+          is_internal: data.is_internal,
+          policy_version: "2026-09-v0",
+        },
+      }),
+    );
 
     if (error) {
       if (error.code === "23505") return { ok: false, error: "duplicate" };
