@@ -33,15 +33,15 @@ only. There is **no pre-order or payment signal yet**.
 
 ## 2. Sources
 
-| Source                 | Where it lives                        | PII                | Status                                                        |
-| ---------------------- | ------------------------------------- | ------------------ | ------------------------------------------------------------- |
-| Waitlist signups       | Supabase `public.waitlist_signups`    | **Yes** (email)    | live                                                          |
-| Signup attribution     | Supabase `public.signup_attribution`  | No                 | live (`ga_*` columns always `null`)                           |
-| Consent log (waitlist) | Supabase `public.consent_log`         | Linked to a signup | live                                                          |
-| Behavioural events     | `window.dataLayer` → GTM → GA4        | No                 | `dataLayer` live; GTM not loaded while `VITE_GTM_ID` is empty |
-| Experiment exposures   | Supabase `public.ab_exposures`        | No (visitor ID)    | soft launch (`soft_launch_prep`, not merged yet)              |
-| Cookie decisions       | Supabase `public.cookie_consent_log`  | No                 | soft launch (`soft_launch_prep`, not merged yet)              |
-| Cookie choice          | Browser `localStorage` (`hn_consent`) | No                 | live                                                          |
+| Source                 | Where it lives                        | PII                | Status                                                                               |
+| ---------------------- | ------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
+| Waitlist signups       | Supabase `public.waitlist_signups`    | **Yes** (email)    | live                                                                                 |
+| Signup attribution     | Supabase `public.signup_attribution`  | No                 | live (`ga_*` columns always `null`)                                                  |
+| Consent log (waitlist) | Supabase `public.consent_log`         | Linked to a signup | live                                                                                 |
+| Behavioural events     | `window.dataLayer` → GTM → GA4        | No                 | `dataLayer` live; GTM `GTM-5GCZSMR9` loads in the production build; GA4 being set up |
+| Experiment exposures   | Supabase `public.ab_exposures`        | No (visitor ID)    | live since 2026-12-17                                                                |
+| Cookie decisions       | Supabase `public.cookie_consent_log`  | No                 | live since 2026-12-17                                                                |
+| Cookie choice          | Browser `localStorage` (`hn_consent`) | No                 | live                                                                                 |
 
 Browser storage keys (`localStorage`):
 
