@@ -33,10 +33,7 @@
     "cta": "Apúntate a la lista",
     "secondary": "Saber más",
     "imageAlt": "Madre de espaldas caminando por una calle soleada con su peque en la cadera, en una bandolera Hip NOMAD verde salvia con tirante acolchado",
-    "badges": [
-      "Tirante acolchado",
-      "Rápido de poner y quitar"
-    ]
+    "badges": ["Tirante acolchado", "Rápido de poner y quitar"]
   },
   "everyday": {
     "eyebrow": "El día a día con un peque",
@@ -263,17 +260,10 @@
   },
   "cookie": {
     "title": "Cookies, en resumen.",
-    "text": "Usamos cookies para entender cómo se usa esta página y, si nos lo permites, para medir nuestros anuncios. No se activa nada hasta que elijas.",
-    "acceptAll": "Aceptar todas",
-    "rejectAll": "Rechazar todas",
-    "customize": "Personalizar",
-    "save": "Guardar",
-    "necessary": "Necesarias",
-    "necessaryDesc": "Imprescindibles para que la web funcione. Siempre activas.",
-    "analytics": "Analítica",
-    "analyticsDesc": "Nos ayuda a ver qué secciones se leen y dónde la gente se va.",
-    "marketing": "Marketing",
-    "marketingDesc": "Nos permite medir si nuestros anuncios en Instagram y buscadores llegan a las familias adecuadas."
+    "text": "Si nos das tu permiso, usamos cookies de analítica para ver qué partes de esta página se leen. No usamos cookies publicitarias. Puedes cambiar tu elección cuando quieras en Configurar cookies.",
+    "policyLink": "Lee nuestra Política de privacidad.",
+    "accept": "Aceptar analítica",
+    "reject": "Rechazar"
   },
   "legalPages": {
     "back": "Volver a Hip NOMAD",

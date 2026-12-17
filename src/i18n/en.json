@@ -33,10 +33,7 @@
     "cta": "Join the waitlist",
     "secondary": "Learn more",
     "imageAlt": "Mother seen from behind walking down a sunny city street, carrying a toddler on her hip in a sage-green Hip NOMAD sling with a padded strap",
-    "badges": [
-      "Padded shoulder strap",
-      "Quick on and off"
-    ]
+    "badges": ["Padded shoulder strap", "Quick on and off"]
   },
   "everyday": {
     "eyebrow": "Everyday life with a toddler",
@@ -263,17 +260,10 @@
   },
   "cookie": {
     "title": "Cookies, briefly.",
-    "text": "We use cookies to understand how people use this page and, if you allow it, to measure our ads. Nothing is set until you choose.",
-    "acceptAll": "Accept all",
-    "rejectAll": "Reject all",
-    "customize": "Customize",
-    "save": "Save choices",
-    "necessary": "Necessary",
-    "necessaryDesc": "Required for the site to work. Always on.",
-    "analytics": "Analytics",
-    "analyticsDesc": "Helps us understand which sections people read and where they drop off.",
-    "marketing": "Marketing",
-    "marketingDesc": "Lets us measure whether our Instagram and search ads reach the right parents."
+    "text": "With your OK, we use analytics cookies to see which parts of this page people read. We don't use advertising cookies. You can change your choice anytime under Cookie settings.",
+    "policyLink": "Read our Privacy Policy.",
+    "accept": "Accept analytics",
+    "reject": "Reject"
   },
   "legalPages": {
     "back": "Back to Hip NOMAD",

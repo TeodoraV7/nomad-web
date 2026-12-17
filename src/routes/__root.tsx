@@ -13,7 +13,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { GTM_ID } from "@/config/site";
 import { consentBootstrapScript } from "@/lib/analytics";
-import { CONSENT_STORAGE_KEY } from "@/lib/consent";
+import { INTERNAL_STORAGE_KEY } from "@/lib/attribution";
+import { CONSENT_STORAGE_KEY, CONSENT_VERSION } from "@/lib/consent";
 
 function NotFoundComponent() {
   return (
@@ -99,8 +100,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
-      // Consent Mode v2 defaults + stored choice + (optional) GTM loader. Must run before anything else.
-      { children: consentBootstrapScript(GTM_ID, CONSENT_STORAGE_KEY) },
+      // ?qa= flag + Consent Mode v2 defaults from the stored choice + (optional) GTM loader.
+      // Must run before anything else.
+      {
+        children: consentBootstrapScript({
+          gtmId: GTM_ID,
+          consentKey: CONSENT_STORAGE_KEY,
+          consentVersion: CONSENT_VERSION,
+          internalKey: INTERNAL_STORAGE_KEY,
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
