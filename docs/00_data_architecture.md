@@ -6,9 +6,11 @@ reach the analysis warehouse. The site is one of the sources described in
 and follows the same conventions and privacy rules. This document is the source of truth for the
 website side: the operational database (Supabase) and the event contract (`dataLayer`).
 
-**Status.** The waitlist and the `dataLayer` events are live. GTM/GA4 are not configured yet, and
-nothing flows to BigQuery yet. The planned parts are recorded in §7 so they can be added without
-redesigning what exists.
+**Status.** The waitlist and the `dataLayer` events are live. The soft launch tracking (December
+2026, [`soft_launch_tracking_spec.md`](soft_launch_tracking_spec.md)) adds an analytics-only cookie
+banner, a visitor ID and the A/A test `soft_launch_aa_v1`, exposures and cookie decisions in
+Supabase, and GTM `GTM-5GCZSMR9` in the production build. Its migrations (`20261217*`) are **not
+applied yet**. GA4 is being set up; nothing flows to BigQuery yet (§7).
 
 ---
 
@@ -31,17 +33,32 @@ only. There is **no pre-order or payment signal yet**.
 
 ## 2. Sources
 
-| Source                 | Where it lives                              | PII                | Status                                                        |
-| ---------------------- | ------------------------------------------- | ------------------ | ------------------------------------------------------------- |
-| Waitlist signups       | Supabase `public.waitlist_signups`          | **Yes** (email)    | live                                                          |
-| Signup attribution     | Supabase `public.signup_attribution`        | No                 | live (`ga_*` columns always `null`)                           |
-| Consent log (waitlist) | Supabase `public.consent_log`               | Linked to a signup | live                                                          |
-| Behavioural events     | `window.dataLayer` → GTM → GA4              | No                 | `dataLayer` live; GTM not loaded while `VITE_GTM_ID` is empty |
-| Cookie choice          | Browser `localStorage` (`nomad_consent_v1`) | No                 | live; not stored server-side                                  |
+| Source                 | Where it lives                        | PII                | Status                                                        |
+| ---------------------- | ------------------------------------- | ------------------ | ------------------------------------------------------------- |
+| Waitlist signups       | Supabase `public.waitlist_signups`    | **Yes** (email)    | live                                                          |
+| Signup attribution     | Supabase `public.signup_attribution`  | No                 | live (`ga_*` columns always `null`)                           |
+| Consent log (waitlist) | Supabase `public.consent_log`         | Linked to a signup | live                                                          |
+| Behavioural events     | `window.dataLayer` → GTM → GA4        | No                 | `dataLayer` live; GTM not loaded while `VITE_GTM_ID` is empty |
+| Experiment exposures   | Supabase `public.ab_exposures`        | No (visitor ID)    | soft launch; migration not applied yet                        |
+| Cookie decisions       | Supabase `public.cookie_consent_log`  | No                 | soft launch; migration not applied yet                        |
+| Cookie choice          | Browser `localStorage` (`hn_consent`) | No                 | live                                                          |
 
-Browser storage keys: `nomad_lang_v1`, `nomad_consent_v1` and `nomad_hero_variant_v1`
-(`localStorage`; the variant key is written only while the hero test is on, §6) and
-`nomad_attribution_v1` (`sessionStorage`).
+Browser storage keys (`localStorage`):
+
+| Key                      | Written                                     | Value                                                                     |
+| ------------------------ | ------------------------------------------- | ------------------------------------------------------------------------- |
+| `nomad_lang_v1`          | Always                                      | Last language                                                             |
+| `hn_consent`             | On a cookie banner decision                 | `{ analytics: "granted" \| "denied", version: 1, ts }`                    |
+| `hn_internal`            | `?qa=1` (removed by `?qa=0`)                | `"1"`: internal (QA) traffic                                              |
+| `hn_visitor_id`          | Analytics consent (enrolment)               | `crypto.randomUUID()`, created once                                       |
+| `hn_first_seen_at`       | Analytics consent (enrolment)               | ISO timestamp, created once                                               |
+| `hn_exp_<experiment_id>` | Once the exposure row is stored in Supabase | The variant                                                               |
+| `hn_first_touch`         | Analytics consent, once                     | `{ utm_*, referrer_domain, landing_path, lang, ts }` of the first landing |
+
+Without analytics consent only `nomad_lang_v1`, `hn_consent` and (for QA) `hn_internal` are
+written. Rejecting after accepting removes `hn_visitor_id`, `hn_first_seen_at`, `hn_exp_*`,
+`hn_first_touch` and the `_ga*` cookies. The keys used before the soft launch (`nomad_consent_v1`,
+`nomad_hero_variant_v1`, `nomad_attribution_v1` in `sessionStorage`) are removed on load.
 
 ---
 
@@ -61,8 +78,16 @@ join_waitlist(p jsonb)  SECURITY DEFINER, one transaction
   ├─► signup_attribution    (no PII)
   └─► consent_log           (proof of consent)
 
-track()  (src/lib/analytics.ts) ──► window.dataLayer ──► GTM (if VITE_GTM_ID) ──► GA4 ──► BigQuery export (planned)
+CookieBanner ──► applyConsent (LandingContext)
+  ├─► hn_consent + Consent Mode update
+  ├─► logCookieConsent  (src/lib/tracking.functions.ts) ──► cookie_consent_log
+  └─► accept: enrol (src/lib/experiment.ts) ──► logExposure ──► ab_exposures (once per visitor)
+
+track()  (src/lib/analytics.ts) ──► window.dataLayer ──► GTM (production build) ──► GA4 ──► BigQuery export (planned)
 ```
+
+`logCookieConsent` and `logExposure` are server functions like `joinWaitlist`: zod validation,
+then an insert with the service role key. The browser never talks to these tables directly.
 
 ---
 
@@ -71,17 +96,23 @@ track()  (src/lib/analytics.ts) ──► window.dataLayer ──► GTM (if VIT
 Source of truth: [`supabase/migrations/`](../supabase/migrations), applied manually in the Supabase
 SQL Editor until the CLI is linked:
 
-| Migration                                     | Change                                                        | Applied    |
-| --------------------------------------------- | ------------------------------------------------------------- | ---------- |
-| `20260929_init_waitlist.sql`                  | Three tables, RLS, `join_waitlist`                            | 2026-09-29 |
-| `20261209120000_waitlist_first_accessory.sql` | `waitlist_signups.first_accessory`, `join_waitlist` stores it | 2026-12-09 |
+| Migration                                          | Change                                                                                     | Applied    |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------- |
+| `20260929_init_waitlist.sql`                       | Three tables, RLS, `join_waitlist`                                                         | 2026-09-29 |
+| `20261209120000_waitlist_first_accessory.sql`      | `waitlist_signups.first_accessory`, `join_waitlist` stores it                              | 2026-12-09 |
+| `20261217120000_cookie_consent_log.sql`            | `cookie_consent_log` (cookie banner decisions)                                             | pending    |
+| `20261217120100_ab_exposures.sql`                  | `ab_exposures` (experiment exposures)                                                      | pending    |
+| `20261217120200_signup_attribution_experiment.sql` | Experiment, consent and internal flag on `signup_attribution`; `join_waitlist` stores them | pending    |
+| `20261217120300_analytics_views.sql`               | Schema `analytics`: `v_waitlist`, `v_exposures`, `v_consent`                               | pending    |
 
 ### Access
 
 - **RLS is enabled on every table and there are no policies.** `anon` and `authenticated` have no
   access. The browser client cannot read or write waitlist data.
-- The only write path is the `join_waitlist` function. `EXECUTE` is revoked from `public`, `anon`
-  and `authenticated` and granted only to `service_role`.
+- The only write paths are server functions using the service role key: `join_waitlist` (RPC;
+  `EXECUTE` is revoked from `public`, `anon` and `authenticated` and granted only to
+  `service_role`), and inserts into `ab_exposures` and `cookie_consent_log` (table privileges
+  revoked from `anon` and `authenticated`).
 - A duplicate email raises Postgres `23505`, which the server function maps to
   `{ ok: false, error: "duplicate" }` (a friendly message in the form).
 
@@ -103,15 +134,19 @@ SQL Editor until the CLI is linked:
 
 ### `signup_attribution` — no personal data, joinable with GA4
 
-| Column                                                                | Type                                                    | Notes                                                     |
-| --------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
-| `signup_id`                                                           | `uuid` PK, FK → `waitlist_signups.id` ON DELETE CASCADE | 1:1 with a signup                                         |
-| `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` | `text`                                                  | First landing of the session, truncated to 200 characters |
-| `referrer`                                                            | `text`                                                  | `document.referrer` on first landing                      |
-| `landing_path`                                                        | `text`                                                  | Path and query string of the first landing                |
-| `hero_variant`                                                        | `text`                                                  | `a` · `b`                                                 |
-| `ga_client_id`, `ga_session_id`                                       | `text`                                                  | Always `null` until GA4 is live (§7)                      |
-| `created_at`                                                          | `timestamptz` NOT NULL, default `now()`                 |                                                           |
+| Column                                                                | Type                                                    | Notes                                                                 |
+| --------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- |
+| `signup_id`                                                           | `uuid` PK, FK → `waitlist_signups.id` ON DELETE CASCADE | 1:1 with a signup                                                     |
+| `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` | `text`                                                  | First landing of the session, truncated to 200 characters             |
+| `referrer`                                                            | `text`                                                  | Referrer **domain** of the first landing (full URL before 2026-12-17) |
+| `landing_path`                                                        | `text`                                                  | Path and query string of the first landing                            |
+| `hero_variant`                                                        | `text`                                                  | Hero copy shown: `a` (control) · `b`                                  |
+| `visitor_id`                                                          | `uuid`                                                  | `hn_visitor_id`; `null` without analytics consent                     |
+| `experiment_id`, `variant`                                            | `text`                                                  | e.g. `soft_launch_aa_v1` / `A1`; `null` without consent               |
+| `consent_analytics`                                                   | `boolean`                                               | Analytics cookies accepted at signup                                  |
+| `is_internal`                                                         | `boolean` NOT NULL, default `false`                     | `?qa=1` browser                                                       |
+| `ga_client_id`, `ga_session_id`                                       | `text`                                                  | Always `null` until GA4 is live (§7)                                  |
+| `created_at`                                                          | `timestamptz` NOT NULL, default `now()`                 |                                                                       |
 
 ### `consent_log` — GDPR proof of consent
 
@@ -128,15 +163,49 @@ SQL Editor until the CLI is linked:
 
 `SECURITY DEFINER`, `search_path = public`. Reads `email`, `country`, `child_age`, `main_use`,
 `first_accessory`, `language`, `utm_*`, `referrer`, `landing_path`, `hero_variant`, `ga_client_id`,
-`ga_session_id` and `policy_version` from `p`, writes all three tables in one transaction and
-returns the new signup `id`.
+`ga_session_id`, `visitor_id`, `experiment_id`, `variant`, `consent_analytics`, `is_internal` and
+`policy_version` from `p`, writes all three tables in one transaction and returns the new signup
+`id`. Without analytics consent the server sends `visitor_id`, `experiment_id` and `variant` as
+`null`, whatever the browser sent.
+
+### `ab_exposures` — one row per visitor per experiment, no personal data
+
+| Column                                     | Type                                    | Notes                                    |
+| ------------------------------------------ | --------------------------------------- | ---------------------------------------- |
+| `id`                                       | `bigint` identity PK                    |                                          |
+| `visitor_id`                               | `uuid` NOT NULL                         | `hn_visitor_id`                          |
+| `experiment_id`, `variant`                 | `text` NOT NULL                         | Unique together with `visitor_id`        |
+| `first_seen_at`                            | `timestamptz`                           | Client value                             |
+| `exposed_at`                               | `timestamptz` NOT NULL, default `now()` | Server value                             |
+| `lang`, `landing_path`                     | `text`                                  |                                          |
+| `utm_source`, `utm_medium`, `utm_campaign` | `text`                                  | First touch                              |
+| `referrer_domain`                          | `text`                                  | Domain only                              |
+| `device_type`                              | `text`                                  | `mobile` (viewport < 768 px) · `desktop` |
+| `is_internal`                              | `boolean` NOT NULL, default `false`     |                                          |
+
+The server recomputes the variant from `visitor_id` and rejects a mismatch, and inserts with ON
+CONFLICT DO NOTHING.
+
+### `cookie_consent_log` — cookie banner decisions, anonymous
+
+`id` (`bigint` identity), `decision` (`accept` · `reject`, CHECK), `lang`, `landing_path` (this page
+load), `is_internal`, `created_at`. One row per decision, including changes made later in Cookie
+settings. No visitor ID, so the consent rate is decisions, not people. Not to be confused with
+`consent_log`, the proof of waitlist consent.
+
+### Schema `analytics` — export views
+
+`v_waitlist` (every `waitlist_signups` column except `email`, joined with `signup_attribution`,
+plus `is_duplicate_email`, always `false` while `email` is unique), `v_exposures` and `v_consent`
+(plain selects). `security_invoker` views; the schema is not exposed through the API and `anon` /
+`authenticated` have no access. These views are what gets exported (CSV) to BigQuery.
 
 ### Schema rules
 
 - Personal data (email, name, IP, phone…) goes **only** into `waitlist_signups`.
   `signup_attribution` stays free of it.
 - Deleting a `waitlist_signups` row cascades to its attribution and consent rows (right to erasure).
-- `country`, `child_age`, `main_use` and `first_accessory` have no CHECK constraint. Allowed values
+- `country`, `child_age`, `main_use`, `first_accessory`, `variant` and `device_type` have no CHECK constraint. Allowed values
   are defined in `src/config/site.ts` and enforced by the zod schema.
 - Column names follow the analysis conventions: `snake_case`, timestamps end in `_at`, booleans
   read as predicates (`is_`, `has_`).
@@ -145,25 +214,36 @@ returns the new signup `id`.
 
 ## 5. Event contract (`dataLayer`)
 
-Every event goes through `track()` and carries `language` (`en` · `es` · `sr`) and `hero_variant`
-(`a` · `b`). Event names and parameters are `snake_case`. Adding or renaming an event is a contract
-change: update `AnalyticsEvent` in `src/lib/analytics.ts`, this table, and any GTM tags.
+Every event goes through `track()` and carries `experiment_id` (the active experiment),
+`variant` (`null` while the visitor is not enrolled), `lang` (`en` · `es` · `sr`) and, for internal
+traffic only, `traffic_type: "internal"`. Event names and parameters are `snake_case`. Never email
+or other personal data. Adding or renaming an event is a contract change: update `AnalyticsEvent`
+in `src/lib/analytics.ts`, this table, and the GTM tags.
 
-| Event                 | Parameters                                                                                                                     | Fired when                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `cta_click`           | `cta_location` (`header` · `hero` · `how_it_works` · `pricing` · `accessories` · `sticky_mobile` · `footer`), `cta_text`       | A waitlist CTA is clicked                                                                                    |
-| `section_view`        | `section_name` (`hero` · `everyday` · `how_it_works` · `solution` · `pricing` · `accessories` · `safety` · `faq` · `waitlist`) | Half of the section is visible (or, if taller than the screen, it fills half the screen), once per page view |
-| `language_switch`     | `from_language`, `to_language`                                                                                                 | The language switcher is used                                                                                |
-| `faq_open`            | `question_id` (`age` · `put_on` · `price` · `launch` · `shipping` · `data`)                                                    | An FAQ item is opened                                                                                        |
-| `waitlist_form_start` | —                                                                                                                              | First interaction with the form                                                                              |
-| `waitlist_signup`     | `country`, `child_age`, `main_use`, `first_accessory` (form value or `none`)                                                   | The server confirms the signup                                                                               |
-| `waitlist_error`      | `error_type` (`validation_<field>` · `duplicate` · `invalid` · `server` · `network`)                                           | Validation or submission fails                                                                               |
-| `share_click`         | `channel` (`whatsapp` · `copy_link`)                                                                                           | A share button on the success screen is used                                                                 |
-| `consent_update`      | `consent_analytics`, `consent_marketing`                                                                                       | The cookie choice is saved (pushed by `updateConsent()`, not `track()`)                                      |
+| Event                 | Parameters                                                                                                                   | Fired when                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `consent_granted`     | —                                                                                                                            | The visitor accepts analytics cookies                                                                        |
+| `ab_exposure`         | —                                                                                                                            | After enrolment; once per page load for enrolled visitors                                                    |
+| `cta_click`           | `cta_location` (`header` · `hero` · `how_it_works` · `pricing` · `accessories` · `sticky_mobile` · `footer`), `cta_text`     | A waitlist CTA is clicked                                                                                    |
+| `section_view`        | `section_id` (`hero` · `everyday` · `how_it_works` · `solution` · `pricing` · `accessories` · `safety` · `faq` · `waitlist`) | Half of the section is visible (or, if taller than the screen, it fills half the screen), once per page view |
+| `language_switch`     | `from_language`, `to_language`                                                                                               | The language switcher is used                                                                                |
+| `faq_open`            | `question_id` (`age` · `put_on` · `price` · `launch` · `shipping` · `data`)                                                  | An FAQ item is opened                                                                                        |
+| `waitlist_form_start` | `form_location` (`waitlist`)                                                                                                 | First interaction with the form                                                                              |
+| `waitlist_submit`     | `form_location`, `country`, `child_age`, `main_use`, `first_accessory` (form value or `none`)                                | The server confirms the signup                                                                               |
+| `waitlist_error`      | `error_type` (`validation_<field>` · `duplicate` · `invalid` · `server` · `network`)                                         | Validation or submission fails                                                                               |
+| `share_click`         | `channel` (`whatsapp` · `copy_link`)                                                                                         | A share button on the success screen is used                                                                 |
 
-The bootstrap script in `src/routes/__root.tsx` also pushes `gtm_not_configured` when no GTM ID is
-set. A honeypot submission returns success without storing anything, so `waitlist_signup` can
-slightly overcount real signups. Supabase is the authoritative count.
+The bootstrap script in `src/routes/__root.tsx` sets the Consent Mode defaults from `hn_consent`
+(advertising storage always denied), pushes `{ traffic_type: "internal" }` for internal browsers
+before GTM loads, and pushes `gtm_not_configured` when no GTM ID is set. A honeypot submission
+returns success without storing anything, so `waitlist_submit` can slightly overcount real
+signups. Supabase is the authoritative count.
+
+On 2026-12-17 (soft launch tracking) the global parameters `language` and `hero_variant` became
+`lang`, `experiment_id`, `variant` and `traffic_type`; `section_view` sends `section_id` instead of
+`section_name`; `waitlist_signup` became `waitlist_submit` (plus `form_location`);
+`waitlist_form_start` got `form_location`; `consent_update` was replaced by `consent_granted`; and
+`ab_exposure` is new. GTM was not live before, so no GA4 history breaks.
 
 `details` (the product details section with four detail photos) was added on 2026-12-11.
 `use_cases` is still the use-case section, now as text cards without photos. Since the same day,
@@ -190,29 +270,26 @@ reach across this date with care.
 
 ---
 
-## 6. Attribution and hero A/B test
+## 6. Attribution and experiments
 
-- **Attribution** (`src/lib/attribution.ts`) is captured once per browser session, on the first page
-  load, and kept in `sessionStorage`. A signup later in the session carries the first landing's
-  UTMs, referrer and path.
-- **Hero variant** (`src/lib/experiment.ts`) priority: `?variant=a|b` override, then the stored
-  assignment, then a random 50/50 split. While the experiment is on, the assignment is stored in
-  `localStorage` (`nomad_hero_variant_v1`) and sent on every event and with every signup.
-  `HERO_EXPERIMENT_ENABLED = false` in `src/config/site.ts` puts everyone on `a` and stores nothing.
-- **Status: off.** `HERO_EXPERIMENT_ENABLED = false`, so everyone sees `a`, and every event and
-  signup carries `hero_variant = a`. The `?variant=` override works only while the experiment is on.
-  The experiment (hypothesis, metrics, sample size) is designed and recorded in the analysis repo
-  before it is switched on.
-- **Before switching it on:**
-  - The server always renders `a` and the client switches after hydration, so `b` visitors briefly
-    see `a`.
-  - The assignment is written to `localStorage` before any cookie choice; check whether that needs
-    consent.
-  - Browsers of earlier visitors still hold assignments from before the test was turned off. Change
-    the key in `src/lib/experiment.ts` (e.g. `nomad_hero_variant_v2`) so every visitor gets a fresh
-    assignment and no one carries earlier exposure into the experiment.
-- Hero copy for both variants lives in the i18n files. Changing variant copy mid-test changes the
-  experiment, so record it in the analysis repo when it happens.
+- **Attribution** (`src/lib/attribution.ts`): the landing (UTMs, referrer domain, path and query)
+  is read on every page load and kept in memory. With analytics consent the first touch is stored
+  once in `hn_first_touch`. A signup carries the stored first touch, or this page load's landing
+  without consent. Survey email traffic arrives with `?utm_source=survey&utm_medium=email`.
+- **Internal traffic:** `?qa=1` sets `hn_internal`, `?qa=0` removes it. While set, every Supabase
+  row gets `is_internal = true` and every `dataLayer` push gets `traffic_type: "internal"`.
+- **Experiment** (`src/experiments/config.ts`, `src/lib/experiment.ts`): `ACTIVE_EXPERIMENT` is
+  `soft_launch_aa_v1` with `A1` / `A2`, both rendering the current hero (`HERO_CONTENT_BY_VARIANT`).
+  Only visitors with analytics consent are enrolled (`VITE_REQUIRE_CONSENT_FOR_EXPERIMENT`, default
+  `true`); everyone else sees the control and nothing is stored. Assignment is deterministic:
+  `bucket = fnv1a32("<experiment_id>:<visitor_id>") % 10000`, `variants[0]` when
+  `bucket < split × 10000`. The analysis can recompute any visitor's variant. Test vectors:
+  `tests/experiment.test.ts` (`bun test`).
+- **Flicker:** the server renders the control and the client enrols after hydration. Invisible in
+  the A/A test; phase 2 (hero variants) must solve it together with decision D1 (visitors without
+  consent).
+- Methodology, metrics and decision rules live in the analysis repo (`08_ab_test_plan.md`).
+  Changing `ACTIVE_EXPERIMENT` or variant copy mid-test changes the experiment, so record it there.
 
 ---
 
@@ -223,17 +300,19 @@ The analysis warehouse is BigQuery project `nomad-503212`, layered
 transformation code for website data belongs in **the analysis repo**, not here. This repo owns
 only the operational schema and the event contract.
 
-| Source             | Proposed ingestion                                                                                                                        | Proposed `staging` table              |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| GA4 events         | Native GA4 → BigQuery export                                                                                                              | GA4's own export dataset (`events_*`) |
-| Waitlist signups   | Export of **non-personal columns only** (`id`, `country`, `child_age`, `main_use`, `first_accessory`, `language`, `status`, `created_at`) | `stg_waitlist_signups`                |
-| Signup attribution | Full export                                                                                                                               | `stg_signup_attribution`              |
+| Source           | Proposed ingestion                                                     | Proposed `staging` table              |
+| ---------------- | ---------------------------------------------------------------------- | ------------------------------------- |
+| GA4 events       | Native GA4 → BigQuery export                                           | GA4's own export dataset (`events_*`) |
+| Waitlist signups | CSV export of `analytics.v_waitlist` (signups + attribution, no email) | `stg_waitlist_signups`                |
+| Exposures        | CSV export of `analytics.v_exposures`                                  | `stg_ab_exposures`                    |
+| Cookie decisions | CSV export of `analytics.v_consent`                                    | `stg_cookie_consent`                  |
 
 - **Email never leaves Supabase.** It is needed to send launch emails, not for analysis. This is
   stricter than the analysis rule (email stays in `staging`) and removes the question entirely.
 - **Join key to GA4.** `signup_attribution.ga_client_id` / `ga_session_id` are meant to be filled
   from the GA4 cookie at signup, and only when analytics consent was granted. Until then the join
-  to GA4 sessions is not possible, and analysis uses UTMs and `hero_variant` only.
+  to GA4 sessions is not possible. `visitor_id` joins signups (`signup_attribution`) to exposures,
+  and GA4 events carry `experiment_id` and `variant`.
 
 ---
 
@@ -244,8 +323,12 @@ only the operational schema and the event contract.
 - **Purpose limitation.** Emails are collected for launch notification (`consent_type =
 'waitlist_email'`). Using them for anything else needs a new `consent_type`, a Privacy Policy
   update and a new `policy_version`.
-- **Cookie consent.** Consent Mode v2 defaults are all `denied` and are set before GTM loads.
-  Analytics and marketing storage are granted only by the visitor's choice in the cookie banner.
+- **Cookie consent.** Consent Mode v2 defaults are set before GTM loads: `analytics_storage` from
+  the stored choice (`denied` without one), advertising storage always `denied`. The banner asks
+  for analytics only, with Accept and Reject of equal weight; Cookie settings in the footer reopens
+  it, and a change applies at once.
+- **Visitor ID** is pseudonymous, created only with analytics consent, and removed when consent is
+  withdrawn. It is stored with a signup in `signup_attribution`, never with the email.
 - **Legal pages are placeholders** (`/privacy`, `/cookies`, `/legal`) and must be written before
   paid traffic or launch.
 - Analytics data is used in aggregate. No attempt is made to link a GA4 session to an identified
@@ -255,11 +338,13 @@ only the operational schema and the event contract.
 
 ## 9. Open items
 
-| Item                                               | Notes                                                                           |
-| -------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Configure GTM/GA4                                  | Set `VITE_GTM_ID`; fill `ga_client_id` / `ga_session_id` at signup with consent |
-| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                    |
-| Hero test readiness                                | Fix the `a` flash, check consent and use a new storage key (§6)                 |
-| Pre-order signal                                   | Not built; the site measures waitlist intent only                               |
-| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                       |
-| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written |
+| Item                                               | Notes                                                                                               |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Configure GTM/GA4                                  | GTM ID set; GA4 and GTM tags per the spec's appendices; later fill `ga_client_id` / `ga_session_id` |
+| Apply the soft launch migrations                   | `20261217*`, then regenerate `types.ts` and drop the cast in `tracking.functions.ts`                |
+| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                        |
+| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                             |
+| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                   |
+| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                           |
+| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                     |
+| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                             |
