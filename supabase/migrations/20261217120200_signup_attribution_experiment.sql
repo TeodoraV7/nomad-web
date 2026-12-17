@@ -1,6 +1,5 @@
 -- Waitlist: experiment, consent and internal-traffic fields on each signup (no personal data)
--- Not applied yet. Apply manually in the Supabase SQL Editor, then replace this line with
--- "-- Applied manually in Supabase SQL Editor on YYYY-MM-DD".
+-- Applied manually in Supabase SQL Editor on 2026-12-17
 --
 -- visitor_id, experiment_id and variant are null when the visitor did not accept analytics
 -- cookies. utm_*, referrer (domain only since this change) and landing_path already exist.

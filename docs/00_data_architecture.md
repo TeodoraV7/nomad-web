@@ -9,8 +9,8 @@ website side: the operational database (Supabase) and the event contract (`dataL
 **Status.** The waitlist and the `dataLayer` events are live. The soft launch tracking (December
 2026, [`soft_launch_tracking_spec.md`](soft_launch_tracking_spec.md)) adds an analytics-only cookie
 banner, a visitor ID and the A/A test `soft_launch_aa_v1`, exposures and cookie decisions in
-Supabase, and GTM `GTM-5GCZSMR9` in the production build. Its migrations (`20261217*`) are **not
-applied yet**. GA4 is being set up; nothing flows to BigQuery yet (§7).
+Supabase, and GTM `GTM-5GCZSMR9` in the production build. Its migrations (`20261217*`) were applied
+on 2026-12-17. GA4 is being set up; nothing flows to BigQuery yet (§7).
 
 ---
 
@@ -39,8 +39,8 @@ only. There is **no pre-order or payment signal yet**.
 | Signup attribution     | Supabase `public.signup_attribution`  | No                 | live (`ga_*` columns always `null`)                           |
 | Consent log (waitlist) | Supabase `public.consent_log`         | Linked to a signup | live                                                          |
 | Behavioural events     | `window.dataLayer` → GTM → GA4        | No                 | `dataLayer` live; GTM not loaded while `VITE_GTM_ID` is empty |
-| Experiment exposures   | Supabase `public.ab_exposures`        | No (visitor ID)    | soft launch; migration not applied yet                        |
-| Cookie decisions       | Supabase `public.cookie_consent_log`  | No                 | soft launch; migration not applied yet                        |
+| Experiment exposures   | Supabase `public.ab_exposures`        | No (visitor ID)    | soft launch (`soft_launch_prep`, not merged yet)              |
+| Cookie decisions       | Supabase `public.cookie_consent_log`  | No                 | soft launch (`soft_launch_prep`, not merged yet)              |
 | Cookie choice          | Browser `localStorage` (`hn_consent`) | No                 | live                                                          |
 
 Browser storage keys (`localStorage`):
@@ -100,10 +100,10 @@ SQL Editor until the CLI is linked:
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------- |
 | `20260929_init_waitlist.sql`                       | Three tables, RLS, `join_waitlist`                                                         | 2026-09-29 |
 | `20261209120000_waitlist_first_accessory.sql`      | `waitlist_signups.first_accessory`, `join_waitlist` stores it                              | 2026-12-09 |
-| `20261217120000_cookie_consent_log.sql`            | `cookie_consent_log` (cookie banner decisions)                                             | pending    |
-| `20261217120100_ab_exposures.sql`                  | `ab_exposures` (experiment exposures)                                                      | pending    |
-| `20261217120200_signup_attribution_experiment.sql` | Experiment, consent and internal flag on `signup_attribution`; `join_waitlist` stores them | pending    |
-| `20261217120300_analytics_views.sql`               | Schema `analytics`: `v_waitlist`, `v_exposures`, `v_consent`                               | pending    |
+| `20261217120000_cookie_consent_log.sql`            | `cookie_consent_log` (cookie banner decisions)                                             | 2026-12-17 |
+| `20261217120100_ab_exposures.sql`                  | `ab_exposures` (experiment exposures)                                                      | 2026-12-17 |
+| `20261217120200_signup_attribution_experiment.sql` | Experiment, consent and internal flag on `signup_attribution`; `join_waitlist` stores them | 2026-12-17 |
+| `20261217120300_analytics_views.sql`               | Schema `analytics`: `v_waitlist`, `v_exposures`, `v_consent`                               | 2026-12-17 |
 
 ### Access
 
@@ -338,13 +338,13 @@ only the operational schema and the event contract.
 
 ## 9. Open items
 
-| Item                                               | Notes                                                                                               |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Configure GTM/GA4                                  | GTM ID set; GA4 and GTM tags per the spec's appendices; later fill `ga_client_id` / `ga_session_id` |
-| Apply the soft launch migrations                   | `20261217*`, then regenerate `types.ts` and drop the cast in `tracking.functions.ts`                |
-| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                        |
-| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                             |
-| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                   |
-| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                           |
-| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                     |
-| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                             |
+| Item                                               | Notes                                                                                                |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Configure GTM/GA4                                  | GTM ID set; GA4 and GTM tags per the spec's appendices; later fill `ga_client_id` / `ga_session_id`  |
+| Regenerate `types.ts`                              | After the `20261217*` migrations (applied 2026-12-17); then drop the cast in `tracking.functions.ts` |
+| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                         |
+| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                              |
+| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                    |
+| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                            |
+| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                      |
+| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                              |

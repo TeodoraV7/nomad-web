@@ -1,6 +1,5 @@
 -- Cookie banner decisions (soft launch). Anonymous: no visitor ID, no signup link.
--- Not applied yet. Apply manually in the Supabase SQL Editor, then replace this line with
--- "-- Applied manually in Supabase SQL Editor on YYYY-MM-DD".
+-- Applied manually in Supabase SQL Editor on 2026-12-17
 --
 -- Kept apart from consent_log, which is the GDPR proof of waitlist consent (signup_id NOT NULL).
 -- Written only by the logCookieConsent server function (service_role); RLS on, no policies.

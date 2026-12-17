@@ -1,6 +1,5 @@
 -- Experiment exposures (soft launch A/A test, later hero A/B tests). No personal data.
--- Not applied yet. Apply manually in the Supabase SQL Editor, then replace this line with
--- "-- Applied manually in Supabase SQL Editor on YYYY-MM-DD".
+-- Applied manually in Supabase SQL Editor on 2026-12-17
 --
 -- One row per visitor per experiment; the logExposure server function (service_role) inserts
 -- with ON CONFLICT DO NOTHING. RLS on, no policies.

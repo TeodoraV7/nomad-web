@@ -1,6 +1,5 @@
 -- Analytics views for the CSV export to BigQuery. Email never leaves Supabase.
--- Not applied yet. Apply manually in the Supabase SQL Editor, then replace this line with
--- "-- Applied manually in Supabase SQL Editor on YYYY-MM-DD".
+-- Applied manually in Supabase SQL Editor on 2026-12-17
 --
 -- Schema "analytics" is not in the API's exposed schemas, and anon / authenticated get no
 -- access. security_invoker makes the views respect the RLS of the tables underneath, so even if
