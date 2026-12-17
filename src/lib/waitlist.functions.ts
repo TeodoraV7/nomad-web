@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { CHILD_AGES, FIRST_ACCESSORIES, MAIN_USES } from "@/config/site";
+import { REQUIRE_CONSENT_FOR_EXPERIMENT } from "@/experiments/config";
 
 const optionalText = z.string().max(300).nullable().optional();
 
@@ -20,8 +21,15 @@ export const waitlistInputSchema = z.object({
   utm_campaign: optionalText,
   utm_content: optionalText,
   utm_term: optionalText,
-  referrer: z.string().max(2000).nullable().optional(),
+  /** Referrer domain only. */
+  referrer: z.string().max(255).nullable().optional(),
   landing_path: z.string().max(2000).nullable().optional(),
+  // Experiment enrolment: null when the visitor did not accept analytics cookies.
+  visitor_id: z.string().uuid().nullable().optional(),
+  experiment_id: z.string().max(64).nullable().optional(),
+  variant: z.string().max(16).nullable().optional(),
+  consent_analytics: z.boolean().optional().default(false),
+  is_internal: z.boolean().optional().default(false),
 });
 
 export type WaitlistInput = z.input<typeof waitlistInputSchema>;
@@ -36,6 +44,9 @@ export const joinWaitlist = createServerFn({ method: "POST" })
     if (data.website && data.website.length > 0) {
       return { ok: true };
     }
+
+    // Without analytics consent the visitor is not enrolled, whatever the client sent.
+    const enrolled = data.consent_analytics || !REQUIRE_CONSENT_FOR_EXPERIMENT;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.rpc("join_waitlist", {
@@ -56,13 +67,18 @@ export const joinWaitlist = createServerFn({ method: "POST" })
         landing_path: data.landing_path ?? null,
         ga_client_id: null, // filled once GTM is added
         ga_session_id: null,
+        visitor_id: enrolled ? (data.visitor_id ?? null) : null,
+        experiment_id: enrolled ? (data.experiment_id ?? null) : null,
+        variant: enrolled ? (data.variant ?? null) : null,
+        consent_analytics: data.consent_analytics,
+        is_internal: data.is_internal,
         policy_version: "2026-09-v0",
       },
     });
 
     if (error) {
       if (error.code === "23505") return { ok: false, error: "duplicate" };
-      console.error("waitlist insert failed", error);
+      console.error("waitlist insert failed", error.code, error.message);
       return { ok: false, error: "server" };
     }
     return { ok: true };

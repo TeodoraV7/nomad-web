@@ -1,21 +1,34 @@
 /**
  * Single analytics module. All tracking goes through `track()`.
- * Pushes to window.dataLayer regardless of whether GTM is loaded.
+ * Pushes to window.dataLayer regardless of whether GTM is loaded. Never put email or other
+ * personal data in a push.
  */
-import type { HeroVariant } from "@/config/site";
+import { ACTIVE_EXPERIMENT } from "@/experiments/config";
+import type { ConsentDecision } from "./consent";
 
 export type CtaLocation =
   "header" | "hero" | "how_it_works" | "pricing" | "accessories" | "sticky_mobile" | "footer";
 
+/** The landing page has one waitlist form. */
+export type FormLocation = "waitlist";
+
 export type AnalyticsEvent =
+  | { name: "consent_granted"; params: Record<string, never> }
+  | { name: "ab_exposure"; params: Record<string, never> }
   | { name: "cta_click"; params: { cta_location: CtaLocation; cta_text: string } }
-  | { name: "section_view"; params: { section_name: string } }
+  | { name: "section_view"; params: { section_id: string } }
   | { name: "language_switch"; params: { from_language: string; to_language: string } }
   | { name: "faq_open"; params: { question_id: string } }
-  | { name: "waitlist_form_start"; params: Record<string, never> }
+  | { name: "waitlist_form_start"; params: { form_location: FormLocation } }
   | {
-      name: "waitlist_signup";
-      params: { country: string; child_age: string; main_use: string; first_accessory: string };
+      name: "waitlist_submit";
+      params: {
+        form_location: FormLocation;
+        country: string;
+        child_age: string;
+        main_use: string;
+        first_accessory: string;
+      };
     }
   | { name: "waitlist_error"; params: { error_type: string } }
   | { name: "share_click"; params: { channel: "whatsapp" | "copy_link" } };
@@ -29,17 +42,15 @@ declare global {
   }
 }
 
-const context: { language: string; hero_variant: HeroVariant } = {
-  language: "en",
-  hero_variant: "a",
+/** Global parameters added to every event. `variant` is null while the visitor is not enrolled. */
+const context: { lang: string; variant: string | null; internal: boolean } = {
+  lang: "en",
+  variant: null,
+  internal: false,
 };
 
 export function setAnalyticsContext(next: Partial<typeof context>) {
   Object.assign(context, next);
-}
-
-export function getAnalyticsContext() {
-  return { ...context };
 }
 
 function ensureDataLayer(): DataLayerItem[] | null {
@@ -57,46 +68,51 @@ function ensureDataLayer(): DataLayerItem[] | null {
 export function track<E extends AnalyticsEvent>(name: E["name"], params: E["params"]) {
   const dl = ensureDataLayer();
   if (!dl) return;
-  dl.push({
+  const item = {
     event: name,
-    language: context.language,
-    hero_variant: context.hero_variant,
+    experiment_id: ACTIVE_EXPERIMENT.id,
+    variant: context.variant,
+    lang: context.lang,
+    ...(context.internal ? { traffic_type: "internal" } : {}),
     ...params,
-  });
+  };
+  dl.push(item);
   if (import.meta.env.DEV) {
-    console.debug("[analytics]", name, { ...context, ...params });
+    console.debug("[analytics]", item);
   }
 }
 
-/** Consent Mode v2 update. */
-export function updateConsent(choice: { analytics: boolean; marketing: boolean }) {
+/** Consent Mode v2 update. Advertising storage is never granted. */
+export function updateConsent(analytics: ConsentDecision) {
   ensureDataLayer();
-  const granted = (v: boolean) => (v ? "granted" : "denied");
-  window.gtag?.("consent", "update", {
-    analytics_storage: granted(choice.analytics),
-    ad_storage: granted(choice.marketing),
-    ad_user_data: granted(choice.marketing),
-    ad_personalization: granted(choice.marketing),
-  });
-  window.dataLayer.push({
-    event: "consent_update",
-    consent_analytics: choice.analytics,
-    consent_marketing: choice.marketing,
-  });
+  window.gtag?.("consent", "update", { analytics_storage: analytics });
 }
 
 /**
- * Inline bootstrap injected in <head> BEFORE GTM: sets Consent Mode v2 defaults to
- * denied, applies a previously stored choice, then loads GTM if an ID is configured.
+ * Inline bootstrap injected in <head> BEFORE GTM: handles `?qa=1|0`, sets the Consent Mode v2
+ * defaults from the stored choice (everything denied without one), then loads GTM if an ID is
+ * configured.
  */
-export function consentBootstrapScript(gtmId: string, storageKey: string): string {
+export function consentBootstrapScript(opts: {
+  gtmId: string;
+  consentKey: string;
+  consentVersion: number;
+  internalKey: string;
+}): string {
+  const { gtmId, consentKey, consentVersion, internalKey } = opts;
   return `
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 window.gtag=gtag;
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
-try{var c=JSON.parse(localStorage.getItem(${JSON.stringify(storageKey)})||'null');
-if(c){gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:c.marketing?'granted':'denied',ad_user_data:c.marketing?'granted':'denied',ad_personalization:c.marketing?'granted':'denied'});}}catch(e){}
+(function(){var a='denied',i=false;
+try{var c=JSON.parse(localStorage.getItem(${JSON.stringify(consentKey)})||'null');
+if(c&&c.version===${consentVersion}&&c.analytics==='granted')a='granted';}catch(e){}
+try{var q=new URLSearchParams(location.search).get('qa');
+if(q==='1')localStorage.setItem(${JSON.stringify(internalKey)},'1');
+else if(q==='0')localStorage.removeItem(${JSON.stringify(internalKey)});
+i=localStorage.getItem(${JSON.stringify(internalKey)})==='1';}catch(e){}
+gtag('consent','default',{analytics_storage:a,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+if(i)dataLayer.push({traffic_type:'internal'});})();
 ${
   gtmId
     ? `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});`

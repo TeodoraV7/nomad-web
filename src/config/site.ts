@@ -8,12 +8,9 @@ export const SITE_URL: string =
   (import.meta.env["VITE_SITE_URL"] as string | undefined)?.replace(/\/$/, "") ?? "";
 
 /**
- * Hero A/B experiment. When false everyone sees variant "a".
- * Off until the experiment is designed (hypothesis, metrics, sample size); see
- * docs/00_data_architecture.md §6.
+ * Hero copy keys (`hero.variants.<key>` in the i18n files). "a" is the current hero, the control.
+ * Which key a visitor sees is set by the active experiment (src/experiments/config.ts).
  */
-export const HERO_EXPERIMENT_ENABLED = false;
-
 export type HeroVariant = "a" | "b";
 export const HERO_VARIANTS: HeroVariant[] = ["a", "b"];
 

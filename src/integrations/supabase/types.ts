@@ -14,6 +14,58 @@ export type Database = {
   }
   public: {
     Tables: {
+      ab_exposures: {
+        Row: {
+          device_type: string | null
+          experiment_id: string
+          exposed_at: string
+          first_seen_at: string | null
+          id: number
+          is_internal: boolean
+          landing_path: string | null
+          lang: string | null
+          referrer_domain: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          variant: string
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          device_type?: string | null
+          experiment_id: string
+          exposed_at?: string
+          first_seen_at?: string | null
+          id?: never
+          is_internal?: boolean
+          landing_path?: string | null
+          lang?: string | null
+          referrer_domain?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          variant: string
+          visitor_id: string
+        }
+        Update: {
+          device_type?: string | null
+          experiment_id?: string
+          exposed_at?: string
+          first_seen_at?: string | null
+          id?: never
+          is_internal?: boolean
+          landing_path?: string | null
+          lang?: string | null
+          referrer_domain?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          variant?: string
+          visitor_id?: string
+        }
+        Relationships: []
+      }
       consent_log: {
         Row: {
           consent_type: string
@@ -50,12 +102,43 @@ export type Database = {
           },
         ]
       }
-      signup_attribution: {
+      cookie_consent_log: {
         Row: {
           created_at: string
+          decision: string
+          id: number
+          is_internal: boolean
+          landing_path: string | null
+          lang: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision: string
+          id?: never
+          is_internal?: boolean
+          landing_path?: string | null
+          lang?: string | null
+        }
+        Update: {
+          created_at?: string
+          decision?: string
+          id?: never
+          is_internal?: boolean
+          landing_path?: string | null
+          lang?: string | null
+        }
+        Relationships: []
+      }
+      signup_attribution: {
+        Row: {
+          consent_analytics: boolean | null
+          created_at: string
+          experiment_id: string | null
           ga_client_id: string | null
           ga_session_id: string | null
           hero_variant: string | null
+          is_internal: boolean
           landing_path: string | null
           referrer: string | null
           signup_id: string
@@ -64,13 +147,18 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
           utm_term: string | null
+          variant: string | null
+          visitor_id: string | null
         }
         ComputedFields: never
         Insert: {
+          consent_analytics?: boolean | null
           created_at?: string
+          experiment_id?: string | null
           ga_client_id?: string | null
           ga_session_id?: string | null
           hero_variant?: string | null
+          is_internal?: boolean
           landing_path?: string | null
           referrer?: string | null
           signup_id: string
@@ -79,12 +167,17 @@ export type Database = {
           utm_medium?: string | null
           utm_source?: string | null
           utm_term?: string | null
+          variant?: string | null
+          visitor_id?: string | null
         }
         Update: {
+          consent_analytics?: boolean | null
           created_at?: string
+          experiment_id?: string | null
           ga_client_id?: string | null
           ga_session_id?: string | null
           hero_variant?: string | null
+          is_internal?: boolean
           landing_path?: string | null
           referrer?: string | null
           signup_id?: string
@@ -93,6 +186,8 @@ export type Database = {
           utm_medium?: string | null
           utm_source?: string | null
           utm_term?: string | null
+          variant?: string | null
+          visitor_id?: string | null
         }
         Relationships: [
           {

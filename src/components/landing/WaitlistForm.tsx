@@ -12,9 +12,11 @@ import {
   type FirstAccessory,
   type MainUse,
 } from "@/config/site";
+import { ACTIVE_EXPERIMENT } from "@/experiments/config";
 import { LOCALE_TAGS } from "@/i18n";
 import { track } from "@/lib/analytics";
-import { getAttribution } from "@/lib/attribution";
+import { getAttribution, isInternalTraffic } from "@/lib/attribution";
+import { hasAnalyticsConsent } from "@/lib/consent";
 import { cn } from "@/lib/utils";
 import { joinWaitlist } from "@/lib/waitlist.functions";
 import { useLanding } from "./LandingContext";
@@ -47,7 +49,7 @@ function useCountryNames(locale: string) {
 }
 
 export function WaitlistForm() {
-  const { t, locale, heroVariant } = useLanding();
+  const { t, locale, heroVariant, experiment } = useLanding();
   const ref = useSectionView<HTMLElement>("waitlist");
   const submit = useServerFn(joinWaitlist);
   const countryName = useCountryNames(locale);
@@ -68,7 +70,7 @@ export function WaitlistForm() {
   const onStart = () => {
     if (!started.current) {
       started.current = true;
-      track("waitlist_form_start", {});
+      track("waitlist_form_start", { form_location: "waitlist" });
     }
   };
 
@@ -95,7 +97,7 @@ export function WaitlistForm() {
     }
     setStatus("submitting");
     try {
-      const attribution = getAttribution();
+      const touch = getAttribution();
       const result = await submit({
         data: {
           email: email.trim(),
@@ -107,11 +109,23 @@ export function WaitlistForm() {
           language: locale,
           hero_variant: heroVariant,
           website,
-          ...attribution,
+          visitor_id: experiment?.visitorId ?? null,
+          experiment_id: experiment ? ACTIVE_EXPERIMENT.id : null,
+          variant: experiment?.variant ?? null,
+          consent_analytics: hasAnalyticsConsent(),
+          is_internal: isInternalTraffic(),
+          utm_source: touch?.utm_source ?? null,
+          utm_medium: touch?.utm_medium ?? null,
+          utm_campaign: touch?.utm_campaign ?? null,
+          utm_content: touch?.utm_content ?? null,
+          utm_term: touch?.utm_term ?? null,
+          referrer: touch?.referrer_domain ?? null,
+          landing_path: touch?.landing_path ?? null,
         },
       });
       if (result.ok) {
-        track("waitlist_signup", {
+        track("waitlist_submit", {
+          form_location: "waitlist",
           country,
           child_age: childAge,
           main_use: mainUse,

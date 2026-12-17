@@ -33,10 +33,7 @@
     "cta": "Budi među prvima",
     "secondary": "Saznaj više",
     "imageAlt": "Mama, okrenuta leđima, šeta sunčanom gradskom ulicom i nosi dete na kuku u Hip NOMAD nosiljci boje žalfije sa podstavljenom naramenicom",
-    "badges": [
-      "Podstavljena naramenica",
-      "Brzo se stavlja i skida"
-    ]
+    "badges": ["Podstavljena naramenica", "Brzo se stavlja i skida"]
   },
   "everyday": {
     "eyebrow": "Svaki dan sa mališanom",
@@ -263,17 +260,10 @@
   },
   "cookie": {
     "title": "Kolačići, ukratko.",
-    "text": "Koristimo kolačiće da razumemo kako se stranica koristi i, ako dozvoliš, da merimo naše oglase. Ništa se ne uključuje dok ne izabereš.",
-    "acceptAll": "Prihvati sve",
-    "rejectAll": "Odbij sve",
-    "customize": "Prilagodi",
-    "save": "Sačuvaj izbor",
-    "necessary": "Neophodni",
-    "necessaryDesc": "Potrebni da sajt radi. Uvek uključeni.",
-    "analytics": "Analitika",
-    "analyticsDesc": "Pomaže nam da vidimo koje delove ljudi čitaju i gde odustaju.",
-    "marketing": "Marketing",
-    "marketingDesc": "Tako vidimo da li naši oglasi na Instagramu i pretraživačima stižu do pravih roditelja."
+    "text": "Uz tvoju dozvolu koristimo analitičke kolačiće da vidimo koje delove ove stranice ljudi čitaju. Ne koristimo reklamne kolačiće. Izbor možeš promeniti bilo kad u Podešavanjima kolačića.",
+    "policyLink": "Pročitaj našu Politiku privatnosti.",
+    "accept": "Prihvati analitiku",
+    "reject": "Odbij"
   },
   "legalPages": {
     "back": "Nazad na Hip NOMAD",

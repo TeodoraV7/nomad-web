@@ -22,9 +22,9 @@ The site is a **first version**: every area is still in progress and the design 
 | Landing page          | Single page in EN / ES / SR, language detection, SEO with hreflang                          | 🟡 In Progress |
 | Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | ⚪ Not Started |
 | Attribution           | UTM parameters, referrer and landing path stored with every signup                          | ⚪ Not Started |
-| Hero A/B test         | Variants `a` / `b`, 50/50 split, sent with every event and signup; currently off (all `a`)  | ⚪ Not Started |
-| Consent               | Consent Mode v2 (default denied), cookie banner; waitlist consent recorded in `consent_log` | ⚪ Not Started |
-| Analytics             | `dataLayer` events are live; GTM / GA4 container not configured yet                         | ⚪ Not Started |
+| Experiments           | A/A test `soft_launch_aa_v1` (`A1` / `A2`, identical hero), visitors with analytics consent | 🟡 In Progress |
+| Consent               | Consent Mode v2, analytics-only cookie banner (`cookie_consent_log`); waitlist consent log  | 🟡 In Progress |
+| Analytics             | `dataLayer` events; GTM `GTM-5GCZSMR9` in the production build; GA4 setup in progress       | 🟡 In Progress |
 | Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | ⚪ Not Started |
 | Double opt-in & email | Confirmation flow and email tool sync (Brevo)                                               | ⚪ Not Started |
 | Pre-order             | A pre-order or deposit signal; the site collects waitlist intent only                       | ⚪ Not Started |
@@ -89,8 +89,19 @@ Branch, commit and database workflow rules are in [`CLAUDE.md`](CLAUDE.md).
 | [`src/components/landing/`](src/components/landing)            | Landing page sections, waitlist form, cookie banner                                      |
 | [`src/i18n/`](src/i18n)                                        | All site copy, one JSON file per language                                                |
 | [`src/lib/`](src/lib)                                          | Waitlist server function, analytics, attribution, consent, A/B assignment, SEO           |
-| [`src/config/site.ts`](src/config/site.ts)                     | GTM ID, A/B switch, country list, form options                                           |
+| [`src/config/site.ts`](src/config/site.ts)                     | GTM ID, country list, form options                                                       |
+| [`src/experiments/config.ts`](src/experiments/config.ts)       | The active experiment and the hero copy each variant renders                             |
 | [`supabase/migrations/`](supabase/migrations)                  | Database schema as SQL migrations                                                        |
+
+## 📊 Analytics & experiments
+
+The soft launch measures behaviour with an A/A test (`soft_launch_aa_v1`): visitors who accept
+analytics cookies get a visitor ID and a deterministic variant (`A1` / `A2`, both the current
+hero), logged once in Supabase `ab_exposures` and sent with every `dataLayer` event and signup.
+`?qa=1` marks your own browser as internal traffic (`?qa=0` clears it). What the site does is in
+[`docs/soft_launch_tracking_spec.md`](docs/soft_launch_tracking_spec.md); the event contract and
+schema are in [`docs/00_data_architecture.md`](docs/00_data_architecture.md); methodology and
+decision rules live in the analysis repo (`08_ab_test_plan.md`).
 
 ## 🔐 Data & Privacy
 

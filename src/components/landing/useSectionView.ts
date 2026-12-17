@@ -5,7 +5,7 @@ import { track } from "@/lib/analytics";
  * Fires `section_view` once when at least half of the section is visible, or, for a section
  * taller than the screen, when it fills at least half of the screen.
  */
-export function useSectionView<T extends HTMLElement = HTMLElement>(sectionName: string) {
+export function useSectionView<T extends HTMLElement = HTMLElement>(sectionId: string) {
   const ref = useRef<T>(null);
   const fired = useRef(false);
 
@@ -19,7 +19,7 @@ export function useSectionView<T extends HTMLElement = HTMLElement>(sectionName:
           const needed = Math.min(entry.boundingClientRect.height, screen) * 0.5;
           if (entry.isIntersecting && entry.intersectionRect.height >= needed && !fired.current) {
             fired.current = true;
-            track("section_view", { section_name: sectionName });
+            track("section_view", { section_id: sectionId });
             observer.disconnect();
           }
         }
@@ -28,7 +28,7 @@ export function useSectionView<T extends HTMLElement = HTMLElement>(sectionName:
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [sectionName]);
+  }, [sectionId]);
 
   return ref;
 }
