@@ -102,6 +102,7 @@ The measurement changes that come with this structure (new `section_view`, `cta_
 ## 4. A/B testing
 
 The hero A/B test and the later entry-price test are specified in a separate branch,
-after the page structure above is merged. The test design will be added to this
-document there, before any traffic is sent. Until then the test is off
+after the page structure above is merged. The test design is in
+[`08_ab_test_plan.md`](https://github.com/TeodoraV7/hip-sling-market-analysis/blob/main/docs/08_ab_test_plan.md)
+(analysis repo). Until the A/B test starts, the experiment is off
 (`HERO_EXPERIMENT_ENABLED = false`) and every visitor sees hero variant `a`.
