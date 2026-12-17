@@ -194,7 +194,8 @@ tests/                     unit tests (bun test)
   (`eslint.config.js`, `.prettierignore`), so lint and `bun run format` never touch it.
 - `types.ts` is generated from the database
   (`supabase gen types typescript --project-id <id> > src/integrations/supabase/types.ts`, or via
-  Lovable). Last regenerated on 2026-12-15 from the live database, after both migrations.
+  Lovable, or the Management API). Last regenerated on 2026-12-17 from the live database, after the
+  soft launch migrations.
   Regenerate after every schema change, or `rpc("join_waitlist")` and table types go stale.
 - Environment variables:
   - `.env` (committed): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_PROJECT_ID` and their

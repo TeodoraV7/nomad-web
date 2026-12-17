@@ -4,7 +4,6 @@
  * RLS on and no policies, so the browser cannot read or write them directly.
  */
 import { createServerFn } from "@tanstack/react-start";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { ACTIVE_EXPERIMENT } from "@/experiments/config";
 import { activeVariantFor } from "./experiment";
@@ -13,11 +12,9 @@ const lang = z.enum(["en", "es", "sr"]);
 const path = z.string().max(2000).nullable();
 const utm = z.string().max(200).nullable();
 
-// TODO: remove this cast once src/integrations/supabase/types.ts is regenerated after the
-// 20261217* migrations are applied; then the generated client knows both tables.
-async function db(): Promise<SupabaseClient> {
+async function db() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  return supabaseAdmin as unknown as SupabaseClient;
+  return supabaseAdmin;
 }
 
 export const logCookieConsent = createServerFn({ method: "POST" })

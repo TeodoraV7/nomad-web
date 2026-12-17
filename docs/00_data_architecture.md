@@ -338,13 +338,12 @@ only the operational schema and the event contract.
 
 ## 9. Open items
 
-| Item                                               | Notes                                                                                                |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Configure GTM/GA4                                  | GTM ID set; GA4 and GTM tags per the spec's appendices; later fill `ga_client_id` / `ga_session_id`  |
-| Regenerate `types.ts`                              | After the `20261217*` migrations (applied 2026-12-17); then drop the cast in `tracking.functions.ts` |
-| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                         |
-| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                              |
-| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                    |
-| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                            |
-| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                      |
-| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                              |
+| Item                                               | Notes                                                                                               |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Configure GTM/GA4                                  | GTM ID set; GA4 and GTM tags per the spec's appendices; later fill `ga_client_id` / `ga_session_id` |
+| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                        |
+| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                             |
+| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                   |
+| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                           |
+| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                     |
+| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                             |
