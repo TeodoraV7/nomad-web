@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "build:cloudflare": "VITE_SITE_URL=https://hipnomad.com vite build",
+    "build:cloudflare": "VITE_SITE_URL=https://hipnomad.com VITE_GTM_ID=GTM-5GCZSMR9 vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
