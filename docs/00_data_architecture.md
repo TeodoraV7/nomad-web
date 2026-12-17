@@ -113,6 +113,9 @@ SQL Editor until the CLI is linked:
   `EXECUTE` is revoked from `public`, `anon` and `authenticated` and granted only to
   `service_role`), and inserts into `ab_exposures` and `cookie_consent_log` (table privileges
   revoked from `anon` and `authenticated`).
+- All three writes retry up to three times on PostgREST `PGRST303` ("JWT issued at future": clock
+  skew between the Supabase gateway and PostgREST with `sb_secret_` keys; nothing is written, so a
+  retry is safe). Seen in production on 2026-12-17; each retry logs a warning in Workers Logs.
 - A duplicate email raises Postgres `23505`, which the server function maps to
   `{ ok: false, error: "duplicate" }` (a friendly message in the form).
 
