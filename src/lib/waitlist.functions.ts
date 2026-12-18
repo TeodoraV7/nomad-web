@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { CHILD_AGES, FIRST_ACCESSORIES, MAIN_USES } from "@/config/site";
-import { REQUIRE_CONSENT_FOR_EXPERIMENT } from "@/experiments/config";
+import { ACTIVE_EXPERIMENT, REQUIRE_CONSENT_FOR_EXPERIMENT } from "@/experiments/config";
+import { activeVariantFor } from "./experiment";
 import { retryOnJwtClockSkew } from "./supabase-retry";
 
 const optionalText = z.string().max(300).nullable().optional();
@@ -29,6 +30,9 @@ export const waitlistInputSchema = z.object({
   visitor_id: z.string().uuid().nullable().optional(),
   experiment_id: z.string().max(64).nullable().optional(),
   variant: z.string().max(16).nullable().optional(),
+  // Exposure safety net: the same values logExposure receives.
+  first_seen_at: z.string().datetime().nullable().optional(),
+  device_type: z.enum(["mobile", "desktop"]).nullable().optional(),
   consent_analytics: z.boolean().optional().default(false),
   is_internal: z.boolean().optional().default(false),
 });
@@ -46,10 +50,54 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       return { ok: true };
     }
 
-    // Without analytics consent the visitor is not enrolled, whatever the client sent.
-    const enrolled = data.consent_analytics || !REQUIRE_CONSENT_FOR_EXPERIMENT;
+    // Without analytics consent the visitor is not enrolled, whatever the client sent. A visitor ID
+    // is kept only with a valid enrolment in the active experiment (same check as logExposure), so
+    // every signup with a visitor_id can have a matching ab_exposures row.
+    const visitorId = data.visitor_id ?? null;
+    let enrolled =
+      (data.consent_analytics || !REQUIRE_CONSENT_FOR_EXPERIMENT) && visitorId !== null;
+    if (
+      enrolled &&
+      visitorId !== null &&
+      (data.experiment_id !== ACTIVE_EXPERIMENT.id || data.variant !== activeVariantFor(visitorId))
+    ) {
+      console.warn("waitlist: enrolment does not match the active experiment, not stored");
+      enrolled = false;
+    }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    // Safety net: the exposure insert from the page (logExposure) can fail or never run. Upsert it
+    // here before the signup; an existing row is left alone. A failure must not block the signup.
+    if (enrolled && visitorId !== null) {
+      const { error: exposureError } = await retryOnJwtClockSkew("ab_exposures", () =>
+        supabaseAdmin.from("ab_exposures").upsert(
+          {
+            visitor_id: visitorId,
+            experiment_id: ACTIVE_EXPERIMENT.id,
+            variant: activeVariantFor(visitorId),
+            first_seen_at: data.first_seen_at ?? null,
+            lang: data.language,
+            landing_path: data.landing_path ?? null,
+            utm_source: data.utm_source?.slice(0, 200) ?? null,
+            utm_medium: data.utm_medium?.slice(0, 200) ?? null,
+            utm_campaign: data.utm_campaign?.slice(0, 200) ?? null,
+            referrer_domain: data.referrer ?? null,
+            device_type: data.device_type ?? null,
+            is_internal: data.is_internal,
+          },
+          { onConflict: "visitor_id,experiment_id", ignoreDuplicates: true },
+        ),
+      );
+      if (exposureError) {
+        console.error(
+          "waitlist: ab_exposures upsert failed",
+          exposureError.code,
+          exposureError.message,
+        );
+      }
+    }
+
     const { error } = await retryOnJwtClockSkew("join_waitlist", () =>
       supabaseAdmin.rpc("join_waitlist", {
         p: {
@@ -69,7 +117,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
           landing_path: data.landing_path ?? null,
           ga_client_id: null, // filled once GTM is added
           ga_session_id: null,
-          visitor_id: enrolled ? (data.visitor_id ?? null) : null,
+          visitor_id: enrolled ? visitorId : null,
           experiment_id: enrolled ? (data.experiment_id ?? null) : null,
           variant: enrolled ? (data.variant ?? null) : null,
           consent_analytics: data.consent_analytics,

@@ -36,6 +36,7 @@ import { logCookieConsent, logExposure } from "@/lib/tracking.functions";
 
 interface ExperimentState {
   visitorId: string;
+  firstSeenAt: string;
   variant: ExperimentVariant;
 }
 
@@ -72,7 +73,7 @@ export function LandingProvider({ locale, children }: { locale: Locale; children
   const startExperiment = useCallback(() => {
     const e = enrol();
     if (!e) return;
-    setExperiment({ visitorId: e.visitorId, variant: e.variant });
+    setExperiment({ visitorId: e.visitorId, firstSeenAt: e.firstSeenAt, variant: e.variant });
     setAnalyticsContext({ variant: e.variant });
     if (!e.logged) {
       const touch = getAttribution();

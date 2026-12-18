@@ -169,7 +169,13 @@ SQL Editor until the CLI is linked:
 `ga_session_id`, `visitor_id`, `experiment_id`, `variant`, `consent_analytics`, `is_internal` and
 `policy_version` from `p`, writes all three tables in one transaction and returns the new signup
 `id`. Without analytics consent the server sends `visitor_id`, `experiment_id` and `variant` as
-`null`, whatever the browser sent.
+`null`, whatever the browser sent. It does the same when the enrolment does not match the active
+experiment (another `experiment_id`, or a variant that `activeVariantFor()` does not give).
+
+Before the RPC, `joinWaitlist` upserts the visitor's `ab_exposures` row for enrolled visitors (ON
+CONFLICT (`visitor_id`, `experiment_id`) DO NOTHING), so every signup with a `visitor_id` has an
+exposure even when the page's own exposure insert never landed. A failed upsert is logged and the
+signup still completes.
 
 ### `ab_exposures` — one row per visitor per experiment, no personal data
 
@@ -187,7 +193,8 @@ SQL Editor until the CLI is linked:
 | `is_internal`                              | `boolean` NOT NULL, default `false`     |                                          |
 
 The server recomputes the variant from `visitor_id` and rejects a mismatch, and inserts with ON
-CONFLICT DO NOTHING.
+CONFLICT DO NOTHING. Written by `logExposure` after enrolment and, as a safety net, by
+`joinWaitlist` at signup.
 
 ### `cookie_consent_log` — cookie banner decisions, anonymous
 

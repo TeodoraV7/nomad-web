@@ -80,6 +80,9 @@ Assignment runs synchronously before the first render, so there is no flicker.
     FNV-1a 32-bit over the UTF-8 string, offset basis `0x811c9dc5`, prime `0x01000193`.
   - Store `hn_exp_<experiment_id>` = variant.
   - Insert one row into `ab_exposures` (one row per visitor per experiment; ignore duplicates).
+  - Safety net: `joinWaitlist` also upserts the exposure for enrolled visitors before it calls `join_waitlist`
+    (ignore duplicates; the variant is checked with `activeVariantFor()` as in `logExposure`). If the upsert fails,
+    it is logged and the signup still completes, so every signup with a `visitor_id` has an exposure row.
   - Push `ab_exposure` to `dataLayer`.
 - **Visitors without consent** see the control (current hero), are not enrolled, and nothing is stored except `hn_consent`.
 
