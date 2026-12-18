@@ -27,6 +27,7 @@ import {
   clearLegacyStorage,
   deleteAnalyticsCookies,
   hasAnalyticsConsent,
+  readConsent,
   saveConsent,
   type ConsentDecision,
 } from "@/lib/consent";
@@ -121,6 +122,9 @@ export function LandingProvider({ locale, children }: { locale: Locale; children
 
   const applyConsent = useCallback(
     (decision: ConsentDecision) => {
+      // Read before saving: accepting again from Cookie settings must not push consent_granted,
+      // which would fire the GTM Google tag (and a page_view) a second time.
+      const wasGranted = readConsent()?.analytics === "granted";
       saveConsent(decision);
       updateConsent(decision);
       logCookieConsent({
@@ -135,7 +139,7 @@ export function LandingProvider({ locale, children }: { locale: Locale; children
       });
 
       if (decision === "granted") {
-        track("consent_granted", {});
+        if (!wasGranted) track("consent_granted", {});
         persistFirstTouch();
         startExperiment();
         return;

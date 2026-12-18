@@ -61,6 +61,8 @@ Phase 2 will set `id: 'hero_message_v1'` and `variants: ['A', 'B']`.
 
 - On accept, in this order: `gtag('consent', 'update', { analytics_storage: 'granted' })` → push `{ event: 'consent_granted' }`
   → enrol the visitor (section 4) → push `ab_exposure`.
+- Push `consent_granted` only when the previous stored choice was not granted, so accepting again from Cookie
+  settings does not fire the Google tag (and a page_view) a second time.
 - Log every decision anonymously to Supabase `cookie_consent_log` (no visitor ID). The existing `consent_log`
   is the GDPR proof of waitlist consent and is not used for cookie decisions.
 
@@ -198,10 +200,13 @@ Load GTM after the consent defaults. Page views come from GA4 enhanced measureme
 - **Google tag** with the Measurement ID. Triggers: Initialization – All Pages, and `consent_granted`.
   Configuration parameter `traffic_type` = `{{DLV - traffic_type}}`.
   Consent settings: Require additional consent for tag to fire → `analytics_storage`.
+  Tag firing options: Once per event. With Once per page, GTM counts the consent-blocked attempt at Initialization
+  and the tag never fires on `consent_granted` (found in Preview, 2026-12-18).
 - **One GA4 Event tag per event** (all except `consent_granted`), same event name, with its params plus `variant`,
   `experiment_id`, `lang`. Same consent setting.
 
-Test in Preview mode, then publish with a version name.
+Test in Preview mode in a browser profile without ad blockers (e.g. Incognito): an ad blocker stops GA4 requests
+silently, so DebugView stays empty even when every tag fires. Then publish with a version name.
 
 ## Appendix B. GA4 setup (manual, Teodora)
 
