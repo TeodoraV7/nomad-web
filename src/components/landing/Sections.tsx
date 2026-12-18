@@ -167,6 +167,9 @@ export function Solution() {
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground xl:max-w-md">
             {t.solution.intro}
           </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground xl:max-w-md">
+            {t.solution.prototypeNote}
+          </p>
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:max-w-3xl sm:gap-4 xl:max-w-none">
           {FEATURE_IMAGES.map(({ image, callouts }) => (
@@ -260,12 +263,16 @@ export function Safety() {
       <div className="container-nomad py-20 lg:py-28">
         <p className="eyebrow mb-4">{t.safety.eyebrow}</p>
         <h2 className="display-lg text-foreground">{t.safety.title}</h2>
-        <ul className="swipe-row mt-12 gap-4 md:grid md:grid-cols-2 md:gap-6">
+        <ul className="mt-10 grid gap-6 rounded-lg border border-tan bg-card p-5 sm:p-6 md:mt-12 md:grid-cols-2 md:gap-10 md:p-8">
           {t.safety.items.map((item) => (
-            <li key={item.title} className="rounded-lg border border-tan bg-card p-6">
-              <ShieldCheck className="mb-4 h-7 w-7 text-olive" aria-hidden />
-              <h3 className="text-2xl">{item.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
+            <li key={item.title} className="flex gap-4">
+              <ShieldCheck className="h-6 w-6 shrink-0 text-olive md:h-7 md:w-7" aria-hidden />
+              <div className="min-w-0">
+                <h3 className="text-lg md:text-2xl">{item.title}</h3>
+                <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground md:mt-2 md:text-base">
+                  {item.text}
+                </p>
+              </div>
             </li>
           ))}
         </ul>

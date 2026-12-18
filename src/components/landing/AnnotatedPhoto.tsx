@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { PRODUCT_IMAGES, type FeatureImageKey, type ImageCallout } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ProductImage } from "./ProductImage";
-import { PrototypeNote } from "./PrototypeNote";
 import { useLanding } from "./LandingContext";
 
 interface AnnotatedPhotoProps {
@@ -72,7 +71,6 @@ export function AnnotatedPhoto({ image, callouts, className }: AnnotatedPhotoPro
           );
         })}
       </ul>
-      <PrototypeNote />
     </figure>
   );
 }

@@ -304,8 +304,10 @@ tests/                     unit tests (bun test)
 - **GDPR**: the consent checkbox is required and unchecked by default. Emails are for launch
   notification only. Consent Mode v2 defaults everything to `denied`, and GTM loads only after the
   bootstrap script in `__root.tsx`.
-- **Product photos show a prototype**, not the final carrier design. Every product photo carries the
-  `PrototypeNote` label (`images.prototypeNote` in the i18n files) until final product photos exist.
+- **Product photos show a prototype**, not the final carrier design. Product photos carry the
+  `PrototypeNote` label (`images.prototypeNote` in the i18n files) until final product photos exist,
+  except the feature photos in "Hip NOMAD steps in", where the note sits under the intro
+  (`solution.prototypeNote`).
   Photos live in `public/images/` as WebP plus a PNG fallback with the same name, are listed in
   `PRODUCT_IMAGES` (`src/config/site.ts`) and are rendered with `ProductImage`. The feature photos in
   "Hip NOMAD steps in" carry their features as labels on the photo (`AnnotatedPhoto`; labels and
