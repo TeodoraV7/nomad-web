@@ -3,6 +3,7 @@ import { z } from "zod";
 import { CHILD_AGES, FIRST_ACCESSORIES, MAIN_USES } from "@/config/site";
 import { ACTIVE_EXPERIMENT, REQUIRE_CONSENT_FOR_EXPERIMENT } from "@/experiments/config";
 import { activeVariantFor } from "./experiment";
+import { landingPathSchema } from "./landing-path";
 import { retryOnJwtClockSkew } from "./supabase-retry";
 
 const optionalText = z.string().max(300).nullable().optional();
@@ -25,7 +26,8 @@ export const waitlistInputSchema = z.object({
   utm_term: optionalText,
   /** Referrer domain only. */
   referrer: z.string().max(255).nullable().optional(),
-  landing_path: z.string().max(2000).nullable().optional(),
+  /** Pathname only; a query string is stripped. */
+  landing_path: landingPathSchema.optional(),
   // Experiment enrolment: null when the visitor did not accept analytics cookies.
   visitor_id: z.string().uuid().nullable().optional(),
   experiment_id: z.string().max(64).nullable().optional(),

@@ -142,7 +142,7 @@ SQL Editor until the CLI is linked:
 | `signup_id`                                                           | `uuid` PK, FK → `waitlist_signups.id` ON DELETE CASCADE | 1:1 with a signup                                                     |
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` | `text`                                                  | First landing of the session, truncated to 200 characters             |
 | `referrer`                                                            | `text`                                                  | Referrer **domain** of the first landing (full URL before 2026-12-17) |
-| `landing_path`                                                        | `text`                                                  | Path and query string of the first landing                            |
+| `landing_path`                                                        | `text`                                                  | Pathname of the first landing, no query string (since 2026-12-18)     |
 | `hero_variant`                                                        | `text`                                                  | Hero copy shown: `a` (control) · `b`                                  |
 | `visitor_id`                                                          | `uuid`                                                  | `hn_visitor_id`; `null` without analytics consent                     |
 | `experiment_id`, `variant`                                            | `text`                                                  | e.g. `soft_launch_aa_v1` / `A1`; `null` without consent               |
@@ -186,7 +186,7 @@ signup still completes.
 | `experiment_id`, `variant`                 | `text` NOT NULL                         | Unique together with `visitor_id`        |
 | `first_seen_at`                            | `timestamptz`                           | Client value                             |
 | `exposed_at`                               | `timestamptz` NOT NULL, default `now()` | Server value                             |
-| `lang`, `landing_path`                     | `text`                                  |                                          |
+| `lang`, `landing_path`                     | `text`                                  | `landing_path`: pathname only            |
 | `utm_source`, `utm_medium`, `utm_campaign` | `text`                                  | First touch                              |
 | `referrer_domain`                          | `text`                                  | Domain only                              |
 | `device_type`                              | `text`                                  | `mobile` (viewport < 768 px) · `desktop` |
@@ -199,8 +199,8 @@ CONFLICT DO NOTHING. Written by `logExposure` after enrolment and, as a safety n
 ### `cookie_consent_log` — cookie banner decisions, anonymous
 
 `id` (`bigint` identity), `decision` (`accept` · `reject`, CHECK), `lang`, `landing_path` (this page
-load), `is_internal`, `created_at`. One row per decision, including changes made later in Cookie
-settings. No visitor ID, so the consent rate is decisions, not people. Not to be confused with
+load, pathname only), `is_internal`, `created_at`. One row per decision, including changes made
+later in Cookie settings. No visitor ID, so the consent rate is decisions, not people. Not to be confused with
 `consent_log`, the proof of waitlist consent.
 
 ### Schema `analytics` — export views
@@ -282,10 +282,10 @@ reach across this date with care.
 
 ## 6. Attribution and experiments
 
-- **Attribution** (`src/lib/attribution.ts`): the landing (UTMs, referrer domain, path and query)
-  is read on every page load and kept in memory. With analytics consent the first touch is stored
-  once in `hn_first_touch`. A signup carries the stored first touch, or this page load's landing
-  without consent. Survey email traffic arrives with `?utm_source=survey&utm_medium=email`.
+- **Attribution** (`src/lib/attribution.ts`): the landing (UTMs, referrer domain, path without the
+  query string) is read on every page load and kept in memory. With analytics consent the first
+  touch is stored once in `hn_first_touch`. A signup carries the stored first touch, or this page
+  load's landing without consent. Survey email traffic arrives with `?utm_source=survey&utm_medium=email`.
 - **Internal traffic:** `?qa=1` sets `hn_internal`, `?qa=0` removes it. While set, every Supabase
   row gets `is_internal = true` and every `dataLayer` push gets `traffic_type: "internal"`.
 - **Experiment** (`src/experiments/config.ts`, `src/lib/experiment.ts`): `ACTIVE_EXPERIMENT` is

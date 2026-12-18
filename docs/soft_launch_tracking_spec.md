@@ -101,6 +101,10 @@ Known reference values: `fnv1a32('a') = 0xe40c292c`, `fnv1a32('foobar') = 0xbf9c
 - **UTM:** read `utm_source`, `utm_medium`, `utm_campaign` from the landing URL on every page load and keep them in memory.
   After consent, persist the first touch once in `hn_first_touch` =
   `{ utm_source, utm_medium, utm_campaign, referrer_domain, landing_path, lang, ts }`.
+- **`landing_path`** is the pathname only (e.g. `/en`), without the query string, in `ab_exposures`,
+  `signup_attribution` and `cookie_consent_log`. The query can carry click IDs (`fbclid`, `gclid`) and debug
+  parameters (`gtm_debug`, `qa`) that are not stored. UTMs are still read from the full URL. The server strips a query
+  too, because a first touch stored before this rule can still hold one.
 - Survey email traffic arrives with `?utm_source=survey&utm_medium=email`.
 - **Internal traffic:** `?qa=1` sets `hn_internal=1` in `localStorage`; `?qa=0` removes it. While set, every Supabase row
   gets `is_internal = true` and every `dataLayer` push gets `traffic_type: 'internal'`.
