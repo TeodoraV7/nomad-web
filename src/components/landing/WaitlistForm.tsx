@@ -112,6 +112,9 @@ export function WaitlistForm() {
           visitor_id: experiment?.visitorId ?? null,
           experiment_id: experiment ? ACTIVE_EXPERIMENT.id : null,
           variant: experiment?.variant ?? null,
+          // For the exposure safety net in joinWaitlist.
+          first_seen_at: experiment?.firstSeenAt ?? null,
+          device_type: window.innerWidth < 768 ? "mobile" : "desktop",
           consent_analytics: hasAnalyticsConsent(),
           is_internal: isInternalTraffic(),
           utm_source: touch?.utm_source ?? null,

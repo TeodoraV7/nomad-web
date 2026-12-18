@@ -61,6 +61,8 @@ Phase 2 will set `id: 'hero_message_v1'` and `variants: ['A', 'B']`.
 
 - On accept, in this order: `gtag('consent', 'update', { analytics_storage: 'granted' })` → push `{ event: 'consent_granted' }`
   → enrol the visitor (section 4) → push `ab_exposure`.
+- Push `consent_granted` only when the previous stored choice was not granted, so accepting again from Cookie
+  settings does not fire the Google tag (and a page_view) a second time.
 - Log every decision anonymously to Supabase `cookie_consent_log` (no visitor ID). The existing `consent_log`
   is the GDPR proof of waitlist consent and is not used for cookie decisions.
 
@@ -78,6 +80,9 @@ Assignment runs synchronously before the first render, so there is no flicker.
     FNV-1a 32-bit over the UTF-8 string, offset basis `0x811c9dc5`, prime `0x01000193`.
   - Store `hn_exp_<experiment_id>` = variant.
   - Insert one row into `ab_exposures` (one row per visitor per experiment; ignore duplicates).
+  - Safety net: `joinWaitlist` also upserts the exposure for enrolled visitors before it calls `join_waitlist`
+    (ignore duplicates; the variant is checked with `activeVariantFor()` as in `logExposure`). If the upsert fails,
+    it is logged and the signup still completes, so every signup with a `visitor_id` has an exposure row.
   - Push `ab_exposure` to `dataLayer`.
 - **Visitors without consent** see the control (current hero), are not enrolled, and nothing is stored except `hn_consent`.
 
@@ -96,6 +101,10 @@ Known reference values: `fnv1a32('a') = 0xe40c292c`, `fnv1a32('foobar') = 0xbf9c
 - **UTM:** read `utm_source`, `utm_medium`, `utm_campaign` from the landing URL on every page load and keep them in memory.
   After consent, persist the first touch once in `hn_first_touch` =
   `{ utm_source, utm_medium, utm_campaign, referrer_domain, landing_path, lang, ts }`.
+- **`landing_path`** is the pathname only (e.g. `/en`), without the query string, in `ab_exposures`,
+  `signup_attribution` and `cookie_consent_log`. The query can carry click IDs (`fbclid`, `gclid`) and debug
+  parameters (`gtm_debug`, `qa`) that are not stored. UTMs are still read from the full URL. The server strips a query
+  too, because a first touch stored before this rule can still hold one.
 - Survey email traffic arrives with `?utm_source=survey&utm_medium=email`.
 - **Internal traffic:** `?qa=1` sets `hn_internal=1` in `localStorage`; `?qa=0` removes it. While set, every Supabase row
   gets `is_internal = true` and every `dataLayer` push gets `traffic_type: 'internal'`.
@@ -198,10 +207,13 @@ Load GTM after the consent defaults. Page views come from GA4 enhanced measureme
 - **Google tag** with the Measurement ID. Triggers: Initialization – All Pages, and `consent_granted`.
   Configuration parameter `traffic_type` = `{{DLV - traffic_type}}`.
   Consent settings: Require additional consent for tag to fire → `analytics_storage`.
+  Tag firing options: Once per event. With Once per page, GTM counts the consent-blocked attempt at Initialization
+  and the tag never fires on `consent_granted` (found in Preview, 2026-12-18).
 - **One GA4 Event tag per event** (all except `consent_granted`), same event name, with its params plus `variant`,
   `experiment_id`, `lang`. Same consent setting.
 
-Test in Preview mode, then publish with a version name.
+Test in Preview mode in a browser profile without ad blockers (e.g. Incognito): an ad blocker stops GA4 requests
+silently, so DebugView stays empty even when every tag fires. Then publish with a version name.
 
 ## Appendix B. GA4 setup (manual, Teodora)
 

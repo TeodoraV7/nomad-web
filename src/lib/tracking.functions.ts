@@ -7,10 +7,11 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { ACTIVE_EXPERIMENT } from "@/experiments/config";
 import { activeVariantFor } from "./experiment";
+import { landingPathSchema } from "./landing-path";
 import { retryOnJwtClockSkew } from "./supabase-retry";
 
 const lang = z.enum(["en", "es", "sr"]);
-const path = z.string().max(2000).nullable();
+const path = landingPathSchema;
 const utm = z.string().max(200).nullable();
 
 async function db() {

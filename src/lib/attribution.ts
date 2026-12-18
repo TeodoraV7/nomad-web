@@ -1,9 +1,9 @@
 /**
  * Attribution and internal (QA) traffic.
  *
- * The landing (UTMs, referrer domain, path) is read on every page load and kept in memory. Only
- * after analytics consent is the first touch persisted, once, in `hn_first_touch`. Without
- * consent nothing is stored.
+ * The landing (UTMs, referrer domain, pathname without the query string) is read on every page
+ * load and kept in memory. Only after analytics consent is the first touch persisted, once, in
+ * `hn_first_touch`. Without consent nothing is stored.
  */
 
 export interface Touch {
@@ -47,7 +47,8 @@ export function captureLanding(lang: string): Touch | null {
   landing = {
     ...utm,
     referrer_domain: referrerDomain(),
-    landing_path: (window.location.pathname + window.location.search).slice(0, 2000),
+    // Pathname only: the query can carry click IDs and debug parameters (UTMs are read above).
+    landing_path: window.location.pathname.slice(0, 500),
     lang,
     ts: new Date().toISOString(),
   };
