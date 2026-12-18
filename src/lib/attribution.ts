@@ -1,9 +1,9 @@
 /**
  * Attribution and internal (QA) traffic.
  *
- * The landing (UTMs, referrer domain, pathname without the query string) is read on every page load and kept in memory. Only
- * after analytics consent is the first touch persisted, once, in `hn_first_touch`. Without
- * consent nothing is stored.
+ * The landing (UTMs, referrer domain, pathname without the query string) is read on every page
+ * load and kept in memory. Only after analytics consent is the first touch persisted, once, in
+ * `hn_first_touch`. Without consent nothing is stored.
  */
 
 export interface Touch {
