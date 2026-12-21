@@ -10,7 +10,8 @@ website side: the operational database (Supabase) and the event contract (`dataL
 2026, [`soft_launch_tracking_spec.md`](soft_launch_tracking_spec.md)) adds an analytics-only cookie
 banner, a visitor ID and the A/A test `soft_launch_aa_v1`, exposures and cookie decisions in
 Supabase, and GTM `GTM-5GCZSMR9` in the production build. Its migrations (`20261217*`) were applied
-on 2026-12-17. GA4 is being set up; nothing flows to BigQuery yet (§7).
+on 2026-12-17. GTM version "v1 – soft launch" was published and the GA4 internal-traffic filter
+activated on 2026-12-21; nothing flows to BigQuery yet (§7).
 
 ---
 
@@ -348,12 +349,13 @@ only the operational schema and the event contract.
 
 ## 9. Open items
 
-| Item                                               | Notes                                                                                               |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Configure GTM/GA4                                  | GTM ID set; GA4 and GTM tags per the spec's appendices; later fill `ga_client_id` / `ga_session_id` |
-| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                        |
-| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                             |
-| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                   |
-| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                           |
-| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                     |
-| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                             |
+| Item                                               | Notes                                                                                                                      |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Configure GTM/GA4                                  | GTM v1 published and GA4 internal filter active (2026-12-21); later fill `ga_client_id` / `ga_session_id`                  |
+| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                                               |
+| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                                                    |
+| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                                          |
+| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                                                  |
+| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                                            |
+| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                                                    |
+| Legacy Supabase anon key, by 2027-01-31            | `SUPABASE_PUBLISHABLE_KEY` (`.env`, `wrangler.jsonc`) is still the legacy JWT anon key; switch to an `sb_publishable_` key |

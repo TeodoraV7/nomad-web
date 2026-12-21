@@ -215,6 +215,8 @@ Load GTM after the consent defaults. Page views come from GA4 enhanced measureme
 Test in Preview mode in a browser profile without ad blockers (e.g. Incognito): an ad blocker stops GA4 requests
 silently, so DebugView stays empty even when every tag fires. Then publish with a version name.
 
+**Status:** container `GTM-5GCZSMR9` published as version "v1 – soft launch" on 2026-12-21.
+
 ## Appendix B. GA4 setup (manual, Teodora)
 
 - Property: time zone Europe/Madrid, currency EUR. Web stream for hipnomad.com; enhanced measurement on, including page
@@ -222,10 +224,24 @@ silently, so DebugView stays empty even when every tag fires. Then publish with 
 - Data retention 14 months; Google signals off.
 - Custom dimensions (event scope): `variant`, `experiment_id`, `lang`, `cta_location`, `section_id`, `form_location`.
 - Key event: `waitlist_submit`.
-- Data filter "Internal traffic" (`traffic_type = internal`): Testing first, then Active.
+- Data filter "Internal traffic" (`traffic_type = internal`): Testing first, then Active. **Active since 2026-12-21.**
 - BigQuery link to `nomad-503212`, daily export, same location as the existing datasets.
 - Optional: Cloudflare Web Analytics on the `nomad-web` Worker's site (cookieless total visits, used to estimate the
   consent rate).
+
+---
+
+## Appendix C. QA log
+
+Issues found in QA on 2026-12-18 (GTM Preview, GA4 DebugView, Supabase) and how they were fixed.
+
+| Issue                                                                            | Fix                                                                                                                                                                          |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Google tag set to "Once per page" never fired on `consent_granted`               | Tag firing option "Once per event" (Appendix A)                                                                                                                              |
+| `consent_granted` pushed again when a visitor accepted again                     | Pushed only when the previous choice was not `granted`                                                                                                                       |
+| A signup without an `ab_exposures` row (the page's exposure insert never landed) | `joinWaitlist` upserts the visitor's exposure before the RPC                                                                                                                 |
+| `landing_path` stored the query string                                           | Pathname only, in the browser and again on the server                                                                                                                        |
+| Ad blockers silently block GA4, so DebugView stays empty                         | Test in a browser profile without extensions (Appendix A); not a site bug, and real visitors with an ad blocker are not counted in GA4 (Supabase is the authoritative count) |
 
 ---
 
