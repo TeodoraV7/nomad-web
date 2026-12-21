@@ -210,12 +210,11 @@ tests/                     unit tests (bun test)
 ## Deployment (Cloudflare Workers)
 
 - Production is the Worker `nomad-web`, built and deployed by **Workers Builds** from GitHub
-  (`main`), custom domain **hipnomad.com**. Lovable keeps its own preview and hosting.
-- **Not launched yet.** For peer review the site is only on
-  `nomad-web.team-hipnomad.workers.dev` (`workers_dev: true`): anyone with the link can open it,
-  but the link is shared only with reviewers. `preview_urls` is `false`, and hipnomad.com is not
-  attached yet. At launch, attach hipnomad.com in the dashboard (Worker, Domains) and set
-  `workers_dev` back to `false`.
+  (`main`), with the custom domains **hipnomad.com** and **www.hipnomad.com** (attached in the
+  dashboard, Worker, Domains, since 2026-12-21). Canonical and OG URLs use `https://hipnomad.com`
+  (`VITE_SITE_URL`). Lovable keeps its own preview and hosting.
+- The workers.dev URL used for peer review before launch is off (`workers_dev: false`), and
+  `preview_urls` is `false`.
 - Build command `bun run build:cloudflare`, deploy command `npx wrangler deploy`. Nitro (in the
   Lovable config) builds `.output/server/index.mjs` + `.output/public`, merges `wrangler.jsonc`
   into `.output/server/wrangler.json` and writes `.wrangler/deploy/config.json`, which redirects
@@ -226,7 +225,7 @@ tests/                     unit tests (bun test)
   With `nodejs_compat`, vars and secrets are also available as `process.env`, which is what
   `client.server.ts` reads. The service role key is a dashboard secret.
 - Lovable's build reads `wrangler.jsonc` too, so keep routes, custom domains and secrets out of it.
-  The custom domain is attached in the Cloudflare dashboard; `wrangler deploy` leaves domains it
+  The custom domains are attached in the Cloudflare dashboard; `wrangler deploy` leaves domains it
   is not told about alone.
 - Local check of the production Worker: `bun run build:cloudflare`, put the key in `.dev.vars`
   (copy `.dev.vars.example`), then `bunx wrangler dev` (http://localhost:8787). With `.dev.vars`

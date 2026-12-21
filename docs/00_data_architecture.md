@@ -10,7 +10,11 @@ website side: the operational database (Supabase) and the event contract (`dataL
 2026, [`soft_launch_tracking_spec.md`](soft_launch_tracking_spec.md)) adds an analytics-only cookie
 banner, a visitor ID and the A/A test `soft_launch_aa_v1`, exposures and cookie decisions in
 Supabase, and GTM `GTM-5GCZSMR9` in the production build. Its migrations (`20261217*`) were applied
-on 2026-12-17. GA4 is being set up; nothing flows to BigQuery yet (§7).
+on 2026-12-17. GTM version "v1 – soft launch" was published and the GA4 internal-traffic filter
+activated on 2026-12-21; nothing flows to BigQuery yet (§7). Since 2026-12-21 the site is served on
+hipnomad.com and www.hipnomad.com; the soft launch starts on 2026-12-22. Rows from before the soft
+launch include QA and peer review traffic, not all of it marked `is_internal`, so the analysis
+should also filter by date.
 
 ---
 
@@ -33,15 +37,15 @@ only. There is **no pre-order or payment signal yet**.
 
 ## 2. Sources
 
-| Source                 | Where it lives                        | PII                | Status                                                        |
-| ---------------------- | ------------------------------------- | ------------------ | ------------------------------------------------------------- |
-| Waitlist signups       | Supabase `public.waitlist_signups`    | **Yes** (email)    | live                                                          |
-| Signup attribution     | Supabase `public.signup_attribution`  | No                 | live (`ga_*` columns always `null`)                           |
-| Consent log (waitlist) | Supabase `public.consent_log`         | Linked to a signup | live                                                          |
-| Behavioural events     | `window.dataLayer` → GTM → GA4        | No                 | `dataLayer` live; GTM not loaded while `VITE_GTM_ID` is empty |
-| Experiment exposures   | Supabase `public.ab_exposures`        | No (visitor ID)    | soft launch (`soft_launch_prep`, not merged yet)              |
-| Cookie decisions       | Supabase `public.cookie_consent_log`  | No                 | soft launch (`soft_launch_prep`, not merged yet)              |
-| Cookie choice          | Browser `localStorage` (`hn_consent`) | No                 | live                                                          |
+| Source                 | Where it lives                        | PII                | Status                                                      |
+| ---------------------- | ------------------------------------- | ------------------ | ----------------------------------------------------------- |
+| Waitlist signups       | Supabase `public.waitlist_signups`    | **Yes** (email)    | live                                                        |
+| Signup attribution     | Supabase `public.signup_attribution`  | No                 | live (`ga_*` columns always `null`)                         |
+| Consent log (waitlist) | Supabase `public.consent_log`         | Linked to a signup | live                                                        |
+| Behavioural events     | `window.dataLayer` → GTM → GA4        | No                 | live (GTM only in the production build, `build:cloudflare`) |
+| Experiment exposures   | Supabase `public.ab_exposures`        | No (visitor ID)    | live (since 2026-12-17)                                     |
+| Cookie decisions       | Supabase `public.cookie_consent_log`  | No                 | live (since 2026-12-17)                                     |
+| Cookie choice          | Browser `localStorage` (`hn_consent`) | No                 | live                                                        |
 
 Browser storage keys (`localStorage`):
 
@@ -148,7 +152,7 @@ SQL Editor until the CLI is linked:
 | `experiment_id`, `variant`                                            | `text`                                                  | e.g. `soft_launch_aa_v1` / `A1`; `null` without consent               |
 | `consent_analytics`                                                   | `boolean`                                               | Analytics cookies accepted at signup                                  |
 | `is_internal`                                                         | `boolean` NOT NULL, default `false`                     | `?qa=1` browser                                                       |
-| `ga_client_id`, `ga_session_id`                                       | `text`                                                  | Always `null` until GA4 is live (§7)                                  |
+| `ga_client_id`, `ga_session_id`                                       | `text`                                                  | Always `null`: not filled from the GA4 cookie yet (§7, §9)            |
 | `created_at`                                                          | `timestamptz` NOT NULL, default `now()`                 |                                                                       |
 
 ### `consent_log` — GDPR proof of consent
@@ -339,8 +343,11 @@ only the operational schema and the event contract.
   it, and a change applies at once.
 - **Visitor ID** is pseudonymous, created only with analytics consent, and removed when consent is
   withdrawn. It is stored with a signup in `signup_attribution`, never with the email.
-- **Legal pages are placeholders** (`/privacy`, `/cookies`, `/legal`) and must be written before
-  paid traffic or launch.
+- **Legal pages are placeholders** (`/privacy`, `/cookies`, `/legal`), still on 2026-12-21. They
+  must be written before paid traffic or the public launch.
+- **Processors** to name in the Privacy Policy: Supabase (database), Cloudflare (Workers hosting,
+  Workers Logs, Email Routing for replies to the contact address), Google (GTM, GA4, with analytics
+  consent only), and Brevo once launch emails are sent (§9).
 - Analytics data is used in aggregate. No attempt is made to link a GA4 session to an identified
   person beyond the consented `ga_client_id` join.
 
@@ -348,12 +355,14 @@ only the operational schema and the event contract.
 
 ## 9. Open items
 
-| Item                                               | Notes                                                                                               |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Configure GTM/GA4                                  | GTM ID set; GA4 and GTM tags per the spec's appendices; later fill `ga_client_id` / `ga_session_id` |
-| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                        |
-| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                             |
-| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                   |
-| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                           |
-| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                     |
-| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                             |
+| Item                                               | Notes                                                                                                                      |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Configure GTM/GA4                                  | GTM v1 published and GA4 internal filter active (2026-12-21); later fill `ga_client_id` / `ga_session_id`                  |
+| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                                               |
+| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                                                    |
+| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                                          |
+| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                                                  |
+| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                                            |
+| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                                                    |
+| Privacy Policy: email                              | Name Brevo (launch emails) and Cloudflare Email Routing (replies) as processors (§8)                                       |
+| Legacy Supabase anon key, by 2027-01-31            | `SUPABASE_PUBLISHABLE_KEY` (`.env`, `wrangler.jsonc`) is still the legacy JWT anon key; switch to an `sb_publishable_` key |

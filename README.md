@@ -15,18 +15,20 @@ messaging variant, and cost per signup once paid traffic runs). It covers **Phas
 
 ## 🗂️ Status
 
-The site is a **first version**: every area is still in progress and the design will change.
+The site is a **first version**: it is live for the soft launch (2026-12-22), most areas are still in
+progress and the design will change.
 
 | Area                  | Description                                                                                 | Status         |
 | --------------------- | ------------------------------------------------------------------------------------------- | -------------- |
+| Hosting               | Cloudflare Worker `nomad-web` on hipnomad.com and www.hipnomad.com                          | 🟢 Done        |
 | Landing page          | Single page in EN / ES / SR, language detection, SEO with hreflang                          | 🟡 In Progress |
-| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | ⚪ Not Started |
-| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | ⚪ Not Started |
+| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | 🟡 In Progress |
+| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | 🟡 In Progress |
 | Experiments           | A/A test `soft_launch_aa_v1` (`A1` / `A2`, identical hero), visitors with analytics consent | 🟡 In Progress |
 | Consent               | Consent Mode v2, analytics-only cookie banner (`cookie_consent_log`); waitlist consent log  | 🟡 In Progress |
-| Analytics             | `dataLayer` events; GTM `GTM-5GCZSMR9` in the production build; GA4 setup in progress       | 🟡 In Progress |
+| Analytics             | `dataLayer` events; GTM `GTM-5GCZSMR9` v1 published; GA4 live, internal traffic filtered    | 🟡 In Progress |
 | Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | ⚪ Not Started |
-| Double opt-in & email | Confirmation flow and email tool sync (Brevo)                                               | ⚪ Not Started |
+| Double opt-in & email | Brevo domain authenticated; confirmation flow and email tool sync not built                 | 🟡 In Progress |
 | Pre-order             | A pre-order or deposit signal; the site collects waitlist intent only                       | ⚪ Not Started |
 | Warehouse export      | Website data into BigQuery (built in the analysis repo)                                     | ⚪ Not Started |
 
@@ -40,7 +42,8 @@ The site is a **first version**: every area is still in progress and the design 
 - **Analytics:** `dataLayer` → Google Tag Manager → GA4 (Consent Mode v2)
 - **Editing & preview:** [Lovable](https://lovable.dev/projects/411dd03c-1504-4249-bcdc-9e8da7a16f4f), synced with this repository
 - **Hosting:** Cloudflare Workers (`nomad-web`), deployed from GitHub by Workers Builds, at
-  [hipnomad.com](https://hipnomad.com)
+  [hipnomad.com](https://hipnomad.com) and [www.hipnomad.com](https://www.hipnomad.com)
+- **Email:** Brevo (sending domain authenticated with DKIM and DMARC); Cloudflare Email Routing
 - **Package manager:** bun
 
 ## 🚀 Development
@@ -77,21 +80,37 @@ bunx wrangler dev
 
 Branch, commit and database workflow rules are in [`CLAUDE.md`](CLAUDE.md).
 
+## ⚙️ Operations
+
+- **Hosting:** Cloudflare Worker `nomad-web` with the custom domains `hipnomad.com` and
+  `www.hipnomad.com` (since 2026-12-21), attached in the Cloudflare dashboard (Worker, Domains).
+  The workers.dev URL is off (`workers_dev: false`).
+- **Email:** sent through Brevo. The sending domain `hipnomad.com` is authenticated with DKIM and
+  DMARC (DNS records in Cloudflare).
+- **Replies:** mail to `hello@hipnomad.com` is forwarded by Cloudflare Email Routing. The forwarding
+  address is set in the Cloudflare dashboard and is not recorded here.
+- **Analytics:** GTM container `GTM-5GCZSMR9`, version "v1 – soft launch" published on 2026-12-21;
+  GA4 internal-traffic filter active since the same day
+  ([`docs/soft_launch_tracking_spec.md`](docs/soft_launch_tracking_spec.md), Appendices A and B).
+- **Secrets** (Supabase service role key, Brevo API keys) live only in the Cloudflare and Brevo
+  dashboards, never in this repository.
+
 ## 📁 Repository Structure
 
-| Path                                                           | Contents                                                                                 |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`docs/00_data_architecture.md`](docs/00_data_architecture.md) | Supabase schema, event contract, attribution and A/B, path to BigQuery, privacy          |
-| [`docs/lovable_build_spec.md`](docs/lovable_build_spec.md)     | Original Lovable build prompt, with notes on what has changed since                      |
-| [`CLAUDE.md`](CLAUDE.md)                                       | Working rules: stack, conventions, database workflow, branches and commits, copy rules   |
-| [`.lovable/plan.md`](.lovable/plan.md)                         | Latest Lovable plan (visual and copy refresh)                                            |
-| [`src/routes/`](src/routes)                                    | Pages: `/` redirects to `/en`, `/es` or `/sr`; landing page and legal pages per language |
-| [`src/components/landing/`](src/components/landing)            | Landing page sections, waitlist form, cookie banner                                      |
-| [`src/i18n/`](src/i18n)                                        | All site copy, one JSON file per language                                                |
-| [`src/lib/`](src/lib)                                          | Waitlist server function, analytics, attribution, consent, A/B assignment, SEO           |
-| [`src/config/site.ts`](src/config/site.ts)                     | GTM ID, country list, form options                                                       |
-| [`src/experiments/config.ts`](src/experiments/config.ts)       | The active experiment and the hero copy each variant renders                             |
-| [`supabase/migrations/`](supabase/migrations)                  | Database schema as SQL migrations                                                        |
+| Path                                                                     | Contents                                                                                 |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [`docs/00_data_architecture.md`](docs/00_data_architecture.md)           | Supabase schema, event contract, attribution and A/B, path to BigQuery, privacy          |
+| [`docs/soft_launch_tracking_spec.md`](docs/soft_launch_tracking_spec.md) | Soft launch tracking spec, GTM / GA4 setup, QA log                                       |
+| [`docs/lovable_build_spec.md`](docs/lovable_build_spec.md)               | Original Lovable build prompt, with notes on what has changed since                      |
+| [`CLAUDE.md`](CLAUDE.md)                                                 | Working rules: stack, conventions, database workflow, branches and commits, copy rules   |
+| [`.lovable/plan.md`](.lovable/plan.md)                                   | Latest Lovable plan (visual and copy refresh)                                            |
+| [`src/routes/`](src/routes)                                              | Pages: `/` redirects to `/en`, `/es` or `/sr`; landing page and legal pages per language |
+| [`src/components/landing/`](src/components/landing)                      | Landing page sections, waitlist form, cookie banner                                      |
+| [`src/i18n/`](src/i18n)                                                  | All site copy, one JSON file per language                                                |
+| [`src/lib/`](src/lib)                                                    | Waitlist server function, analytics, attribution, consent, A/B assignment, SEO           |
+| [`src/config/site.ts`](src/config/site.ts)                               | GTM ID, country list, form options                                                       |
+| [`src/experiments/config.ts`](src/experiments/config.ts)                 | The active experiment and the hero copy each variant renders                             |
+| [`supabase/migrations/`](supabase/migrations)                            | Database schema as SQL migrations                                                        |
 
 ## 📊 Analytics & experiments
 
