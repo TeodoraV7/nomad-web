@@ -15,18 +15,20 @@ messaging variant, and cost per signup once paid traffic runs). It covers **Phas
 
 ## 🗂️ Status
 
-The site is a **first version**: every area is still in progress and the design will change.
+The site is a **first version**: it is live for the soft launch (2026-12-22), most areas are still in
+progress and the design will change.
 
 | Area                  | Description                                                                                 | Status         |
 | --------------------- | ------------------------------------------------------------------------------------------- | -------------- |
+| Hosting               | Cloudflare Worker `nomad-web` on hipnomad.com and www.hipnomad.com                          | 🟢 Done        |
 | Landing page          | Single page in EN / ES / SR, language detection, SEO with hreflang                          | 🟡 In Progress |
-| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | ⚪ Not Started |
-| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | ⚪ Not Started |
+| Waitlist              | Form → server function → Supabase (`join_waitlist` RPC), honeypot, duplicate check          | 🟡 In Progress |
+| Attribution           | UTM parameters, referrer and landing path stored with every signup                          | 🟡 In Progress |
 | Experiments           | A/A test `soft_launch_aa_v1` (`A1` / `A2`, identical hero), visitors with analytics consent | 🟡 In Progress |
 | Consent               | Consent Mode v2, analytics-only cookie banner (`cookie_consent_log`); waitlist consent log  | 🟡 In Progress |
-| Analytics             | `dataLayer` events; GTM `GTM-5GCZSMR9` in the production build; GA4 setup in progress       | 🟡 In Progress |
+| Analytics             | `dataLayer` events; GTM `GTM-5GCZSMR9` v1 published; GA4 live, internal traffic filtered    | 🟡 In Progress |
 | Legal pages           | Privacy, Cookie and Legal pages are placeholders                                            | ⚪ Not Started |
-| Double opt-in & email | Confirmation flow and email tool sync (Brevo)                                               | ⚪ Not Started |
+| Double opt-in & email | Brevo domain authenticated; confirmation flow and email tool sync not built                 | 🟡 In Progress |
 | Pre-order             | A pre-order or deposit signal; the site collects waitlist intent only                       | ⚪ Not Started |
 | Warehouse export      | Website data into BigQuery (built in the analysis repo)                                     | ⚪ Not Started |
 
