@@ -6,7 +6,8 @@
 // values below match it and are kept for reference.
 //
 // Lovable's build reads this file too. Keep it to settings that are safe there: no routes or
-// custom domains (hipnomad.com is attached in the Cloudflare dashboard) and no secrets.
+// custom domains (hipnomad.com and www.hipnomad.com are attached in the Cloudflare dashboard) and
+// no secrets.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nomad-web",
@@ -23,10 +24,9 @@
   "observability": {
     "enabled": true,
   },
-  // Until launch the site is only on workers.dev, for peer review: anyone with the link can open it,
-  // but the link is not published anywhere. Per-version preview URLs stay off. At launch,
-  // hipnomad.com is attached in the dashboard and workers_dev goes back to false.
-  "workers_dev": true,
+  // The site is served only on its custom domains (since 2026-12-21). The workers.dev URL used for
+  // peer review before launch and per-version preview URLs stay off.
+  "workers_dev": false,
   "preview_urls": false,
   // Public values, the same as in .env. With nodejs_compat they are also exposed as process.env.
   // SUPABASE_SERVICE_ROLE_KEY is a secret: set it in the Cloudflare dashboard (Settings >
