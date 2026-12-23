@@ -108,6 +108,7 @@ SQL Editor until the CLI is linked:
 | `20261217120100_ab_exposures.sql`                  | `ab_exposures` (experiment exposures)                                                      | 2026-12-17 |
 | `20261217120200_signup_attribution_experiment.sql` | Experiment, consent and internal flag on `signup_attribution`; `join_waitlist` stores them | 2026-12-17 |
 | `20261217120300_analytics_views.sql`               | Schema `analytics`: `v_waitlist`, `v_exposures`, `v_consent`                               | 2026-12-17 |
+| `20261223150000_analytics_exporter_role.sql`       | Role `analytics_exporter`; `analytics` views become security definer                       | 2026-12-23 |
 
 ### Access
 
@@ -122,6 +123,40 @@ SQL Editor until the CLI is linked:
   retry is safe). Seen in production on 2026-12-17; each retry logs a warning in Workers Logs.
 - A duplicate email raises Postgres `23505`, which the server function maps to
   `{ ok: false, error: "duplicate" }` (a friendly message in the form).
+
+### Exporter role (`analytics_exporter`)
+
+A login role for the automated export job in the analysis repo. It can read the views in schema
+`analytics` and nothing else: no table in `public`, no writes, no email. Read-only transactions, a
+30 s statement timeout and a limit of 3 connections are set on the role; the first two are only
+defaults that a session can change, so the protection is the missing privileges.
+
+- **The views bypass RLS.** They are security definer (they read the tables as `postgres`), because
+  with `security_invoker` the exporter would need `select` on `waitlist_signups.email`. Every column
+  added to a view is therefore readable by the exporter: never add email or other personal data.
+  Each new view needs its own `grant select` to the role.
+- **Verify** after applying the migration and after every change to the schema: run
+  [`verify_analytics_exporter.sql`](../supabase/checks/verify_analytics_exporter.sql) in the SQL
+  Editor. Every row must say `pass`.
+- **Password.** The migration sets none, so the role cannot log in until one is set. Use
+  `\password analytics_exporter` in `psql`, connected as `postgres`. Do not run
+  `alter role … password` in the SQL Editor: DDL is logged, so the password would be stored in the
+  Postgres logs in plain text. Keep it only in the password manager and as a GitHub Actions secret
+  in the analysis repo.
+- **Connection.** GitHub-hosted runners use IPv4, so the job connects through the Supavisor pooler
+  in session mode: host from the dashboard (Connect → Session pooler), port `5432`, database
+  `postgres`, user `analytics_exporter.<project_ref>`, `sslmode=require` or stricter.
+- **Check once with that login** that `show default_transaction_read_only` returns `on` and
+  `show statement_timeout` returns `30s` (`set role` in the SQL Editor does not apply them).
+- **If the password may have leaked,** block the role and end its open sessions, then set a new
+  password and allow login again:
+
+  ```sql
+  alter role analytics_exporter nologin;
+  select pg_terminate_backend(pid) from pg_stat_activity where usename = 'analytics_exporter';
+  -- after setting a new password:
+  alter role analytics_exporter login;
+  ```
 
 ### `waitlist_signups` — the only table with personal data
 
@@ -211,7 +246,7 @@ later in Cookie settings. No visitor ID, so the consent rate is decisions, not p
 
 `v_waitlist` (every `waitlist_signups` column except `email`, joined with `signup_attribution`,
 plus `is_duplicate_email`, always `false` while `email` is unique), `v_exposures` and `v_consent`
-(plain selects). `security_invoker` views; the schema is not exposed through the API and `anon` /
+(plain selects). Security definer views (see Exporter role); the schema is not exposed through the API and `anon` /
 `authenticated` have no access. These views are what gets exported (CSV) to BigQuery.
 
 ### Schema rules
