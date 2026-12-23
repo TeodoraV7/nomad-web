@@ -1,6 +1,5 @@
 -- Read-only login role for the automated export to BigQuery (job in the analysis repo)
--- NOT APPLIED YET. When applied, replace this line with:
--- Applied manually in Supabase SQL Editor on YYYY-MM-DD
+-- Applied manually in Supabase SQL Editor on 2026-12-23
 --
 -- analytics_exporter can read the views in schema "analytics" and nothing else. The role has no
 -- password here, so it cannot log in until one is set by hand (docs/00_data_architecture.md §4).

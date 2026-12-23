@@ -100,15 +100,15 @@ then an insert with the service role key. The browser never talks to these table
 Source of truth: [`supabase/migrations/`](../supabase/migrations), applied manually in the Supabase
 SQL Editor until the CLI is linked:
 
-| Migration                                          | Change                                                                                     | Applied         |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------- |
-| `20260929_init_waitlist.sql`                       | Three tables, RLS, `join_waitlist`                                                         | 2026-09-29      |
-| `20261209120000_waitlist_first_accessory.sql`      | `waitlist_signups.first_accessory`, `join_waitlist` stores it                              | 2026-12-09      |
-| `20261217120000_cookie_consent_log.sql`            | `cookie_consent_log` (cookie banner decisions)                                             | 2026-12-17      |
-| `20261217120100_ab_exposures.sql`                  | `ab_exposures` (experiment exposures)                                                      | 2026-12-17      |
-| `20261217120200_signup_attribution_experiment.sql` | Experiment, consent and internal flag on `signup_attribution`; `join_waitlist` stores them | 2026-12-17      |
-| `20261217120300_analytics_views.sql`               | Schema `analytics`: `v_waitlist`, `v_exposures`, `v_consent`                               | 2026-12-17      |
-| `20261223150000_analytics_exporter_role.sql`       | Role `analytics_exporter`; `analytics` views become security definer                       | not applied yet |
+| Migration                                          | Change                                                                                     | Applied    |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------- |
+| `20260929_init_waitlist.sql`                       | Three tables, RLS, `join_waitlist`                                                         | 2026-09-29 |
+| `20261209120000_waitlist_first_accessory.sql`      | `waitlist_signups.first_accessory`, `join_waitlist` stores it                              | 2026-12-09 |
+| `20261217120000_cookie_consent_log.sql`            | `cookie_consent_log` (cookie banner decisions)                                             | 2026-12-17 |
+| `20261217120100_ab_exposures.sql`                  | `ab_exposures` (experiment exposures)                                                      | 2026-12-17 |
+| `20261217120200_signup_attribution_experiment.sql` | Experiment, consent and internal flag on `signup_attribution`; `join_waitlist` stores them | 2026-12-17 |
+| `20261217120300_analytics_views.sql`               | Schema `analytics`: `v_waitlist`, `v_exposures`, `v_consent`                               | 2026-12-17 |
+| `20261223150000_analytics_exporter_role.sql`       | Role `analytics_exporter`; `analytics` views become security definer                       | 2026-12-23 |
 
 ### Access
 
