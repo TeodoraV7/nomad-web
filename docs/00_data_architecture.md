@@ -108,7 +108,7 @@ SQL Editor until the CLI is linked:
 | `20261217120100_ab_exposures.sql`                  | `ab_exposures` (experiment exposures)                                                      | 2026-12-17      |
 | `20261217120200_signup_attribution_experiment.sql` | Experiment, consent and internal flag on `signup_attribution`; `join_waitlist` stores them | 2026-12-17      |
 | `20261217120300_analytics_views.sql`               | Schema `analytics`: `v_waitlist`, `v_exposures`, `v_consent`                               | 2026-12-17      |
-| `20261223150000_analytics_exporter_role.sql`       | Role `analytics_exporter`; `analytics` views become security definer                       | not applied yet |
+| `20261223150000_analytics_exporter_role.sql`       | Role `analytics_exporter`; `analytics` views become security definer                       | 2026-12-23      |
 | `20261223150100_data_quality_view.sql`             | `analytics.v_data_quality`                                                                 | not applied yet |
 
 ### Access
