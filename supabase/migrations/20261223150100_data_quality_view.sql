@@ -1,6 +1,5 @@
 -- Data quality checks on the collected data: select * from analytics.v_data_quality;
--- NOT APPLIED YET. When applied, replace this line with:
--- Applied manually in Supabase SQL Editor on YYYY-MM-DD
+-- Applied manually in Supabase SQL Editor on 2026-12-23
 --
 -- One row per check, for the SQL Editor and for the export job in the analysis repo, which fails
 -- on any critical fail. The view counts faulty rows only. It never reports outcomes (signups or
