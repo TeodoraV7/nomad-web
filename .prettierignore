@@ -9,3 +9,6 @@ routeTree.gen.ts
 src/integrations/supabase
 AGENTS.md
 .lovable
+
+# Raw GTM exports: kept exactly as exported
+docs/gtm/*.json
