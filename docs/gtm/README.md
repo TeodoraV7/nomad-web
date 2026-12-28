@@ -36,8 +36,10 @@ called `GTM-5GCZSMR9_v2.json`.
   `cta_text` nor the form values on `waitlist_submit` (`country`, `child_age`, `main_use`,
   `first_accessory`) are passed on.
 - **Google tag settings** (`gtagConfig`): automatic event detection is on, and so is automatic
-  detection of user-provided data (`ogt_1p_data_v2`: email, phone, address). The site must never
-  send personal data to analytics, so the second one should be off in the next version.
+  detection of user-provided data (`ogt_1p_data_v2`: email, phone, address). It has no
+  effect in GA4 while **User-provided data collection** is off in the property (Admin → Data
+  collection), which it was on 2026-12-28. Keep it off: the site must never send personal data to
+  analytics. Switch the tag setting off too in the next version.
 
 ## Exporting a new version
 
