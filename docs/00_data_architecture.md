@@ -109,6 +109,7 @@ SQL Editor until the CLI is linked:
 | `20261217120200_signup_attribution_experiment.sql` | Experiment, consent and internal flag on `signup_attribution`; `join_waitlist` stores them | 2026-12-17 |
 | `20261217120300_analytics_views.sql`               | Schema `analytics`: `v_waitlist`, `v_exposures`, `v_consent`                               | 2026-12-17 |
 | `20261223150000_analytics_exporter_role.sql`       | Role `analytics_exporter`; `analytics` views become security definer                       | 2026-12-23 |
+| `20261223150100_data_quality_view.sql`             | `analytics.v_data_quality`                                                                 | 2026-12-23 |
 
 ### Access
 
@@ -248,6 +249,27 @@ later in Cookie settings. No visitor ID, so the consent rate is decisions, not p
 plus `is_duplicate_email`, always `false` while `email` is unique), `v_exposures` and `v_consent`
 (plain selects). Security definer views (see Exporter role); the schema is not exposed through the API and `anon` /
 `authenticated` have no access. These views are what gets exported (CSV) to BigQuery.
+
+### `analytics.v_data_quality` — checks on the collected data
+
+`select * from analytics.v_data_quality;` returns one row per check: `check_name`, `severity`
+(`critical` · `warning`), `status` (`pass` · `fail`), `observed`, `expected`, `note`. The export job
+in the analysis repo reads the same view: it should load the data first and then fail on any
+critical `fail`, because a faulty row stays in the table and would otherwise block every later load.
+
+- Covers rows from the soft launch start, 2026-12-22 10:00 Europe/Madrid, internal ones included
+  (except in `no_recent_exposure`). The start, the thresholds and the allowed variants are defined
+  once, at the top of the view.
+- It counts faulty rows and never reports outcomes (signups or signup rates), so it is safe to read
+  during a test.
+- **A new experiment** needs its variants in the view's `allowed` list (a new migration) before it
+  goes live, or `variant_not_allowed` fails. `hero_message_v1` (`A` / `B`) is already there.
+- `visitor_id_without_consent` assumes enrolment needs consent. Revisit it if decision D1 changes
+  that.
+- `consent_without_visitor_id` is a warning: `joinWaitlist` drops the visitor ID on purpose when a
+  tab opened before an experiment switch sends the old experiment.
+- Tests: [`test_data_quality.sql`](../supabase/checks/test_data_quality.sql), on a scratch database
+  only.
 
 ### Schema rules
 
