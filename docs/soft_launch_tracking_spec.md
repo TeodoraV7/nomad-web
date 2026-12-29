@@ -171,6 +171,8 @@ Load GTM after the consent defaults. Page views come from GA4 enhanced measureme
 
 ## 8. QA acceptance criteria
 
+The browser-checkable ones are automated in [`scripts/tracking-smoke-test.ts`](../scripts/tracking-smoke-test.ts) (`bun run test:tracking`).
+
 1. First visit, no decision: banner shows; no requests to Google Analytics; no `ab_exposures` row.
 2. Reject: `hn_consent` = denied; one `cookie_consent_log` row; no GA4 requests; no exposure.
 3. Accept: GA4 requests start; `hn_visitor_id` and variant stored; exactly one `ab_exposures` row; `ab_exposure` visible in GTM Preview.

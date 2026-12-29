@@ -60,6 +60,7 @@ bunx tsc --noEmit    # typecheck (the Vite build does NOT check types)
 bun run build        # production build
 bun test             # unit tests (tests/*.test.ts)
 bun run format       # prettier --write .
+bun run test:tracking -- --base-url=https://hipnomad.com  # tracking smoke test, by hand only: writes internal rows
 bun run build:cloudflare  # production build for hipnomad.com (sets VITE_SITE_URL, VITE_GTM_ID)
 bunx wrangler dev    # run the built Worker locally (after a build; secrets from .dev.vars)
 bun run deploy       # build:cloudflare + wrangler deploy (normally Workers Builds does this)
@@ -99,7 +100,9 @@ src/
 supabase/
   config.toml              project_id
   migrations/              SQL migrations (see Supabase workflow)
-docs/                      data architecture, original build spec
+  checks/                  SQL: verify the exporter role, test the data checks (scratch database only)
+scripts/                   tracking smoke test (Playwright), SQL generator for the exporter password
+docs/                      data architecture, tracking spec, GTM exports (gtm/), original build spec
 wrangler.jsonc             Cloudflare Worker config (see Deployment)
 .dev.vars.example          template for the gitignored .dev.vars (local Worker secrets)
 .env.example               template for the gitignored .env.local (bun run dev)
@@ -170,6 +173,19 @@ tests/                     unit tests (bun test)
 - When the Privacy Policy changes, bump `policy_version` in `waitlist.functions.ts`.
 - A new form field means, together: migration (column + updated `join_waitlist`), zod schema,
   payload in `joinWaitlist`, form, i18n, and `docs/00_data_architecture.md`.
+
+### Export access and data checks
+
+- The export job in the analysis repo logs in as `analytics_exporter`, which can read only the views
+  in schema `analytics`. Those views bypass RLS: never add email or other personal data to one. A new
+  view needs its own grant. After any change there, the user runs
+  `supabase/checks/verify_analytics_exporter.sql` in the SQL Editor.
+- `analytics.v_data_quality` holds the data checks, one row per check. A new experiment or variant
+  must be added to its `allowed` list (a migration) **before** it goes live.
+- After a change to tracking, consent or the experiment, run the smoke test
+  (`bun run test:tracking`) against the deployed site, or against `wrangler dev` for a variant that is
+  not live. It writes internal rows, so never put it in CI or on a schedule.
+- Every published GTM version is exported to `docs/gtm/` (see its README).
 
 ### Migration workflow
 
