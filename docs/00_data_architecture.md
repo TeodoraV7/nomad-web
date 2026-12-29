@@ -11,8 +11,10 @@ website side: the operational database (Supabase) and the event contract (`dataL
 banner, a visitor ID and the A/A test `soft_launch_aa_v1`, exposures and cookie decisions in
 Supabase, and GTM `GTM-5GCZSMR9` in the production build. Its migrations (`20261217*`) were applied
 on 2026-12-17. GTM version "v1 – soft launch" was published and the GA4 internal-traffic filter
-activated on 2026-12-21; nothing flows to BigQuery yet (§7). Since 2026-12-21 the site is served on
-hipnomad.com and www.hipnomad.com; the soft launch starts on 2026-12-22. Rows from before the soft
+activated on 2026-12-21. Since 2026-12-21 the site is served on hipnomad.com and www.hipnomad.com;
+the soft launch started on 2026-12-22 at 10:00 Europe/Madrid. The read-only access for the export
+(`analytics_exporter`) and the data checks (`analytics.v_data_quality`) are live since 2026-12-23
+(§4); the load into BigQuery itself is not running yet (§7). Rows from before the soft
 launch include QA and peer review traffic, not all of it marked `is_internal`, so the analysis
 should also filter by date.
 
@@ -139,16 +141,18 @@ defaults that a session can change, so the protection is the missing privileges.
 - **Verify** after applying the migration and after every change to the schema: run
   [`verify_analytics_exporter.sql`](../supabase/checks/verify_analytics_exporter.sql) in the SQL
   Editor. Every row must say `pass`.
-- **Password.** The migration sets none, so the role cannot log in until one is set. Use
-  `\password analytics_exporter` in `psql`, connected as `postgres`. Do not run
-  `alter role … password` in the SQL Editor: DDL is logged, so the password would be stored in the
-  Postgres logs in plain text. Keep it only in the password manager and as a GitHub Actions secret
-  in the analysis repo.
+- **Password.** Set on 2026-12-28. It lives only in the owner's password manager and in the GitHub
+  Actions secret `SUPABASE_EXPORTER_PASSWORD` of the analysis repo. To change it, generate a long
+  random one, then either run
+  [`scram_password_sql.py`](../scripts/scram_password_sql.py) and paste its SQL into the SQL Editor,
+  or use `\password analytics_exporter` in `psql`, connected as `postgres`. Never write the plain
+  password in `alter role … password`: DDL is logged, so it would stay in the Postgres logs.
 - **Connection.** GitHub-hosted runners use IPv4, so the job connects through the Supavisor pooler
   in session mode: host from the dashboard (Connect → Session pooler), port `5432`, database
   `postgres`, user `analytics_exporter.<project_ref>`, `sslmode=require` or stricter.
-- **Check once with that login** that `show default_transaction_read_only` returns `on` and
-  `show statement_timeout` returns `30s` (`set role` in the SQL Editor does not apply them).
+- **Checked with that login** on 2026-12-28: `show default_transaction_read_only` returns `on`,
+  `show statement_timeout` returns `30s`, the views are readable and `waitlist_signups` is not. Repeat
+  it if the role changes (`set role` in the SQL Editor does not apply the two settings).
 - **If the password may have leaked,** block the role and end its open sessions, then set a new
   password and allow login again:
 
@@ -248,7 +252,7 @@ later in Cookie settings. No visitor ID, so the consent rate is decisions, not p
 `v_waitlist` (every `waitlist_signups` column except `email`, joined with `signup_attribution`,
 plus `is_duplicate_email`, always `false` while `email` is unique), `v_exposures` and `v_consent`
 (plain selects). Security definer views (see Exporter role); the schema is not exposed through the API and `anon` /
-`authenticated` have no access. These views are what gets exported (CSV) to BigQuery.
+`authenticated` have no access. These views are what gets loaded into BigQuery (§7).
 
 ### `analytics.v_data_quality` — checks on the collected data
 
@@ -339,6 +343,12 @@ in"), which carries the features as labels on the photos. On phones, rows of car
 sections are much shorter and later sections are reached sooner in the scroll. Compare section
 reach across this date with care.
 
+**Checking it.** The tracking smoke test
+([`scripts/tracking-smoke-test.ts`](../scripts/tracking-smoke-test.ts), `bun run test:tracking`)
+checks consent, enrolment, the exposure and these events in a real browser. Run it by hand after any
+deploy that touches tracking and before a new variant goes live; each run writes internal rows. The
+published GTM container is versioned in [`gtm/`](gtm/README.md).
+
 ---
 
 ## 6. Attribution and experiments
@@ -364,19 +374,31 @@ reach across this date with care.
 
 ---
 
-## 7. Path to the warehouse (planned)
+## 7. Path to the warehouse
 
 The analysis warehouse is BigQuery project `nomad-503212`, layered
 `staging` → `intermediate` → `marts` (ELT, raw data unmodified in staging). Ingestion and
 transformation code for website data belongs in **the analysis repo**, not here. This repo owns
-only the operational schema and the event contract.
+only the operational schema, the export views and the event contract.
+
+**Status:** the access is ready on this side. The load job belongs to the analysis repo and is not running
+yet. The design:
+
+1. A GitHub Actions job in
+   [`hip-sling-market-analysis`](https://github.com/TeodoraV7/hip-sling-market-analysis) runs daily
+   and can also be started by hand.
+2. It logs in as `analytics_exporter` through the session pooler (§4) and reads the views in schema
+   `analytics`.
+3. It reloads each `staging` table in full, so a row erased in Supabase (right to erasure) also
+   disappears from the current BigQuery table.
+4. It reads `analytics.v_data_quality` after the load and fails on any critical `fail`.
 
 | Source           | Proposed ingestion                                                     | Proposed `staging` table              |
 | ---------------- | ---------------------------------------------------------------------- | ------------------------------------- |
 | GA4 events       | Native GA4 → BigQuery export                                           | GA4's own export dataset (`events_*`) |
-| Waitlist signups | CSV export of `analytics.v_waitlist` (signups + attribution, no email) | `stg_waitlist_signups`                |
-| Exposures        | CSV export of `analytics.v_exposures`                                  | `stg_ab_exposures`                    |
-| Cookie decisions | CSV export of `analytics.v_consent`                                    | `stg_cookie_consent`                  |
+| Waitlist signups | Daily load of `analytics.v_waitlist` (signups + attribution, no email) | `stg_waitlist_signups`                |
+| Exposures        | Daily load of `analytics.v_exposures`                                  | `stg_ab_exposures`                    |
+| Cookie decisions | Daily load of `analytics.v_consent`                                    | `stg_cookie_consent`                  |
 
 - **Email never leaves Supabase.** It is needed to send launch emails, not for analysis. This is
   stricter than the analysis rule (email stays in `staging`) and removes the question entirely.
@@ -412,14 +434,15 @@ only the operational schema and the event contract.
 
 ## 9. Open items
 
-| Item                                               | Notes                                                                                                                      |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Configure GTM/GA4                                  | GTM v1 published and GA4 internal filter active (2026-12-21); later fill `ga_client_id` / `ga_session_id`                  |
-| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                                               |
-| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                                                    |
-| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                                          |
-| Supabase → BigQuery export                         | Design and code in the analysis repo (§7)                                                                                  |
-| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                                            |
-| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                                                    |
-| Privacy Policy: email                              | Name Brevo (launch emails) and Cloudflare Email Routing (replies) as processors (§8)                                       |
-| Legacy Supabase anon key, by 2027-01-31            | `SUPABASE_PUBLISHABLE_KEY` (`.env`, `wrangler.jsonc`) is still the legacy JWT anon key; switch to an `sb_publishable_` key |
+| Item                                               | Notes                                                                                                                                                  |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Configure GTM/GA4                                  | GTM v1 published and GA4 internal filter active (2026-12-21); later fill `ga_client_id` / `ga_session_id`                                              |
+| Double opt-in and email tool sync (Brevo, Phase 6) | Uses the `status`, `confirmed_at`, `unsubscribed_at` columns                                                                                           |
+| Phase 2 hero test (D1)                             | Visitors without consent and flicker-free variants (§6)                                                                                                |
+| Pre-order signal                                   | Not built; the site measures waitlist intent only                                                                                                      |
+| Supabase → BigQuery load                           | Access ready (2026-12-28); the load job is in the analysis repo's scope (§7)                                                                           |
+| Google tag: user-provided data                     | Automatic detection is on in GTM v1 but has no effect while it is off in GA4; switch it off in the next GTM version ([`gtm/README.md`](gtm/README.md)) |
+| Privacy Policy: hosting                            | Name Cloudflare (Workers host, Workers Logs on) when the placeholder is written                                                                        |
+| Privacy Policy: analytics                          | Describe GA4, the visitor ID and the experiment; the banner links to it                                                                                |
+| Privacy Policy: email                              | Name Brevo (launch emails) and Cloudflare Email Routing (replies) as processors (§8)                                                                   |
+| Legacy Supabase anon key, by 2027-01-31            | `SUPABASE_PUBLISHABLE_KEY` (`.env`, `wrangler.jsonc`) is still the legacy JWT anon key; switch to an `sb_publishable_` key                             |
